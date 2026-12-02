@@ -1,0 +1,64 @@
+# HyperAgent Engine —— Docker Compose 部署
+#
+# 启动：   cp deploy/.env.example deploy/.env && 编辑 deploy/.env 设置令牌
+#          docker compose -f deploy/docker-compose.yml up -d --build
+# 查看：   docker compose -f deploy/docker-compose.yml logs -f
+# 停止：   docker compose -f deploy/docker-compose.yml down
+#
+# 安全说明：
+#   - 端口默认只绑定 127.0.0.1，由反向代理（Caddy/Nginx）对外提供 HTTPS；
+#     如需直接对外，在 deploy/.env 里设 HYPER_ENGINE_BIND=0.0.0.0（不推荐，明文）。
+#   - 令牌经 deploy/.env 注入，绝不写进镜像；该文件不要提交到 git。
+#   - 容器以非 root 运行、根文件系统只读、丢弃全部 capabilities。
+
+services:
+  hyper-engine:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: hyperagent-engine:0.1.0
+    container_name: hyperagent-engine
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      HYPER_ENGINE_HOST: "0.0.0.0"
+      HYPER_ENGINE_PORT: "21121"
+      HYPERAGENT_DATA_ROOT: "/data"
+
+    ports:
+      # 默认仅本机；改 HYPER_ENGINE_BIND=0.0.0.0 才会暴露到所有网卡
+      - "${HYPER_ENGINE_BIND:-127.0.0.1}:21121:21121"
+
+    volumes:
+      - hyperagent-data:/data
+
+    # ── 运行时加固 ──
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:21121/health',timeout=4).status==200 else 1)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  hyperagent-data:

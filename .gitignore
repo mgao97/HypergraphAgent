@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+data/
+*.sqlite3
+*.npz
+!examples/**/*.json
+.pytest_cache/

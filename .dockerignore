@@ -1,0 +1,23 @@
+# 构建上下文排除项（Dockerfile 位于 deploy/，上下文为项目根）
+.git/
+.gitignore
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# 数据与机密：绝不进镜像
+data/
+*.sqlite3
+*.npz
+.env
+deploy/.env
+deploy/*.secret
+
+# 文档/脚本不必进运行镜像
+docs/
+scripts/
+deploy/

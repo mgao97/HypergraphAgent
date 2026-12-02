@@ -1,0 +1,19 @@
+# HyperAgent 轻量本地优先依赖。
+# 引擎核心（超图数据/经典算法/HTTP/MCP）—— 必装
+numpy>=1.24
+scipy>=1.10
+networkx>=3.0
+pydantic>=2.5
+fastapi>=0.110
+uvicorn[standard]>=0.29
+httpx>=0.27
+python-dotenv>=1.0
+mcp>=1.2
+
+# 超图机器学习（hyper_ml）—— 纯 numpy/scipy 实现，核心已可训练
+# 如需 torch/torch-geometric 后端扩展时再安装：
+# torch>=2.1
+# torch-geometric>=2.4
+
+# Agent 运行时（agent_runtime，OpenAI 兼容模型网关）
+openai>=1.30

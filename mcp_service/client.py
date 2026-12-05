@@ -67,7 +67,7 @@ class EngineClient:
         return sid
 
     async def list_tools(self) -> dict:
-        resp = await self._client.get("/tools")
+        resp = await self._client.get("/tools", headers=self._headers())
         resp.raise_for_status()
         return resp.json()
 

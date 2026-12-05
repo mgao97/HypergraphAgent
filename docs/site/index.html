@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HyperAgent 文档 · 超图智能体工程</title>
+<meta name="description" content="HyperAgent：面向超图数据的智能体工程骨架。文档涵盖架构、快速开始、工具目录、HTTP API 与部署。" />
+<style>
+  :root{
+    --bg:#0d1117; --bg-soft:#161b22; --bg-elev:#1c2330; --border:#2b3442;
+    --fg:#e6edf3; --fg-soft:#9aa7b4; --fg-dim:#6e7b8b;
+    --accent:#4c9aff; --accent-2:#38d9a9; --warn:#f0a800; --danger:#ff6b6b;
+    --code-bg:#0b1b2b; --link:#6cb6ff;
+    --sidebar-w:288px; --radius:12px;
+    --shadow:0 8px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;line-height:1.72;-webkit-font-smoothing:antialiased}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ── top bar ── */
+  header.topbar{position:fixed;top:0;left:0;right:0;height:58px;z-index:50;
+    display:flex;align-items:center;gap:14px;padding:0 20px;
+    background:rgba(13,17,23,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+  .brand .logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:grid;place-items:center;font-size:14px;font-weight:800;color:#06121f}
+  .brand small{color:var(--fg-dim);font-weight:500;font-size:12px;margin-left:2px}
+  .topbar .spacer{flex:1}
+  .badge{font-size:12px;color:var(--fg-soft);border:1px solid var(--border);border-radius:999px;padding:3px 10px;background:var(--bg-soft)}
+  .badge.wip{color:var(--warn);border-color:#4a3a10}
+  .menu-btn{display:none;background:none;border:1px solid var(--border);color:var(--fg);border-radius:8px;padding:6px 10px;cursor:pointer}
+
+  /* ── layout ── */
+  .layout{display:flex;padding-top:58px}
+  nav.sidebar{position:fixed;top:58px;bottom:0;left:0;width:var(--sidebar-w);overflow-y:auto;
+    border-right:1px solid var(--border);background:var(--bg-soft);padding:20px 14px 60px}
+  nav.sidebar h4{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:var(--fg-dim);margin:20px 10px 8px}
+  nav.sidebar a{display:block;padding:7px 12px;border-radius:8px;color:var(--fg-soft);font-size:13.5px;border-left:2px solid transparent}
+  nav.sidebar a:hover{background:var(--bg-elev);color:var(--fg);text-decoration:none}
+  nav.sidebar a.active{color:var(--fg);background:var(--bg-elev);border-left-color:var(--accent)}
+  main{margin-left:var(--sidebar-w);flex:1;min-width:0;padding:34px 46px 120px;max-width:1080px}
+  section{scroll-margin-top:76px;padding-top:8px;margin-bottom:44px}
+  h1{font-size:30px;margin:0 0 6px;letter-spacing:-.3px}
+  h2{font-size:22px;margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+  h3{font-size:17px;margin:24px 0 8px;color:#d7e2ee}
+  p{color:#c7d2dd}
+  .lead{color:var(--fg-soft);font-size:16px;max-width:72ch}
+  ul{padding-left:22px}
+  li{margin:4px 0}
+  code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;font-size:12.5px;
+    background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:1.5px 6px;color:#a5d6ff}
+  pre{position:relative;background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius);
+    padding:16px 18px;overflow:auto;margin:14px 0}
+  pre code{background:none;border:none;padding:0;color:#c9d7e4;font-size:12.8px;line-height:1.7}
+  .copy{position:absolute;top:9px;right:9px;font-size:11px;color:var(--fg-soft);background:var(--bg-elev);
+    border:1px solid var(--border);border-radius:7px;padding:4px 9px;cursor:pointer}
+  .copy:hover{color:var(--fg);border-color:var(--accent)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+  th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--bg-soft);color:var(--fg-soft);font-weight:600;white-space:nowrap}
+  tr:nth-child(even) td{background:rgba(255,255,255,.012)}
+  .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--fg-soft);background:var(--bg-soft)}
+  .callout{border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--bg-soft);
+    border-radius:10px;padding:12px 16px;margin:16px 0;color:#c7d2dd;font-size:14px}
+  .callout.warn{border-left-color:var(--warn)}
+  .callout.ok{border-left-color:var(--accent-2)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:16px 0}
+  .card{border:1px solid var(--border);background:var(--bg-soft);border-radius:var(--radius);padding:15px 16px;box-shadow:var(--shadow)}
+  .card h4{margin:0 0 6px;font-size:14.5px}
+  .card p{margin:0;font-size:13px;color:var(--fg-soft)}
+  .card .path{font-family:monospace;font-size:12px;color:var(--accent-2)}
+
+  /* ── arch diagram ── */
+  .arch{background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius);padding:18px;
+    font-family:monospace;font-size:12px;color:#9fd0ff;white-space:pre;overflow:auto;line-height:1.6}
+
+  /* ── tools ── */
+  .tool-filter{width:100%;padding:11px 14px;margin:8px 0 20px;background:var(--bg-soft);border:1px solid var(--border);
+    border-radius:10px;color:var(--fg);font-size:14px}
+  .tool-filter::placeholder{color:var(--fg-dim)}
+  .tool-group{margin-bottom:26px}
+  .tool-group > h3{display:flex;align-items:center;gap:10px}
+  .tool{border:1px solid var(--border);background:var(--bg-soft);border-radius:10px;padding:13px 15px;margin:10px 0}
+  .tool .name{font-family:monospace;font-size:14px;color:var(--accent);font-weight:600}
+  .tool .cat{font-size:11px;color:var(--fg-dim);margin-left:8px}
+  .tool .desc{margin:7px 0 0;font-size:13.5px;color:#c7d2dd;white-space:pre-line}
+  .tool .params{margin-top:9px;font-size:12.5px;color:var(--fg-soft)}
+  .tool .params b{color:#a5d6ff;font-weight:600}
+  .pill{font-size:11px;border:1px solid #2f4a63;color:#8fc7ff;background:#0f2233;border-radius:6px;padding:1px 7px;margin-right:6px}
+  .hidden{display:none!important}
+
+  /* endpoint */
+  .ep{display:flex;gap:10px;align-items:center;font-family:monospace;font-size:13px;margin:6px 0}
+  .verb{font-weight:700;font-size:11px;border-radius:6px;padding:2px 8px;min-width:54px;text-align:center}
+  .get{background:#12351f;color:#57d38c;border:1px solid #1c5334}
+  .post{background:#183048;color:#6cb6ff;border:1px solid #21486e}
+  .del{background:#3a1c1c;color:#ff8f8f;border:1px solid #5c2929}
+
+  .readiness li{list-style:none;position:relative;padding-left:26px;margin:7px 0}
+  .readiness li::before{position:absolute;left:0;top:0}
+  .readiness li.yes::before{content:"✓";color:var(--accent-2);font-weight:800}
+  .readiness li.no::before{content:"✕";color:var(--danger);font-weight:800}
+  .readiness li.part::before{content:"!";color:var(--warn);font-weight:800}
+
+  footer{margin-left:var(--sidebar-w);padding:26px 46px 50px;border-top:1px solid var(--border);color:var(--fg-dim);font-size:12.5px}
+
+  @media (max-width:960px){
+    nav.sidebar{transform:translateX(-100%);transition:.25s;z-index:60}
+    nav.sidebar.open{transform:none}
+    main{margin-left:0;padding:26px 20px 100px}
+    footer{margin-left:0;padding:22px 20px}
+    .menu-btn{display:block}
+  }
+  .backdrop{display:none}
+  @media (max-width:960px){.backdrop.show{display:block;position:fixed;inset:58px 0 0;background:rgba(0,0,0,.5);z-index:55}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+  <div class="brand">
+    <span class="logo">H</span>
+    HyperAgent <small>文档</small>
+  </div>
+  <div class="spacer"></div>
+  <span class="badge">v0.1.0</span>
+  <span class="badge wip" title="部分发布要件仍待补齐">预发布</span>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar">
+    <h4>开始</h4>
+    <a href="#overview">概览</a>
+    <a href="#architecture">架构总览</a>
+    <a href="#dataflow">一次问答的数据流</a>
+    <h4>使用</h4>
+    <a href="#quickstart">快速开始</a>
+    <a href="#env">环境变量</a>
+    <a href="#tools">工具目录（25）</a>
+    <a href="#httpapi">HTTP API</a>
+    <a href="#mcp">MCP 接入</a>
+    <h4>工程</h4>
+    <a href="#modules">模块清单</a>
+    <a href="#extension">扩展指南</a>
+    <a href="#deploy">部署与外网访问</a>
+    <h4>发布</h4>
+    <a href="#readiness">打包发布就绪度</a>
+  </nav>
+
+  <main>
+    <!-- OVERVIEW -->
+    <section id="overview">
+      <h1>HyperAgent</h1>
+      <p class="lead">面向 <b>超图（hypergraph）数据</b> 的智能体工程骨架：把超图的数据、经典算法与超图神经网络（HGNN 家族）统一封装成“引擎工具”，再交给大模型编排，形成
+        <b>自然语言 → 工具调用 → 超图分析/训练/推理 → 结论</b> 的闭环。</p>
+
+      <div class="grid">
+        <div class="card"><h4>超图原生</h4><p>关联矩阵 COO 数据模型，节点度/超边基数/s-连通/团星展开/超图 PageRank。</p></div>
+        <div class="card"><h4>HGNN 家族</h4><p>HGNN / HyperGCN / HNHN / UniGNN，纯 numpy/scipy 实现，可直接训练与推理。</p></div>
+        <div class="card"><h4>工具目录 SSOT</h4><p>25 个工具在一处声明，HTTP / MCP / Agent 三条通道自动对齐。</p></div>
+        <div class="card"><h4>轻量本地优先</h4><p>默认文件存储、无外部数据库、无 Docker 强依赖，一个 Python 进程跑通全链路。</p></div>
+      </div>
+
+      <div class="callout ok">
+        <b>设计基线：</b>借鉴 iGraph 的模块化工程结构（引擎 / MCP / Agent 分层 + 工具目录单一真相源），但为超图场景全新重写。
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section id="architecture">
+      <h2>架构总览</h2>
+      <p>严格单向依赖：<code>agent_runtime → mcp_service → hyper_engine</code>。上层不反向依赖，工具目录（<code>hyper_engine/tool_catalog.py</code>）是唯一的工具真相源。</p>
+      <div class="arch">┌──────────────────────────────────────────────────────────────┐
+│  agent_runtime/          Agent 运行时（模型编排）             │
+│  config · model_gateway · tool_bridge · agent loop · memory   │
+└───────────────▲──────────────────────────────┬───────────────┘
+                │ 工具声明 / 执行               │ ← 也作为独立 MCP Server
+┌───────────────┴──────────────────────────────┴───────────────┐
+│  mcp_service/            MCP 层（动态注册 + 纯转发）           │
+│  bridge（catalog→MCP工具）· client（唯一出站 HTTP 通道）· stdio│
+└───────────────▲──────────────────────────────┬───────────────┘
+                │ HTTP（/sessions/{sid}/tools/{name}）           │
+┌───────────────┴──────────────────────────────┴───────────────┐
+│  hyper_engine/           超图引擎（数据 + 计算 + 服务）        │
+│  app(FastAPI) · service · session · job_manager               │
+│  tool_catalog(SSOT) · tool_execution · compute · storage      │
+│  hyper_ml/               超图神经网络（HGNN/HGCN/HNHN/UniGNN）│
+└──────────────────────────────────────────────────────────────┘</div>
+    </section>
+
+    <!-- DATAFLOW -->
+    <section id="dataflow">
+      <h2>一次问答的数据流</h2>
+      <pre><code>用户问题
+  └─ Agent 循环：system + memory + 问题 → 模型网关(LLM)
+        ├─ 模型返回工具调用 → 工具桥 → EngineClient → 引擎 HTTP API
+        │        └─ 引擎按 catalog 分发：会话层 / 服务层 / 纯计算(compute)
+        │        └─ 结果回灌对话（异步作业自动轮询到终态）
+        └─ 模型输出最终答案 → 返回用户</code></pre>
+    </section>
+
+    <!-- QUICKSTART -->
+    <section id="quickstart">
+      <h2>快速开始</h2>
+
+      <h3>1. 安装</h3>
+      <pre><code>pip install -r requirements.txt      # 核心（numpy/scipy/networkx/fastapi/mcp/httpx…）
+pip install openai                   # 可选：Agent 需要 OpenAI 兼容 SDK</code></pre>
+
+      <h3>2. 启动引擎（HTTP）</h3>
+      <pre><code>python -m hyper_engine api           # 默认 127.0.0.1:21121，数据根 ./data
+# 或指定：
+HYPERAGENT_DATA_ROOT=./data HYPER_ENGINE_PORT=21121 python -m hyper_engine api
+
+curl http://127.0.0.1:21121/health   # 自检</code></pre>
+
+      <h3>3. 以 MCP Server 方式接入（stdio）</h3>
+      <pre><code>python -m hyper_engine mcp</code></pre>
+      <p>任何兼容 MCP 的客户端都可发现引擎的全部 25 个工具（动态注册，无需在客户端硬编码）。</p>
+
+      <h3>4. 运行 Agent</h3>
+      <pre><code>export HYPER_LLM_BASE_URL=http://127.0.0.1:8000/v1
+export HYPER_LLM_API_KEY=sk-local
+export HYPER_LLM_MODEL=qwen2.5-7b-instruct
+export HYPER_ENGINE_URL=http://127.0.0.1:21121
+
+python -m agent_runtime "加载内置数据集 hypergraph-small，说说它的社群结构"
+python -m agent_runtime                       # 交互式对话</code></pre>
+
+      <h3>5. 端到端 Demo（无需 LLM）</h3>
+      <pre><code>python scripts/demo_hyperagent.py            # 需先启动引擎</code></pre>
+    </section>
+
+    <!-- ENV -->
+    <section id="env">
+      <h2>环境变量</h2>
+      <table>
+        <thead><tr><th>变量</th><th>默认</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>HYPERAGENT_DATA_ROOT</code></td><td><code>./data</code></td><td>所有持久化数据的根目录</td></tr>
+          <tr><td><code>HYPER_ENGINE_HOST</code> / <code>HYPER_ENGINE_PORT</code></td><td><code>127.0.0.1</code> / <code>21121</code></td><td>引擎 HTTP 监听</td></tr>
+          <tr><td><code>HYPER_ENGINE_API_KEY</code></td><td>空</td><td>访问令牌；设置后所有接口需携带 <code>X-API-Key</code> 或 <code>Authorization: Bearer</code>（<code>/health</code> 豁免）。<b>对外暴露时必填</b></td></tr>
+          <tr><td><code>HYPER_ENGINE_URL</code></td><td><code>http://{host}:{port}</code></td><td>上层访问引擎的地址</td></tr>
+          <tr><td><code>HYPER_MCP_PORT</code></td><td><code>21122</code></td><td>MCP 端口预留</td></tr>
+          <tr><td><code>HYPER_LLM_BASE_URL</code> / <code>HYPER_LLM_API_KEY</code> / <code>HYPER_LLM_MODEL</code></td><td>—</td><td>OpenAI 兼容模型网关</td></tr>
+          <tr><td><code>HYPER_AGENT_USER_ID</code> / <code>HYPER_AGENT_SESSION_ID</code></td><td><code>agent</code> / <code>agent-default</code></td><td>Agent 使用的身份与会话</td></tr>
+          <tr><td><code>HYPER_AGENT_TOOL_MODE</code></td><td><code>native</code></td><td><code>native</code>（function calling）或 <code>text</code>（文本协议）</td></tr>
+          <tr><td><code>HYPER_AGENT_MAX_STEPS</code></td><td><code>8</code></td><td>单次问答的最大循环步数</td></tr>
+          <tr><td><code>HYPER_STORAGE_BACKEND</code></td><td><code>file</code></td><td>存储后端：<code>memory</code> / <code>file</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- TOOLS -->
+    <section id="tools">
+      <h2>工具目录（SSOT · 25 个工具）</h2>
+      <p>所有下游消费方（MCP 注册、Agent 工具声明、<code>execute_tool</code> 分发）都从 <a href="file:///home/user/GSK/mgao/HyperAgent/hyper_engine/tool_catalog.py">tool_catalog.py</a> 读取，不再各自维护副本。</p>
+      <input class="tool-filter" id="toolFilter" type="text" placeholder="搜索工具名、分组或描述…（例如 centrality / 相似度 / 训练）" />
+      <div id="toolList"></div>
+      <p id="toolEmpty" class="callout hidden">没有匹配的工具。</p>
+    </section>
+
+    <!-- HTTP API -->
+    <section id="httpapi">
+      <h2>HTTP API</h2>
+      <p>基址：<code>http://127.0.0.1:21121</code>。用户身份由请求头 <code>X-User-ID</code> 指定（缺省 <code>default</code>）。设置令牌后，除 <code>/</code>、<code>/health</code>、<code>/docs</code>、<code>/openapi.json</code> 外的接口均需鉴权。</p>
+
+      <h3>基础</h3>
+      <div class="ep"><span class="verb get">GET</span><code>/health</code><span style="color:var(--fg-dim)">— 探活（豁免鉴权）</span></div>
+      <div class="ep"><span class="verb get">GET</span><code>/tools</code><span style="color:var(--fg-dim)">— 列出工具目录</span></div>
+      <div class="ep"><span class="verb get">GET</span><code>/datasets?scope=all|global|user</code></div>
+
+      <h3>会话</h3>
+      <div class="ep"><span class="verb get">GET</span><code>/sessions</code></div>
+      <div class="ep"><span class="verb post">POST</span><code>/sessions/{session_id}?name=</code></div>
+      <div class="ep"><span class="verb del">DELETE</span><code>/sessions/{session_id}</code></div>
+
+      <h3>超图</h3>
+      <div class="ep"><span class="verb post">POST</span><code>/sessions/{session_id}/hypergraph/load_text</code></div>
+      <div class="ep"><span class="verb post">POST</span><code>/sessions/{session_id}/hypergraph/clear</code></div>
+      <div class="ep"><span class="verb get">GET</span><code>/sessions/{session_id}/hypergraph/info</code></div>
+      <div class="ep"><span class="verb get">GET</span><code>/sessions/{session_id}/hypergraph/document</code></div>
+
+      <h3>工具调用</h3>
+      <div class="ep"><span class="verb post">POST</span><code>/sessions/{session_id}/tools/{tool_name}</code></div>
+      <pre><code>curl -X POST http://127.0.0.1:21121/sessions/s1/tools/compute_node_degrees \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: &lt;token&gt;" \
+  -d '{"arguments": {"top_k": 5}}'</code></pre>
+
+      <h3>异步作业</h3>
+      <div class="ep"><span class="verb get">GET</span><code>/sessions/{session_id}/jobs/{job_id}</code></div>
+      <div class="ep"><span class="verb get">GET</span><code>/sessions/{session_id}/jobs/{job_id}/progress?after_seq=&amp;limit=</code></div>
+      <div class="ep"><span class="verb post">POST</span><code>/sessions/{session_id}/jobs/{job_id}/cancel</code></div>
+      <div class="callout">引擎自动生成了交互式接口文档：<code>/docs</code>（Swagger UI）与 <code>/openapi.json</code>。</div>
+    </section>
+
+    <!-- MCP -->
+    <section id="mcp">
+      <h2>MCP 接入</h2>
+      <p>MCP 服务把工具目录动态注册为 MCP 工具（用 <code>inspect.Signature</code> 生成带真实参数名的 handler），并通过唯一的出站通道 <code>EngineClient</code> 转发到引擎 HTTP。上层无需硬编码任何工具。</p>
+      <pre><code>python -m hyper_engine mcp      # stdio 传输
+# 或
+python -m mcp_service</code></pre>
+      <p>MCP（stdio）与 Agent 都经 <code>EngineClient</code> 出站，会自动带上 <code>HYPER_ENGINE_API_KEY</code>，无需额外配置。</p>
+    </section>
+
+    <!-- MODULES -->
+    <section id="modules">
+      <h2>模块清单</h2>
+      <table>
+        <thead><tr><th>模块</th><th>职责</th><th>关键文件</th></tr></thead>
+        <tbody>
+          <tr><td><code>hyper_engine/</code></td><td>超图数据容器、序列化、存储后端、经典算法、会话与异步作业、HTTP 服务</td>
+            <td><a href="file:///home/user/GSK/mgao/HyperAgent/hyper_engine/tool_catalog.py">tool_catalog.py</a> · <a href="file:///home/user/GSK/mgao/HyperAgent/hyper_engine/service.py">service.py</a> · <a href="file:///home/user/GSK/mgao/HyperAgent/hyper_engine/compute.py">compute.py</a></td></tr>
+          <tr><td><code>hyper_ml/</code></td><td>超图神经网络：算子、训练、推理、指标、模型工件、内置数据集</td>
+            <td><a href="file:///home/user/GSK/mgao/HyperAgent/hyper_ml/model.py">model.py</a> · <a href="file:///home/user/GSK/mgao/HyperAgent/hyper_ml/trainer.py">trainer.py</a></td></tr>
+          <tr><td><code>mcp_service/</code></td><td>把工具目录动态注册为 MCP 工具并转发到引擎</td>
+            <td><a href="file:///home/user/GSK/mgao/HyperAgent/mcp_service/bridge.py">bridge.py</a> · <a href="file:///home/user/GSK/mgao/HyperAgent/mcp_service/client.py">client.py</a></td></tr>
+          <tr><td><code>agent_runtime/</code></td><td>配置、模型网关、工具桥、Agent 循环、会话记忆</td>
+            <td><a href="file:///home/user/GSK/mgao/HyperAgent/agent_runtime/agent.py">agent.py</a> · <a href="file:///home/user/GSK/mgao/HyperAgent/agent_runtime/tool_bridge.py">tool_bridge.py</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- EXTENSION -->
+    <section id="extension">
+      <h2>扩展指南</h2>
+      <h3>新增一个超图算法 / 工具</h3>
+      <ol>
+        <li>在 <a href="file:///home/user/GSK/mgao/HyperAgent/hyper_engine/compute.py">compute.py</a> 实现算法并登记进 <code>TOOL_METHODS</code>；</li>
+        <li>在 <a href="file:///home/user/GSK/mgao/HyperAgent/hyper_engine/tool_catalog.py">tool_catalog.py</a> 追加一条规格（name / description / inputSchema / category）；</li>
+        <li>在 <a href="file:///home/user/GSK/mgao/HyperAgent/hyper_engine/tool_execution.py">tool_execution.py</a> 声明读写资源；</li>
+        <li>完成——MCP 注册、Agent 工具声明、HTTP 分发<b>全部自动生效</b>。</li>
+      </ol>
+      <h3>新增一个 HGNN 算子</h3>
+      <p>在 <a href="file:///home/user/GSK/mgao/HyperAgent/hyper_ml/operators.py">operators.py</a> 增加算子分支，并在 <code>MODELS</code> 中登记名称，即可被 <code>train_hypergraph_model</code> 直接使用。</p>
+    </section>
+
+    <!-- DEPLOY -->
+    <section id="deploy">
+      <h2>部署与外网访问</h2>
+      <p>目标：在本机部署引擎，让其它机器（含跨网络）都能访问。</p>
+
+      <h3>对外监听 + 开启鉴权</h3>
+      <pre><code>cd HyperAgent
+export HYPER_ENGINE_API_KEY=$(openssl rand -hex 16)   # 生成并妥善保存
+bash scripts/serve_public.sh                           # 绑定 0.0.0.0:21121
+# 等价裸命令：
+HYPER_ENGINE_HOST=0.0.0.0 HYPER_ENGINE_API_KEY=&lt;token&gt; python -m hyper_engine api</code></pre>
+      <div class="callout warn">引擎自身不提供 TLS。<b>跨公网务必走 HTTPS 反代</b>，否则令牌会明文传输。</div>
+
+      <h3>暴露方式（二选一）</h3>
+      <p><b>A. 有公网 IP / 云服务器</b>：安全组放通端口（推荐只开 443），用 Nginx/Caddy 做 HTTPS 反代。</p>
+      <pre><code># Caddy（自动申请证书）
+hyper.example.com {
+    reverse_proxy 127.0.0.1:21121
+}</code></pre>
+      <p><b>B. 没有公网 IP（位于 NAT / 家庭网络后）——用隧道</b>：</p>
+      <pre><code>cloudflared tunnel --url http://127.0.0.1:21121   # 得到 https://xxx.trycloudflare.com
+ngrok http 21121                                   # 或 ngrok</code></pre>
+
+      <h3>本仓部署产物（二选一）</h3>
+      <table>
+        <thead><tr><th>产物</th><th>路径</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>镜像定义</td><td><a href="file:///home/user/GSK/mgao/HyperAgent/deploy/Dockerfile">deploy/Dockerfile</a></td><td>多阶段构建、非 root、只读根、数据卷 <code>/data</code></td></tr>
+          <tr><td>编排</td><td><a href="file:///home/user/GSK/mgao/HyperAgent/deploy/docker-compose.yml">deploy/docker-compose.yml</a></td><td>端口/卷/加固/重启策略一站式</td></tr>
+          <tr><td>systemd 单元</td><td><a href="file:///home/user/GSK/mgao/HyperAgent/deploy/hyperagent-engine.service">deploy/hyperagent-engine.service</a></td><td>原生 Python 托管，开机自启 + 崩溃重启 + 内核级加固</td></tr>
+          <tr><td>部署变量</td><td><a href="file:///home/user/GSK/mgao/HyperAgent/deploy/.env.example">deploy/.env.example</a></td><td>令牌与监听绑定</td></tr>
+        </tbody>
+      </table>
+      <pre><code># 方式 A：Docker Compose（推荐）
+cp deploy/.env.example deploy/.env
+sed -i "s/change-me.*/$(openssl rand -hex 32)/" deploy/.env
+docker compose -f deploy/docker-compose.yml up -d --build</code></pre>
+    </section>
+
+    <!-- READINESS -->
+    <section id="readiness">
+      <h2>打包发布就绪度</h2>
+      <p class="lead">结论：<b>“可运行、可部署”已就绪，“可分发为包 / 正式 release”尚缺若干工程要件。</b> 详见下表。</p>
+
+      <h3>已具备</h3>
+      <ul class="readiness">
+        <li class="yes">分层与单一真相源清晰，代码约 6.2k 行、61 个受版本控制文件</li>
+        <li class="yes">部署产物齐全：Dockerfile（多阶段 / 非 root / 只读根）、docker-compose、systemd 单元、serve_public.sh</li>
+        <li class="yes">安全基线：API Key 鉴权（<code>hmac.compare_digest</code>）、<code>.env</code> 已忽略、密钥运行期注入</li>
+        <li class="yes">文档：README（安装/运行/部署）+ 架构说明 + 本网页</li>
+        <li class="yes">版本号已定义：<code>__version__ = "0.1.0"</code>（模块 / FastAPI / 镜像标签一致）</li>
+      </ul>
+
+      <h3>待补齐（发布阻塞项）</h3>
+      <ul class="readiness">
+        <li class="no"><b>无可安装的包定义</b>：缺 <code>pyproject.toml</code> / <code>setup.py</code>，无法 <code>pip install</code>，也没有 console_scripts 入口</li>
+        <li class="no"><b>无 LICENSE</b>：缺少授权文件，正式开源/分发前必须确定许可证</li>
+        <li class="no"><b>无测试</b>：仓库内无任何 test 目录或用例，缺少回归保障</li>
+        <li class="no"><b>无 CI</b>：无 GitHub Actions 等流水线（构建 / 测试 / 镜像发布）</li>
+        <li class="part"><b>依赖未锁版本</b>：<code>requirements.txt</code> 仅用 <code>&gt;=</code> 下限，未固定可复现版本</li>
+        <li class="part"><b>工作区未提交</b>：<code>mcp_service/client.py</code> 有改动，<code>scripts/case_demo.sh</code>、<code>scripts/engine_repl.py</code> 未纳入版本控制</li>
+        <li class="part"><b>文档一致性</b>：<code>train_hypergraph_model</code> 描述提到 <code>get_job_status</code> / <code>get_job_result</code>，但工具目录中并无同名工具（作业查询实际走 HTTP <code>/jobs/{id}</code>）</li>
+        <li class="part"><b>无 CHANGELOG / 语义化版本发布流程</b></li>
+      </ul>
+
+      <div class="callout">
+        <b>建议的最小发布路径：</b>①补 <code>pyproject.toml</code> + 包入口；②确定并加入 LICENSE；③补一组针对引擎/工具的最小回归测试；④锁依赖版本；⑤修正文档不一致；⑥打 <code>v0.1.0</code> tag 并附 CHANGELOG。
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  HyperAgent · 文档网页（静态，单文件，无需构建） · 由仓库内 README / 架构文档 / 工具目录生成 · 版本 v0.1.0
+</footer>
+
+<script>
+  // ── 工具目录数据 ──
+  const TOOLS = [
+    {c:"data", n:"load_hypergraph", d:"从超边列表文本加载超图到当前会话并覆盖原有超图。每行一条超边，行内以空格/逗号/Tab 分隔节点，例如 A B C 表示超边 {A,B,C}。返回加载状态、节点数、超边数与版本号。", p:[["hyperedge_text","string","必填 · 超边列表文本"],["name","string","可选 · 超图名称"]]},
+    {c:"data", n:"clear_hypergraph", d:"清空当前会话中的超图数据。返回成功状态与新的版本号。", p:[]},
+    {c:"data", n:"get_hypergraph_info", d:"获取当前超图的规模与结构概览：节点数、超边数、关联数、稠密度、度分布统计、关联矩阵元信息等。", p:[]},
+
+    {c:"structure", n:"compute_node_degrees", d:"计算节点度 d(v)（节点所属超边数量）的统计分布与度数最高的节点。", p:[["top_k","integer","可选 · 默认 10 · 最高度节点数"]]},
+    {c:"structure", n:"compute_hyperedge_cardinalities", d:"计算超边度 δ(e)（超边包含的节点数目）的统计分布与基数最大的超边。", p:[["top_k","integer","可选 · 默认 10 · 最大超边数"]]},
+    {c:"structure", n:"find_s_connected_components", d:"查找 s-连通分量：两个节点至少共享 s 条超边才视为连通。返回分量数量、最大分量规模与各分量节点预览。", p:[["s","integer","可选 · 默认 1 · 最小共享超边数"]]},
+    {c:"structure", n:"get_hyperedge_members", d:"返回指定超边包含的节点列表。", p:[["hyperedge","id|str","必填 · 超边 id 或名称"]]},
+    {c:"structure", n:"get_node_hyperedges", d:"返回指定节点所属的超边列表。", p:[["node","id|str","必填 · 节点 id 或名称"]]},
+    {c:"structure", n:"find_isolated_nodes", d:"查找不属于任何超边的孤立节点。返回孤立节点数量与预览。", p:[]},
+
+    {c:"transform", n:"to_clique_graph", d:"把超图做团展开（clique expansion）得到普通图：两节点之间的边权为共同超边权重之和。返回边数、节点数与边预览。", p:[]},
+    {c:"transform", n:"to_star_graph", d:"把超图做星展开（star expansion）得到节点-超边二部图。返回二部图节点数（num_nodes + num_hyperedges）与二部边数。", p:[]},
+
+    {c:"centrality", n:"compute_centrality", d:"在团展开投影图上计算节点中心性。", p:[["kind","enum","必填 · degree | betweenness | closeness | eigenvector | pagerank"],["top_k","integer","可选 · 默认 10"]]},
+    {c:"centrality", n:"compute_hypergraph_pagerank", d:"计算超图原生 PageRank：在节点-超边随机游走上求稳态分布（无需图形投影）。", p:[["damping","number","可选 · 默认 0.85"],["top_k","integer","可选 · 默认 10"]]},
+
+    {c:"community", n:"detect_communities", d:"在团展开投影图上做社群检测。返回社群数量、模块度与各社群节点预览。", p:[["algorithm","enum","可选 · louvain | greedy_modularity | label_propagation"]]},
+
+    {c:"path", n:"shortest_path", d:"在团展开投影图上求两节点间最短路径。", p:[["source","id|str","必填"],["target","id|str","必填"]]},
+    {c:"path", n:"average_shortest_path_length", d:"在团展开投影图的最大连通分量上计算平均最短路径长度。", p:[]},
+
+    {c:"similarity", n:"hyperedge_similarity", d:"计算两条超边的 Jaccard 相似度（基于成员节点集合）。", p:[["hyperedge_a","id|str","必填"],["hyperedge_b","id|str","必填"]]},
+    {c:"similarity", n:"node_similarity", d:"计算两节点的相似度（基于共享超边集合的 Jaccard）。", p:[["node_a","id|str","必填"],["node_b","id|str","必填"]]},
+
+    {c:"dataset", n:"list_datasets", d:"列出可用的超图数据集（全局共享 + 当前用户私有）。", p:[["scope","enum","可选 · global | user | all（默认 all）"]]},
+    {c:"dataset", n:"load_dataset", d:"把数据集加载到当前会话并覆盖原有超图。", p:[["dataset_id","string","必填"],["scope","enum","可选 · global | user（默认 global）"]]},
+    {c:"dataset", n:"list_builtin_datasets", d:"列出内置超图数据集（带社区结构与节点标签，用于节点分类演示）。", p:[]},
+
+    {c:"ml", n:"train_hypergraph_model", d:"在当前超图上训练节点分类超图神经网络（异步作业）。要求当前超图带 node_label（可选 node_feat、train/val/test 掩码）。返回 async=true、job_id、status='queued'；训练为长耗时作业，请轮询作业状态到终态后读取指标，期间勿重复提交。", p:[["model","enum","可选 · hgnn | hgcn | hnhn | unignn（默认 hgnn）"],["hidden","integer","可选 · 默认 16"],["layers","integer","可选 · 默认 2"],["dropout","number","可选 · 默认 0.5"],["lr","number","可选 · 默认 0.05"],["epochs","integer","可选 · 默认 200"],["weight_decay","number","可选 · 默认 5e-4"],["patience","integer","可选 · 默认 60"],["seed","integer","可选 · 默认 42"],["model_id","string","可选 · 模型保存名"],["save","boolean","可选 · 默认 true"]]},
+    {c:"ml", n:"infer_hypergraph_model", d:"用已保存的超图神经网络模型对当前超图做节点分类推理。返回预测预览、类别名；若当前超图带标签，同时返回准确率与 macro-F1。", p:[["model_id","string","必填 · 见 list_models"],["top_k","integer","可选 · 默认 20 · 高置信度预测预览条数"],["include_embeddings","boolean","可选 · 默认 false"]]},
+    {c:"ml", n:"list_models", d:"列出当前用户已保存的超图神经网络模型工件。返回模型元信息列表。", p:[]},
+    {c:"ml", n:"delete_model", d:"删除指定的模型工件。", p:[["model_id","string","必填"]]}
+  ];
+
+  const CAT_LABEL = {data:"数据",structure:"结构",transform:"变换",centrality:"中心性",community:"社群",path:"路径",similarity:"相似度",dataset:"数据集",ml:"机器学习"};
+
+  function renderTools(){
+    const host = document.getElementById("toolList");
+    const groups = {};
+    TOOLS.forEach(t => (groups[t.c] = groups[t.c] || []).push(t));
+    let html = "";
+    for (const cat of Object.keys(groups)){
+      html += '<div class="tool-group" data-cat="'+cat+'"><h3>'+CAT_LABEL[cat]+' <span class="tag">'+cat+' · '+groups[cat].length+'</span></h3>';
+      groups[cat].forEach(t=>{
+        const params = t.p.length
+          ? '<div class="params">参数：'+t.p.map(x=>'<span class="pill">'+x[0]+'</span>'+x[2]).join('　')+'</div>'
+          : '<div class="params">参数：无</div>';
+        html += '<div class="tool" data-search="'+esc((t.n+' '+t.c+' '+t.d).toLowerCase())+'">'
+          + '<span class="name">'+t.n+'</span><span class="cat">'+cat+'</span>'
+          + '<p class="desc">'+esc(t.d)+'</p>'+params+'</div>';
+      });
+      html += '</div>';
+    }
+    host.innerHTML = html;
+  }
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  renderTools();
+
+  // 工具搜索
+  document.getElementById("toolFilter").addEventListener("input", e=>{
+    const q = e.target.value.trim().toLowerCase();
+    let any = false;
+    document.querySelectorAll("#toolList .tool").forEach(el=>{
+      const hit = !q || el.dataset.search.includes(q);
+      el.classList.toggle("hidden", !hit);
+      if (hit) any = true;
+    });
+    document.querySelectorAll("#toolList .tool-group").forEach(g=>{
+      const visible = [...g.querySelectorAll(".tool")].some(t=>!t.classList.contains("hidden"));
+      g.classList.toggle("hidden", !visible);
+    });
+    document.getElementById("toolEmpty").classList.toggle("hidden", any);
+  });
+
+  // 复制按钮
+  document.querySelectorAll("pre").forEach(pre=>{
+    const btn = document.createElement("button");
+    btn.className = "copy"; btn.textContent = "复制";
+    btn.onclick = ()=>{
+      const code = pre.querySelector("code") ? pre.querySelector("code").innerText : pre.innerText;
+      navigator.clipboard.writeText(code).then(()=>{btn.textContent="已复制";setTimeout(()=>btn.textContent="复制",1200);});
+    };
+    pre.appendChild(btn);
+  });
+
+  // 侧栏高亮（滚动定位）
+  const links = [...document.querySelectorAll("nav.sidebar a")];
+  const secs = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const spy = () => {
+    let cur = secs[0];
+    for (const s of secs){ if (s.getBoundingClientRect().top <= 120) cur = s; }
+    links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#"+cur.id));
+  };
+  window.addEventListener("scroll", spy, {passive:true});
+  spy();
+
+  // 移动端菜单
+  const sb = document.getElementById("sidebar");
+  const bd = document.createElement("div"); bd.className = "backdrop"; document.body.appendChild(bd);
+  const toggle = (on)=>{ sb.classList.toggle("open", on); bd.classList.toggle("show", on); };
+  document.getElementById("menuBtn").onclick = ()=> toggle(!sb.classList.contains("open"));
+  bd.onclick = ()=> toggle(false);
+  links.forEach(a=>a.addEventListener("click",()=>toggle(false)));
+</script>
+</body>
+</html>

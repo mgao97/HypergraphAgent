@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,14 +7,14 @@ name = "EasyHypergraph"
 description = "Lightweight, local-first hypergraph agent engineering skeleton: hypergraph engine + HGNN + HTTP / MCP / Agent tool layers."
 readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "mgao97", email = "2952806884@qq.com" }]
 keywords = ["hypergraph", "agent", "mcp", "hgnn", "fastapi", "local-first"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
   "Intended Audience :: Science/Research",
-  "License :: OSI Approved :: MIT License",
   "Operating System :: POSIX :: Linux",
   "Operating System :: MacOS",
   "Programming Language :: Python :: 3",
@@ -47,11 +47,12 @@ dev = ["pytest>=7.4", "build>=1.0", "twine>=4.0"]
 hyperagent = "hyper_engine.__main__:main"
 hyperagent-agent = "agent_runtime.__main__:main"
 
+[project.urls]
+Homepage = "https://github.com/mgao97/HyperAgent"
+Repository = "https://github.com/mgao97/HyperAgent"
+Issues = "https://github.com/mgao97/HyperAgent/issues"
+
 # 版本唯一来源：hyper_engine.__version__（app.py / bridge.py 均从此读取）。
-# 发布前如需填写项目主页，取消注释并替换为真实地址：
-# [project.urls]
-# Homepage = "https://github.com/<owner>/<repo>"
-# Repository = "https://github.com/<owner>/<repo>"
 
 [tool.setuptools.dynamic]
 version = { attr = "hyper_engine.__version__" }

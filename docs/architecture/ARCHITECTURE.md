@@ -95,20 +95,20 @@ agent_runtime ──▶ mcp_service ──▶ hyper_engine
 
 | 关注点 | 文件 |
 | --- | --- |
-| 超图数据容器（只读） | [hypergraph_data.py](file:///home/user/GSK/mgao/HyperAgent/hyper_engine/hypergraph_data.py) |
-| 序列化格式 `hypergraph_data.v1` | [io.py](file:///home/user/GSK/mgao/HyperAgent/hyper_engine/io.py)、[codec.py](file:///home/user/GSK/mgao/HyperAgent/hyper_engine/codec.py) |
-| 纯函数结构层 | [hypergraph_structure.py](file:///home/user/GSK/mgao/HyperAgent/hyper_engine/hypergraph_structure.py) |
-| 经典算法分发 | [compute.py](file:///home/user/GSK/mgao/HyperAgent/hyper_engine/compute.py) |
-| 工具目录 SSOT | [tool_catalog.py](file:///home/user/GSK/mgao/HyperAgent/hyper_engine/tool_catalog.py) |
-| 服务层（会话/数据集/作业编排） | [service.py](file:///home/user/GSK/mgao/HyperAgent/hyper_engine/service.py) |
-| HTTP 路由 | [app.py](file:///home/user/GSK/mgao/HyperAgent/hyper_engine/app.py) |
-| HGNN 算子 | [hyper_ml/operators.py](file:///home/user/GSK/mgao/HyperAgent/hyper_ml/operators.py) |
-| HGNN 前向/反向 + Adam | [hyper_ml/model.py](file:///home/user/GSK/mgao/HyperAgent/hyper_ml/model.py) |
-| 训练 / 推理 | [hyper_ml/trainer.py](file:///home/user/GSK/mgao/HyperAgent/hyper_ml/trainer.py)、[hyper_ml/infer.py](file:///home/user/GSK/mgao/HyperAgent/hyper_ml/infer.py) |
-| MCP 动态注册 | [mcp_service/bridge.py](file:///home/user/GSK/mgao/HyperAgent/mcp_service/bridge.py) |
-| 唯一出站 HTTP 通道 | [mcp_service/client.py](file:///home/user/GSK/mgao/HyperAgent/mcp_service/client.py) |
-| Agent 循环 | [agent_runtime/agent.py](file:///home/user/GSK/mgao/HyperAgent/agent_runtime/agent.py) |
-| Agent 工具桥 | [agent_runtime/tool_bridge.py](file:///home/user/GSK/mgao/HyperAgent/agent_runtime/tool_bridge.py) |
+| 超图数据容器（只读） | [hypergraph_data.py](hyper_engine/hypergraph_data.py) |
+| 序列化格式 `hypergraph_data.v1` | [io.py](hyper_engine/io.py)、[codec.py](hyper_engine/codec.py) |
+| 纯函数结构层 | [hypergraph_structure.py](hyper_engine/hypergraph_structure.py) |
+| 经典算法分发 | [compute.py](hyper_engine/compute.py) |
+| 工具目录 SSOT | [tool_catalog.py](hyper_engine/tool_catalog.py) |
+| 服务层（会话/数据集/作业编排） | [service.py](hyper_engine/service.py) |
+| HTTP 路由 | [app.py](hyper_engine/app.py) |
+| HGNN 算子 | [hyper_ml/operators.py](hyper_ml/operators.py) |
+| HGNN 前向/反向 + Adam | [hyper_ml/model.py](hyper_ml/model.py) |
+| 训练 / 推理 | [hyper_ml/trainer.py](hyper_ml/trainer.py)、[hyper_ml/infer.py](hyper_ml/infer.py) |
+| MCP 动态注册 | [mcp_service/bridge.py](mcp_service/bridge.py) |
+| 唯一出站 HTTP 通道 | [mcp_service/client.py](mcp_service/client.py) |
+| Agent 循环 | [agent_runtime/agent.py](agent_runtime/agent.py) |
+| Agent 工具桥 | [agent_runtime/tool_bridge.py](agent_runtime/tool_bridge.py) |
 
 ### 5. 一次请求的完整路径（含异步）
 

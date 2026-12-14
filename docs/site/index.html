@@ -260,7 +260,7 @@ python -m agent_runtime                       # 交互式对话</code></pre>
     <!-- TOOLS -->
     <section id="tools">
       <h2>工具目录（SSOT · 25 个工具）</h2>
-      <p>所有下游消费方（MCP 注册、Agent 工具声明、<code>execute_tool</code> 分发）都从 <a href="file:///home/user/GSK/mgao/HyperAgent/hyper_engine/tool_catalog.py">tool_catalog.py</a> 读取，不再各自维护副本。</p>
+      <p>所有下游消费方（MCP 注册、Agent 工具声明、<code>execute_tool</code> 分发）都从 <a href="hyper_engine/tool_catalog.py">tool_catalog.py</a> 读取，不再各自维护副本。</p>
       <input class="tool-filter" id="toolFilter" type="text" placeholder="搜索工具名、分组或描述…（例如 centrality / 相似度 / 训练）" />
       <div id="toolList"></div>
       <p id="toolEmpty" class="callout hidden">没有匹配的工具。</p>
@@ -318,13 +318,13 @@ python -m mcp_service</code></pre>
         <thead><tr><th>模块</th><th>职责</th><th>关键文件</th></tr></thead>
         <tbody>
           <tr><td><code>hyper_engine/</code></td><td>超图数据容器、序列化、存储后端、经典算法、会话与异步作业、HTTP 服务</td>
-            <td><a href="file:///home/user/GSK/mgao/HyperAgent/hyper_engine/tool_catalog.py">tool_catalog.py</a> · <a href="file:///home/user/GSK/mgao/HyperAgent/hyper_engine/service.py">service.py</a> · <a href="file:///home/user/GSK/mgao/HyperAgent/hyper_engine/compute.py">compute.py</a></td></tr>
+            <td><a href="hyper_engine/tool_catalog.py">tool_catalog.py</a> · <a href="hyper_engine/service.py">service.py</a> · <a href="hyper_engine/compute.py">compute.py</a></td></tr>
           <tr><td><code>hyper_ml/</code></td><td>超图神经网络：算子、训练、推理、指标、模型工件、内置数据集</td>
-            <td><a href="file:///home/user/GSK/mgao/HyperAgent/hyper_ml/model.py">model.py</a> · <a href="file:///home/user/GSK/mgao/HyperAgent/hyper_ml/trainer.py">trainer.py</a></td></tr>
+            <td><a href="hyper_ml/model.py">model.py</a> · <a href="hyper_ml/trainer.py">trainer.py</a></td></tr>
           <tr><td><code>mcp_service/</code></td><td>把工具目录动态注册为 MCP 工具并转发到引擎</td>
-            <td><a href="file:///home/user/GSK/mgao/HyperAgent/mcp_service/bridge.py">bridge.py</a> · <a href="file:///home/user/GSK/mgao/HyperAgent/mcp_service/client.py">client.py</a></td></tr>
+            <td><a href="mcp_service/bridge.py">bridge.py</a> · <a href="mcp_service/client.py">client.py</a></td></tr>
           <tr><td><code>agent_runtime/</code></td><td>配置、模型网关、工具桥、Agent 循环、会话记忆</td>
-            <td><a href="file:///home/user/GSK/mgao/HyperAgent/agent_runtime/agent.py">agent.py</a> · <a href="file:///home/user/GSK/mgao/HyperAgent/agent_runtime/tool_bridge.py">tool_bridge.py</a></td></tr>
+            <td><a href="agent_runtime/agent.py">agent.py</a> · <a href="agent_runtime/tool_bridge.py">tool_bridge.py</a></td></tr>
         </tbody>
       </table>
     </section>
@@ -334,13 +334,13 @@ python -m mcp_service</code></pre>
       <h2>扩展指南</h2>
       <h3>新增一个超图算法 / 工具</h3>
       <ol>
-        <li>在 <a href="file:///home/user/GSK/mgao/HyperAgent/hyper_engine/compute.py">compute.py</a> 实现算法并登记进 <code>TOOL_METHODS</code>；</li>
-        <li>在 <a href="file:///home/user/GSK/mgao/HyperAgent/hyper_engine/tool_catalog.py">tool_catalog.py</a> 追加一条规格（name / description / inputSchema / category）；</li>
-        <li>在 <a href="file:///home/user/GSK/mgao/HyperAgent/hyper_engine/tool_execution.py">tool_execution.py</a> 声明读写资源；</li>
+        <li>在 <a href="hyper_engine/compute.py">compute.py</a> 实现算法并登记进 <code>TOOL_METHODS</code>；</li>
+        <li>在 <a href="hyper_engine/tool_catalog.py">tool_catalog.py</a> 追加一条规格（name / description / inputSchema / category）；</li>
+        <li>在 <a href="hyper_engine/tool_execution.py">tool_execution.py</a> 声明读写资源；</li>
         <li>完成——MCP 注册、Agent 工具声明、HTTP 分发<b>全部自动生效</b>。</li>
       </ol>
       <h3>新增一个 HGNN 算子</h3>
-      <p>在 <a href="file:///home/user/GSK/mgao/HyperAgent/hyper_ml/operators.py">operators.py</a> 增加算子分支，并在 <code>MODELS</code> 中登记名称，即可被 <code>train_hypergraph_model</code> 直接使用。</p>
+      <p>在 <a href="hyper_ml/operators.py">operators.py</a> 增加算子分支，并在 <code>MODELS</code> 中登记名称，即可被 <code>train_hypergraph_model</code> 直接使用。</p>
     </section>
 
     <!-- DEPLOY -->
@@ -370,10 +370,10 @@ ngrok http 21121                                   # 或 ngrok</code></pre>
       <table>
         <thead><tr><th>产物</th><th>路径</th><th>说明</th></tr></thead>
         <tbody>
-          <tr><td>镜像定义</td><td><a href="file:///home/user/GSK/mgao/HyperAgent/deploy/Dockerfile">deploy/Dockerfile</a></td><td>多阶段构建、非 root、只读根、数据卷 <code>/data</code></td></tr>
-          <tr><td>编排</td><td><a href="file:///home/user/GSK/mgao/HyperAgent/deploy/docker-compose.yml">deploy/docker-compose.yml</a></td><td>端口/卷/加固/重启策略一站式</td></tr>
-          <tr><td>systemd 单元</td><td><a href="file:///home/user/GSK/mgao/HyperAgent/deploy/hyperagent-engine.service">deploy/hyperagent-engine.service</a></td><td>原生 Python 托管，开机自启 + 崩溃重启 + 内核级加固</td></tr>
-          <tr><td>部署变量</td><td><a href="file:///home/user/GSK/mgao/HyperAgent/deploy/.env.example">deploy/.env.example</a></td><td>令牌与监听绑定</td></tr>
+          <tr><td>镜像定义</td><td><a href="deploy/Dockerfile">deploy/Dockerfile</a></td><td>多阶段构建、非 root、只读根、数据卷 <code>/data</code></td></tr>
+          <tr><td>编排</td><td><a href="deploy/docker-compose.yml">deploy/docker-compose.yml</a></td><td>端口/卷/加固/重启策略一站式</td></tr>
+          <tr><td>systemd 单元</td><td><a href="deploy/hyperagent-engine.service">deploy/hyperagent-engine.service</a></td><td>原生 Python 托管，开机自启 + 崩溃重启 + 内核级加固</td></tr>
+          <tr><td>部署变量</td><td><a href="deploy/.env.example">deploy/.env.example</a></td><td>令牌与监听绑定</td></tr>
         </tbody>
       </table>
       <pre><code># 方式 A：Docker Compose（推荐）
@@ -393,6 +393,7 @@ docker compose -f deploy/docker-compose.yml up -d --build</code></pre>
         <li class="yes">部署产物齐全：Dockerfile（多阶段 / 非 root / 只读根）、docker-compose、systemd 单元、serve_public.sh</li>
         <li class="yes">安全基线：API Key 鉴权（<code>hmac.compare_digest</code>）、<code>.env</code> 已忽略、密钥运行期注入</li>
         <li class="yes">文档：README（安装/运行/部署）+ 架构说明 + 本网页</li>
+        <li class="yes">文档一致性：训练工具描述已对齐实际作业查询方式（轮询 <code>GET /sessions/{sid}/jobs/{job_id}</code>）</li>
         <li class="yes">版本号已定义：<code>__version__ = "0.1.0"</code>（模块 / FastAPI / 镜像标签一致）</li>
       </ul>
 
@@ -404,12 +405,11 @@ docker compose -f deploy/docker-compose.yml up -d --build</code></pre>
         <li class="no"><b>无 CI</b>：无 GitHub Actions 等流水线（构建 / 测试 / 镜像发布）</li>
         <li class="part"><b>依赖未锁版本</b>：<code>requirements.txt</code> 仅用 <code>&gt;=</code> 下限，未固定可复现版本</li>
         <li class="part"><b>工作区未提交</b>：<code>mcp_service/client.py</code> 有改动，<code>scripts/case_demo.sh</code>、<code>scripts/engine_repl.py</code> 未纳入版本控制</li>
-        <li class="part"><b>文档一致性</b>：<code>train_hypergraph_model</code> 描述提到 <code>get_job_status</code> / <code>get_job_result</code>，但工具目录中并无同名工具（作业查询实际走 HTTP <code>/jobs/{id}</code>）</li>
         <li class="part"><b>无 CHANGELOG / 语义化版本发布流程</b></li>
       </ul>
 
       <div class="callout">
-        <b>建议的最小发布路径：</b>①补 <code>pyproject.toml</code> + 包入口；②确定并加入 LICENSE；③补一组针对引擎/工具的最小回归测试；④锁依赖版本；⑤修正文档不一致；⑥打 <code>v0.1.0</code> tag 并附 CHANGELOG。
+        <b>建议的最小发布路径：</b>①补 <code>pyproject.toml</code> + 包入口；②确定并加入 LICENSE；③补一组针对引擎/工具的最小回归测试；④锁依赖版本；⑤打 <code>v0.1.0</code> tag 并附 CHANGELOG。
       </div>
     </section>
   </main>

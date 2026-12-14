@@ -19,4 +19,22 @@ from __future__ import annotations
 
 from hyper_ml.operators import MODELS, hypergraph_conv, hypergraph_operator
 
-__all__ = ["MODELS", "hypergraph_conv", "hypergraph_operator"]
+__all__ = [
+    "MODELS",
+    "hypergraph_conv",
+    "hypergraph_operator",
+    "HyperGraphMLModule",
+]
+
+
+def __getattr__(name: str):
+    if name == "HyperGraphMLModule":
+        from hyper_ml.module import HyperGraphMLModule
+
+        globals()[name] = HyperGraphMLModule
+        return HyperGraphMLModule
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+def __dir__() -> list[str]:
+    return sorted(set(globals()) | set(__all__))

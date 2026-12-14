@@ -205,7 +205,7 @@ class HyperEngineService:
             "async": True,
             "job_id": job_id,
             "status": "queued",
-            "message": "训练作业已提交。请用 get_job_status 轮询到终态后读取 result。",
+            "message": "训练作业已提交。可轮询作业状态接口（GET /sessions/{sid}/jobs/{job_id}）至终态后读取 result。",
         }
 
     # ── 异步作业（供 ML 等长耗时工具复用）────────────────────────────

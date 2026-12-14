@@ -313,8 +313,9 @@ TOOLS: List[dict] = [
             "- dropout / lr / epochs / weight_decay / patience / seed: 训练超参。\n"
             "- model_id(可选): 模型保存名；缺省自动生成。\n"
             "- save(可选, 默认 true): 是否保存模型工件。\n\n"
-            "返回: async=true、job_id、status='queued'。训练为长耗时作业，"
-            "请用 get_job_status 轮询到终态，再用 get_job_result 读取指标，期间勿重复提交。"
+            "返回: async=true、job_id、status='queued'。训练为长耗时作业："
+            "上层 MCP/Agent 会自动轮询到终态并返回指标，请勿重复提交；"
+            "直连 HTTP 时可轮询 GET /sessions/{session_id}/jobs/{job_id} 读取结果。"
         ),
         "inputSchema": {
             "type": "object",

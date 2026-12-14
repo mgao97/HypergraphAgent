@@ -15,6 +15,7 @@ from typing import Any, Awaitable, Callable, Dict, List, Optional
 
 import mcp.types as types
 
+from hyper_engine import __version__
 from hyper_engine.tool_catalog import get_tools
 from mcp_service.client import EngineClient, dumps
 
@@ -162,7 +163,7 @@ def build_mcp_server(bridge: Optional[HyperMCPBridge] = None, *, name: str = "hy
 
     server = Server(
         name,
-        version="0.1.0",
+        version=__version__,
         instructions=(
             "HyperAgent 超图数据智能体引擎。提供超图加载、经典算法分析、"
             "超图神经网络训练与推理等工具。首次使用先调用 load_hypergraph 或 load_dataset。"

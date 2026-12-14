@@ -1,0 +1,38 @@
+name: Publish to PyPI
+
+# 触发方式：推送 v* 标签（例如 v0.1.0），或在 Actions 页面手动运行。
+# 前置条件：在 PyPI 项目设置中把本仓库配置为 Trusted Publisher
+# （Environment 名称填写 pypi），无需在仓库中存放 API Token。
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install build tooling
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install build twine
+
+      - name: Build sdist and wheel
+        run: python -m build
+
+      - name: Validate distribution metadata
+        run: python -m twine check dist/*
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1

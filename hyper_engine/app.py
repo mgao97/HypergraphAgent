@@ -14,6 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
+from hyper_engine import __version__
 from hyper_engine.env import engine_api_key
 from hyper_engine.service import HyperEngineService
 
@@ -73,7 +74,7 @@ class ToolInvokeReq(BaseModel):
 
 def create_app(service: Optional[HyperEngineService] = None) -> FastAPI:
     svc = service or HyperEngineService()
-    app = FastAPI(title="HyperAgent Engine", version="0.1.0")
+    app = FastAPI(title="HyperAgent Engine", version=__version__)
     # 先装鉴权（内层）、后装 CORS（外层），使 401 响应也带上 CORS 头。
     _install_api_key_auth(app, engine_api_key())
     app.add_middleware(

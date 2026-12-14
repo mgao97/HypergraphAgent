@@ -1,4 +1,4 @@
-"""HyperAgent Graph Engine: 超图数据领域模块。
+"""HypergraphAgent Graph Engine: 超图数据领域模块。
 
 对外暴露三块能力（均为惰性导入，避免包初始化时加载重依赖）：
 - 超图数据容器与存储：HyperGraphData / hypergraph_io / storage

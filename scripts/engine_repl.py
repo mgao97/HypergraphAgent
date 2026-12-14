@@ -1,4 +1,4 @@
-"""HyperAgent 引擎交互式 REPL —— 一条条手敲工具，边试边看结果（无需 LLM）。
+"""HypergraphAgent 引擎交互式 REPL —— 一条条手敲工具，边试边看结果（无需 LLM）。
 
 用法：
     python scripts/engine_repl.py

@@ -1,13 +1,13 @@
-# HyperAgent Engine —— systemd 服务单元（原生 Python，无需 Docker）
+# HypergraphAgent Engine —— systemd 服务单元（原生 Python，无需 Docker）
 #
 # 安装步骤（在部署机上以 root 执行）：
 #   1) 创建运行用户：
 #        useradd --system --no-create-home --shell /usr/sbin/nologin hyperagent
 #   2) 部署代码并建虚拟环境：
-#        install -d -o root -g root /opt/HyperAgent
-#        rsync -a --exclude data --exclude .git ./ /opt/HyperAgent/
-#        python3 -m venv /opt/HyperAgent/.venv
-#        /opt/HyperAgent/.venv/bin/pip install -r /opt/HyperAgent/requirements.txt
+#        install -d -o root -g root /opt/HypergraphAgent
+#        rsync -a --exclude data --exclude .git ./ /opt/HypergraphAgent/
+#        python3 -m venv /opt/HypergraphAgent/.venv
+#        /opt/HypergraphAgent/.venv/bin/pip install -r /opt/HypergraphAgent/requirements.txt
 #      （或直接复用系统解释器，把 ExecStart 的 venv 路径换成 python3）
 #   3) 写配置（含令牌，权限 600）：
 #        install -d -m 750 /etc/hyperagent
@@ -28,8 +28,8 @@
 # 并自行解决 TLS，否则令牌会明文传输。
 
 [Unit]
-Description=HyperAgent Engine (hypergraph HTTP service)
-Documentation=file:///opt/HyperAgent/README.md
+Description=HypergraphAgent Engine (hypergraph HTTP service)
+Documentation=file:///opt/HypergraphAgent/README.md
 After=network-online.target
 Wants=network-online.target
 
@@ -37,7 +37,7 @@ Wants=network-online.target
 Type=simple
 User=hyperagent
 Group=hyperagent
-WorkingDirectory=/opt/HyperAgent
+WorkingDirectory=/opt/HypergraphAgent
 
 # 环境与机密（令牌）——仅 root 可读
 EnvironmentFile=-/etc/hyperagent/engine.env
@@ -45,7 +45,7 @@ Environment=PYTHONUNBUFFERED=1
 Environment=PYTHONDONTWRITEBYTECODE=1
 Environment=HYPERAGENT_DATA_ROOT=/var/lib/hyperagent
 
-ExecStart=/opt/HyperAgent/.venv/bin/python -m hyper_engine api
+ExecStart=/opt/HypergraphAgent/.venv/bin/python -m hyper_engine api
 
 Restart=on-failure
 RestartSec=3

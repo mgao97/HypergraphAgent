@@ -3,7 +3,7 @@ requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "EasyHypergraph"
+name = "HypergraphAgent"
 description = "Lightweight, local-first hypergraph agent engineering skeleton: hypergraph engine + HGNN + HTTP / MCP / Agent tool layers."
 readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.10"
@@ -48,9 +48,9 @@ hyperagent = "hyper_engine.__main__:main"
 hyperagent-agent = "agent_runtime.__main__:main"
 
 [project.urls]
-Homepage = "https://github.com/mgao97/HyperAgent"
-Repository = "https://github.com/mgao97/HyperAgent"
-Issues = "https://github.com/mgao97/HyperAgent/issues"
+Homepage = "https://github.com/mgao97/HypergraphAgent"
+Repository = "https://github.com/mgao97/HypergraphAgent"
+Issues = "https://github.com/mgao97/HypergraphAgent/issues"
 
 # 版本唯一来源：hyper_engine.__version__（app.py / bridge.py 均从此读取）。
 

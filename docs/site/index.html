@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>HyperAgent 文档 · 超图智能体工程</title>
-<meta name="description" content="HyperAgent：面向超图数据的智能体工程骨架。文档涵盖架构、快速开始、工具目录、HTTP API 与部署。" />
+<title>HypergraphAgent 文档 · 超图智能体工程</title>
+<meta name="description" content="HypergraphAgent：面向超图数据的智能体工程骨架。文档涵盖架构、快速开始、工具目录、HTTP API 与部署。" />
 <style>
   :root{
     --bg:#0d1117; --bg-soft:#161b22; --bg-elev:#1c2330; --border:#2b3442;
@@ -126,7 +126,7 @@
   <button class="menu-btn" id="menuBtn" aria-label="菜单">☰</button>
   <div class="brand">
     <span class="logo">H</span>
-    HyperAgent <small>文档</small>
+    HypergraphAgent <small>文档</small>
   </div>
   <div class="spacer"></div>
   <span class="badge">v0.1.0</span>
@@ -156,7 +156,7 @@
   <main>
     <!-- OVERVIEW -->
     <section id="overview">
-      <h1>HyperAgent</h1>
+      <h1>HypergraphAgent</h1>
       <p class="lead">面向 <b>超图（hypergraph）数据</b> 的智能体工程骨架：把超图的数据、经典算法与超图神经网络（HGNN 家族）统一封装成“引擎工具”，再交给大模型编排，形成
         <b>自然语言 → 工具调用 → 超图分析/训练/推理 → 结论</b> 的闭环。</p>
 
@@ -349,7 +349,7 @@ python -m mcp_service</code></pre>
       <p>目标：在本机部署引擎，让其它机器（含跨网络）都能访问。</p>
 
       <h3>对外监听 + 开启鉴权</h3>
-      <pre><code>cd HyperAgent
+      <pre><code>cd HypergraphAgent
 export HYPER_ENGINE_API_KEY=$(openssl rand -hex 16)   # 生成并妥善保存
 bash scripts/serve_public.sh                           # 绑定 0.0.0.0:21121
 # 等价裸命令：
@@ -416,7 +416,7 @@ docker compose -f deploy/docker-compose.yml up -d --build</code></pre>
 </div>
 
 <footer>
-  HyperAgent · 文档网页（静态，单文件，无需构建） · 由仓库内 README / 架构文档 / 工具目录生成 · 版本 v0.1.0
+  HypergraphAgent · 文档网页（静态，单文件，无需构建） · 由仓库内 README / 架构文档 / 工具目录生成 · 版本 v0.1.0
 </footer>
 
 <script>

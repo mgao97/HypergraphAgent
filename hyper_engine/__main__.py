@@ -1,4 +1,4 @@
-"""HyperAgent 命令行入口。
+"""HypergraphAgent 命令行入口。
 
 用法：
     python -m hyper_engine api            # 启动 HTTP 引擎服务

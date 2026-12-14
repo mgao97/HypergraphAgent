@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import List
 
-BASE_INSTRUCTIONS = """你是 HyperAgent，一个面向超图（hypergraph）数据的智能体。
+BASE_INSTRUCTIONS = """你是 HypergraphAgent，一个面向超图（hypergraph）数据的智能体。
 
 你可以通过工具对"当前会话的超图"执行：加载/构造、结构分析、经典算法
 （中心性、社群、路径、相似度）、以及超图神经网络（HGNN 家族）训练与推理。

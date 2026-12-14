@@ -1,4 +1,4 @@
-# HyperAgent
+# HypergraphAgent
 
 **面向超图（hypergraph）数据的智能体工程骨架** · *An agent engineering skeleton for hypergraph data*
 
@@ -6,13 +6,13 @@
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![status](https://img.shields.io/badge/status-pre--release-orange)
 ![license](https://img.shields.io/badge/license-MIT-green)
-![pypi](https://img.shields.io/badge/pypi-EasyHypergraph-blue)
+![pypi](https://img.shields.io/badge/pypi-HypergraphAgent-blue)
 
 把超图的数据、经典算法与超图神经网络（HGNN 家族）统一封装成“引擎工具”，再交给大模型编排，形成
 **自然语言 → 工具调用 → 超图分析 / 训练 / 推理 → 结论** 的闭环。
 结构借鉴 iGraph 的分层工程（引擎 / MCP / Agent + 工具目录单一真相源），但为超图场景**全新重写**，并坚持**轻量本地优先**：核心链路不依赖 Docker / 外部图数据库，一个 Python 进程即可跑通。
 
-> HyperAgent wraps hypergraph data, classic algorithms and hypergraph neural networks (HGNN family) as "engine tools", then lets an LLM orchestrate them into a natural-language → tool-call → analysis/training/inference closed loop. It borrows iGraph's layered structure but is rewritten for hypergraphs, and stays **lightweight & local-first**: the core path needs no Docker and no external graph database.
+> HypergraphAgent wraps hypergraph data, classic algorithms and hypergraph neural networks (HGNN family) as "engine tools", then lets an LLM orchestrate them into a natural-language → tool-call → analysis/training/inference closed loop. It borrows iGraph's layered structure but is rewritten for hypergraphs, and stays **lightweight & local-first**: the core path needs no Docker and no external graph database.
 
 ---
 
@@ -32,13 +32,13 @@
 12. 文档导航 · Documentation
 13. 设计原则 · Design Principles
 14. 许可证与贡献 · License & Contributing
-附录 A · iGraph → HyperAgent 映射 · Appendix A
+附录 A · iGraph → HypergraphAgent 映射 · Appendix A
 
 ---
 
 ## 1. 这是什么 · What It Is
 
-HyperAgent 是一个**本地优先的超图智能体后端**：一个 FastAPI 引擎（`hyper_engine`）提供服务，一个 MCP 转发层（`mcp_service`）把引擎的 25 个工具动态暴露为 MCP 工具，一个 Agent 运行时（`agent_runtime`）负责把大模型与工具编排起来。三者严格单向依赖：`agent_runtime → mcp_service → hyper_engine`。
+HypergraphAgent 是一个**本地优先的超图智能体后端**：一个 FastAPI 引擎（`hyper_engine`）提供服务，一个 MCP 转发层（`mcp_service`）把引擎的 25 个工具动态暴露为 MCP 工具，一个 Agent 运行时（`agent_runtime`）负责把大模型与工具编排起来。三者严格单向依赖：`agent_runtime → mcp_service → hyper_engine`。
 
 **它适合：** 想用自然语言驱动超图分析 / 训练 / 推理的研究与工程场景；想给任意 MCP 客户端接入一套超图工具；想在本机或内网快速起一个可解释、可扩展的超图计算服务。
 
@@ -50,7 +50,7 @@ HyperAgent 是一个**本地优先的超图智能体后端**：一个 FastAPI �
 <details>
 <summary><b>English</b></summary>
 
-HyperAgent is a **local-first hypergraph agent backend**. A FastAPI engine (`hyper_engine`) provides the service; an MCP forwarding layer (`mcp_service`) dynamically exposes the engine's 25 tools as MCP tools; an agent runtime (`agent_runtime`) orchestrates an LLM with those tools. Dependencies are strictly one-way: `agent_runtime → mcp_service → hyper_engine`.
+HypergraphAgent is a **local-first hypergraph agent backend**. A FastAPI engine (`hyper_engine`) provides the service; an MCP forwarding layer (`mcp_service`) dynamically exposes the engine's 25 tools as MCP tools; an agent runtime (`agent_runtime`) orchestrates an LLM with those tools. Dependencies are strictly one-way: `agent_runtime → mcp_service → hyper_engine`.
 
 **Good fit:** natural-language-driven hypergraph analysis/training/inference; plugging a hypergraph toolset into any MCP client; a local or intranet hypergraph compute service that is explainable and extensible.
 
@@ -85,7 +85,7 @@ HyperAgent is a **local-first hypergraph agent backend**. A FastAPI engine (`hyp
 
 ## 3. 架构总览 · Architecture
 
-严格单向依赖：`agent_runtime → mcp_service → hyper_engine`。上层不反向依赖，[tool_catalog.py](https://github.com/mgao97/HyperAgent/blob/main/hyper_engine/tool_catalog.py) 是唯一的工具真相源。
+严格单向依赖：`agent_runtime → mcp_service → hyper_engine`。上层不反向依赖，[tool_catalog.py](https://github.com/mgao97/HypergraphAgent/blob/main/hyper_engine/tool_catalog.py) 是唯一的工具真相源。
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
@@ -117,7 +117,7 @@ HyperAgent is a **local-first hypergraph agent backend**. A FastAPI engine (`hyp
         └─ 模型输出最终答案 → 返回用户
 ```
 
-更深入的取舍说明（与 iGraph 的对照）见 [ARCHITECTURE.md](https://github.com/mgao97/HyperAgent/blob/main/docs/architecture/ARCHITECTURE.md)。
+更深入的取舍说明（与 iGraph 的对照）见 [ARCHITECTURE.md](https://github.com/mgao97/HypergraphAgent/blob/main/docs/architecture/ARCHITECTURE.md)。
 
 <details>
 <summary><b>English</b></summary>
@@ -132,11 +132,11 @@ Strictly one-way dependency: `agent_runtime → mcp_service → hyper_engine`. N
 **环境要求：** Python 3.10+（开发环境 3.11），Linux / macOS / WSL。核心链路无需 Docker。
 
 ```bash
-# 1) 从 PyPI 安装（发行名 EasyHypergraph；导入包名仍为 hyper_engine 等）
-pip install EasyHypergraph
+# 1) 从 PyPI 安装（发行名 HypergraphAgent；导入包名仍为 hyper_engine 等）
+pip install HypergraphAgent
 
 # 可选扩展：torch / torch-geometric 后端
-pip install "EasyHypergraph[torch]"
+pip install "HypergraphAgent[torch]"
 
 # 2) 启动引擎（默认 127.0.0.1:21121，数据根 ./data）
 hyperagent api            # 等价于 python -m hyper_engine api
@@ -219,7 +219,7 @@ bash scripts/case_demo.sh
 
 ## 6. 工具目录 · Tool Catalog
 
-共 **25 个工具 / 9 个分组**，定义于 [tool_catalog.py](https://github.com/mgao97/HyperAgent/blob/main/hyper_engine/tool_catalog.py)。
+共 **25 个工具 / 9 个分组**，定义于 [tool_catalog.py](https://github.com/mgao97/HypergraphAgent/blob/main/hyper_engine/tool_catalog.py)。
 
 | 分组 | 工具 |
 | --- | --- |
@@ -282,7 +282,7 @@ Use `.env.example` as a template. **Engine:** `HYPERAGENT_DATA_ROOT`, `HYPER_ENG
 ## 8. 项目结构 · Project Layout
 
 ```
-HyperAgent/
+HypergraphAgent/
 ├─ hyper_engine/        超图引擎：数据 / 序列化 / 存储 / 经典算法 / 会话 / 作业 / HTTP 服务
 │  ├─ tool_catalog.py        工具规格 SSOT（25 个）
 │  ├─ app.py                 FastAPI 路由     ├─ service.py   服务编排
@@ -309,7 +309,7 @@ HyperAgent/
 
 ## 9. 部署与外网访问 · Deployment
 
-目标：在本机部署引擎，让其它机器（含跨网络）都能访问；本节给出摘要，更完整的部署说明见 [docs/site/index.html](https://github.com/mgao97/HyperAgent/blob/main/docs/site/index.html) 的“部署与外网访问”一节。
+目标：在本机部署引擎，让其它机器（含跨网络）都能访问；本节给出摘要，更完整的部署说明见 [docs/site/index.html](https://github.com/mgao97/HypergraphAgent/blob/main/docs/site/index.html) 的“部署与外网访问”一节。
 
 **要点速览**
 
@@ -352,9 +352,9 @@ Deploy locally and expose to other machines. Listen on `0.0.0.0` and always set 
 
 **新增一个超图算法 / 工具（4 步）：**
 
-1. 在 [compute.py](https://github.com/mgao97/HyperAgent/blob/main/hyper_engine/compute.py) 实现算法并登记进 `TOOL_METHODS`；
-2. 在 [tool_catalog.py](https://github.com/mgao97/HyperAgent/blob/main/hyper_engine/tool_catalog.py) 追加一条规格（name / description / inputSchema / category）；
-3. 在 [tool_execution.py](https://github.com/mgao97/HyperAgent/blob/main/hyper_engine/tool_execution.py) 声明读写资源；
+1. 在 [compute.py](https://github.com/mgao97/HypergraphAgent/blob/main/hyper_engine/compute.py) 实现算法并登记进 `TOOL_METHODS`；
+2. 在 [tool_catalog.py](https://github.com/mgao97/HypergraphAgent/blob/main/hyper_engine/tool_catalog.py) 追加一条规格（name / description / inputSchema / category）；
+3. 在 [tool_execution.py](https://github.com/mgao97/HypergraphAgent/blob/main/hyper_engine/tool_execution.py) 声明读写资源；
 4. 完成——MCP 注册、Agent 工具声明、HTTP 分发**全部自动生效**。
 
 **新增一个 HGNN 算子：** 在 [operators.py](hyper_ml/operators.py) 增加算子分支，并在 `MODELS` 中登记名称，即可被 `train_hypergraph_model` 直接使用。
@@ -376,12 +376,12 @@ Adding a tool: implement in `compute.py` (register in `TOOL_METHODS`) → append
 **已具备**
 
 - 分层清晰、工具目录单一真相源；约 6.2k 行 Python / 61 个受控文件
-- 可安装包：`pyproject.toml`（PEP 621）+ console_scripts（`hyperagent` / `hyperagent-agent`），发行名 `EasyHypergraph`
+- 可安装包：`pyproject.toml`（PEP 621）+ console_scripts（`hyperagent` / `hyperagent-agent`），发行名 `HypergraphAgent`
 - 许可证：MIT（`LICENSE`）
 - 测试与 CI：最小回归测试套件 + GitHub Actions（3.10/3.11/3.12 测试、构建、元数据校验、Trusted Publishing）
 - 部署产物齐全：Dockerfile（多阶段 / 非 root / 只读根）、docker-compose、systemd 单元、`serve_public.sh`
 - 安全基线：API Key 鉴权（`hmac.compare_digest` 常量时间比较）、`.env` 已 gitignore、密钥运行期注入
-- 文档：本 README + [架构说明](https://github.com/mgao97/HyperAgent/blob/main/docs/architecture/ARCHITECTURE.md) + [文档网页](https://github.com/mgao97/HyperAgent/blob/main/docs/site/index.html)
+- 文档：本 README + [架构说明](https://github.com/mgao97/HypergraphAgent/blob/main/docs/architecture/ARCHITECTURE.md) + [文档网页](https://github.com/mgao97/HypergraphAgent/blob/main/docs/site/index.html)
 - 版本单源：`hyper_engine.__version__` 为唯一来源，FastAPI / MCP Server / wheel 均读取它
 
 **已知限制 / 待优化（非阻塞）**
@@ -391,14 +391,14 @@ Adding a tool: implement in `compute.py` (register in `TOOL_METHODS`) → append
 | 依赖版本 | ⚠️ 未锁上限 | 仅 `>=` 下限，避免过严约束；如需完全可复现可加 lock 文件 |
 | 多租户安全 | ⚠️ 简化 | 单一 API Key，无用户体系 / 配额 / 限流 |
 | 存储后端 | ⚠️ 简化 | 默认文件存储，非并发强一致 |
-| PyPI 链接 | ✅ 已填 | `pyproject.toml` 的 `[project.urls]` 与 README 文档链接均指向 `github.com/mgao97/HyperAgent` |
+| PyPI 链接 | ✅ 已填 | `pyproject.toml` 的 `[project.urls]` 与 README 文档链接均指向 `github.com/mgao97/HypergraphAgent` |
 
 **发布检查清单：** ①许可证已定稿（MIT）；②`[project.urls]` 已填；③在 PyPI 配置 Trusted Publisher（Environment=`pypi`）；④`git tag v0.1.0` 并推送触发发布；⑤补 CHANGELOG（可选但建议）。
 
 <details>
 <summary><b>English</b></summary>
 
-**Verdict:** runnable, deployable and distributable as a formal package. All release blockers are resolved. **Ready:** PEP 621 packaging (`EasyHypergraph`) with console scripts, MIT license, regression tests, multi-version CI with build/metadata checks and Trusted Publishing, layered design + SSOT catalog, full deploy artifacts, API-key auth, single-sourced version. **Remaining trade-offs:** unpinned upper dependency bounds, simplified single-key auth, file storage only, repository URLs to fill in `pyproject.toml`.
+**Verdict:** runnable, deployable and distributable as a formal package. All release blockers are resolved. **Ready:** PEP 621 packaging (`HypergraphAgent`) with console scripts, MIT license, regression tests, multi-version CI with build/metadata checks and Trusted Publishing, layered design + SSOT catalog, full deploy artifacts, API-key auth, single-sourced version. **Remaining trade-offs:** unpinned upper dependency bounds, simplified single-key auth, file storage only, repository URLs to fill in `pyproject.toml`.
 </details>
 
 ---
@@ -407,9 +407,9 @@ Adding a tool: implement in `compute.py` (register in `TOOL_METHODS`) → append
 
 | 文档 | 内容 |
 | --- | --- |
-| [README.md](https://github.com/mgao97/HyperAgent/blob/main/README.md) | 本文件——入口：快速开始、使用方式、配置、部署摘要 |
-| [docs/architecture/ARCHITECTURE.md](https://github.com/mgao97/HyperAgent/blob/main/docs/architecture/ARCHITECTURE.md) | 开发者视角：iGraph 框架梳理 + HyperAgent 落地取舍 |
-| [docs/site/index.html](https://github.com/mgao97/HyperAgent/blob/main/docs/site/index.html) | 文档网页：可搜索的工具目录、HTTP API、部署指南（单文件静态站） |
+| [README.md](https://github.com/mgao97/HypergraphAgent/blob/main/README.md) | 本文件——入口：快速开始、使用方式、配置、部署摘要 |
+| [docs/architecture/ARCHITECTURE.md](https://github.com/mgao97/HypergraphAgent/blob/main/docs/architecture/ARCHITECTURE.md) | 开发者视角：iGraph 框架梳理 + HypergraphAgent 落地取舍 |
+| [docs/site/index.html](https://github.com/mgao97/HypergraphAgent/blob/main/docs/site/index.html) | 文档网页：可搜索的工具目录、HTTP API、部署指南（单文件静态站） |
 | `http://127.0.0.1:21121/docs` | 引擎启动后的交互式 API 文档（Swagger UI） |
 
 <details>
@@ -448,14 +448,14 @@ License: MIT (see `LICENSE`). Contributions welcome via issues/PRs; follow the 4
 
 ---
 
-## 附录 A · iGraph → HyperAgent 映射 · Appendix A
+## 附录 A · iGraph → HypergraphAgent 映射 · Appendix A
 
-| iGraph 概念 | HyperAgent 对应 | 说明 |
+| iGraph 概念 | HypergraphAgent 对应 | 说明 |
 | --- | --- | --- |
 | Graph Engine（属性图） | `hyper_engine`（超图） | 数据模型由属性图换成关联矩阵超图 |
 | graph_ml | `hyper_ml`（超图神经网络） | 由 GNN 换成 HGNN 家族（HGNN/HGCN/HNHN/UniGNN） |
-| graph tool catalog | [tool_catalog.py](https://github.com/mgao97/HyperAgent/blob/main/hyper_engine/tool_catalog.py) | 同样是“工具规格唯一真相源” |
+| graph tool catalog | [tool_catalog.py](https://github.com/mgao97/HypergraphAgent/blob/main/hyper_engine/tool_catalog.py) | 同样是“工具规格唯一真相源” |
 | mcp_service（动态注册 + 转发） | `mcp_service` | 结构一致：catalog → MCP 工具 → 转发 |
 | agent_runtime / AgentOS | `agent_runtime` | 精简为：网关 + 工具桥 + 循环 + 记忆 |
 | backend(BFF) / frontend | **跳过** | 本地优先，Agent 直接经引擎 HTTP 访问 |
-| Graph Data JSON 格式 | `hypergraph_data.v1`（[io.py](https://github.com/mgao97/HyperAgent/blob/main/hyper_engine/io.py) / [codec.py](https://github.com/mgao97/HyperAgent/blob/main/hyper_engine/codec.py)） | 关联矩阵 COO 序列化 |
+| Graph Data JSON 格式 | `hypergraph_data.v1`（[io.py](https://github.com/mgao97/HypergraphAgent/blob/main/hyper_engine/io.py) / [codec.py](https://github.com/mgao97/HypergraphAgent/blob/main/hyper_engine/codec.py)） | 关联矩阵 COO 序列化 |

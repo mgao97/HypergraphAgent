@@ -1,4 +1,4 @@
-"""HyperAgent 端到端演示（无需 LLM）。
+"""HypergraphAgent 端到端演示（无需 LLM）。
 
 依次演示引擎的能力闭环：
     加载内置数据集 → 结构概览 → 度数/社群/PageRank → 训练 HGNN → 推理
@@ -78,7 +78,7 @@ async def main() -> int:
             print("请先在另一个终端运行：python -m hyper_engine api")
             return 1
 
-        _title("HyperAgent 端到端演示")
+        _title("HypergraphAgent 端到端演示")
         print(f"引擎: {base_url}  状态: {health.get('status')}")
 
         # 1. 内置数据集

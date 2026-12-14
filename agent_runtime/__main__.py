@@ -66,7 +66,7 @@ async def _run_once(query: str, cfg: AgentRuntimeConfig) -> int:
 async def _repl(cfg: AgentRuntimeConfig) -> int:
     agent = create_agent(cfg)
     print(
-        f"HyperAgent 就绪（user={cfg.user_id} session={cfg.session_id} mode={cfg.tool_mode}）。"
+        f"HypergraphAgent 就绪（user={cfg.user_id} session={cfg.session_id} mode={cfg.tool_mode}）。"
         "输入问题开始，`:reset` 清空记忆，`:quit` 退出。"
     )
     try:
@@ -92,7 +92,7 @@ async def _repl(cfg: AgentRuntimeConfig) -> int:
 
 
 def main(argv: Optional[list[str]] = None) -> int:
-    parser = argparse.ArgumentParser(prog="agent_runtime", description="HyperAgent 超图数据智能体")
+    parser = argparse.ArgumentParser(prog="agent_runtime", description="HypergraphAgent 超图数据智能体")
     parser.add_argument("query", nargs="*", help="一次性问答；缺省进入交互模式")
     parser.add_argument("--session", help="会话标识（覆盖 HYPER_AGENT_SESSION_ID）")
     parser.add_argument("--user", help="用户标识（覆盖 HYPER_AGENT_USER_ID）")

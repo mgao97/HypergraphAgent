@@ -3,7 +3,7 @@
 本模块不依赖 HyperGraphData，接收原始数组（节点数、超边数、关联矩阵）
 并返回可序列化结果，从而避免循环依赖，并让算法层可以被独立测试。
 
-术语约定（与 EasyHypergraph / 超图理论一致）：
+术语约定（与 HypergraphAgent / 超图理论一致）：
 - 关联矩阵 H: shape [num_nodes, num_hyperedges]，H[i, e] = 1 表示节点 i 属于超边 e。
 - 节点度 d(v): 节点所在的超边数量。
 - 超边度 δ(e): 超边包含的节点数量（基数 cardinality）。

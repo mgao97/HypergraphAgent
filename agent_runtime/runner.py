@@ -1,6 +1,6 @@
 """Agent Runtime 高层装配与调用入口。
 
-把配置、模型网关、工具桥、记忆组装成可运行的 ``HyperAgent``，
+把配置、模型网关、工具桥、记忆组装成可运行的 ``HypergraphAgent``，
 并对外提供最小 API：``create_agent`` / ``run_query``。
 """
 
@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from agent_runtime.agent import EventHook, HyperAgent
+from agent_runtime.agent import EventHook, HypergraphAgent
 from agent_runtime.config import AgentRuntimeConfig
 from agent_runtime.memory import ConversationMemory
 from agent_runtime.model_gateway import ModelGateway
@@ -23,8 +23,8 @@ def create_agent(
     gateway: Optional[ModelGateway] = None,
     bridge: Optional[ToolBridge] = None,
     memory: Optional[ConversationMemory] = None,
-) -> HyperAgent:
-    """按配置装配一个 HyperAgent（各依赖可注入，便于测试替换）。"""
+) -> HypergraphAgent:
+    """按配置装配一个 HypergraphAgent（各依赖可注入，便于测试替换）。"""
     load_environment()
     cfg = config or AgentRuntimeConfig.from_env()
 
@@ -43,7 +43,7 @@ def create_agent(
     mem = memory or ConversationMemory(
         path=cfg.memory_root / f"{cfg.user_id}__{cfg.session_id}.json"
     )
-    return HyperAgent(config=cfg, gateway=gw, bridge=bridge, memory=mem)
+    return HypergraphAgent(config=cfg, gateway=gw, bridge=bridge, memory=mem)
 
 
 async def run_query(

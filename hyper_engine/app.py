@@ -74,7 +74,7 @@ class ToolInvokeReq(BaseModel):
 
 def create_app(service: Optional[HyperEngineService] = None) -> FastAPI:
     svc = service or HyperEngineService()
-    app = FastAPI(title="HyperAgent Engine", version=__version__)
+    app = FastAPI(title="HypergraphAgent Engine", version=__version__)
     # 先装鉴权（内层）、后装 CORS（外层），使 401 响应也带上 CORS 头。
     _install_api_key_auth(app, engine_api_key())
     app.add_middleware(

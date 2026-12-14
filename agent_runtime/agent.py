@@ -1,4 +1,4 @@
-"""HyperAgent 主循环。
+"""HypergraphAgent 主循环。
 
 一轮 run 的骨架（对齐 iGraph「思考 → 调用工具 → 观察 → 收敛」的编排）：
 
@@ -35,7 +35,7 @@ def _emit(hook: Optional[EventHook], **event: Any) -> None:
             pass
 
 
-class HyperAgent:
+class HypergraphAgent:
     def __init__(
         self,
         *,

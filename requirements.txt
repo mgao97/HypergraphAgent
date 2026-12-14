@@ -1,4 +1,4 @@
-# HyperAgent 轻量本地优先依赖。
+# HypergraphAgent 轻量本地优先依赖。
 # 引擎核心（超图数据/经典算法/HTTP/MCP）—— 必装
 numpy>=1.24
 scipy>=1.10

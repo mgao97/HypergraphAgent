@@ -1,4 +1,4 @@
-"""HyperAgent Engine 的数据路径归属。
+"""HypergraphAgent Engine 的数据路径归属。
 
 所有持久化数据统一落在 HYPERAGENT_DATA_ROOT 下，禁止在业务代码里
 硬编码散落路径。目录布局：

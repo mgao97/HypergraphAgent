@@ -165,7 +165,7 @@ def build_mcp_server(bridge: Optional[HyperMCPBridge] = None, *, name: str = "hy
         name,
         version=__version__,
         instructions=(
-            "HyperAgent 超图数据智能体引擎。提供超图加载、经典算法分析、"
+            "HypergraphAgent 超图数据智能体引擎。提供超图加载、经典算法分析、"
             "超图神经网络训练与推理等工具。首次使用先调用 load_hypergraph 或 load_dataset。"
         ),
         on_list_tools=_on_list_tools,

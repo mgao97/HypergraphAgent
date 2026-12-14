@@ -2,7 +2,7 @@
 
 本文分两部分：
 1. **iGraph 的框架梳理**——我们复刻的结构基线；
-2. **HyperAgent 的落地取舍**——超图场景下如何精简与替换。
+2. **HypergraphAgent 的落地取舍**——超图场景下如何精简与替换。
 
 ---
 
@@ -57,9 +57,9 @@ MCP 注册、Agent 工具声明、引擎分发**都从这一处读取**，杜绝
 
 ---
 
-## 第二部分：HyperAgent 的落地取舍
+## 第二部分：HypergraphAgent 的落地取舍
 
-HyperAgent 保留 iGraph 的**分层骨架与三个关键机制**，但为超图场景做了三处关键替换，
+HypergraphAgent 保留 iGraph 的**分层骨架与三个关键机制**，但为超图场景做了三处关键替换，
 并砍掉与本地优先无关的复杂度。
 
 ### 1. 保留的骨架
@@ -76,7 +76,7 @@ agent_runtime ──▶ mcp_service ──▶ hyper_engine
 
 ### 2. 三处关键替换
 
-| 维度 | iGraph | HyperAgent |
+| 维度 | iGraph | HypergraphAgent |
 | --- | --- | --- |
 | 数据模型 | 属性图（点/边/属性），后端可为 Neo4j/FalkorDB/Nebula | **超图**：关联矩阵 COO `hyperedge_index[2, nnz]`（`hypergraph_data.py`） |
 | 分析算法 | 图算法（中心性/社群/路径）+ 属性图查询 | 超图原生：节点度、超边基数、s-连通、团/星展开、超图 PageRank、Jaccard 相似度 |

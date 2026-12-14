@@ -1,4 +1,4 @@
-# HyperAgent Engine —— Docker Compose 部署
+# HypergraphAgent Engine —— Docker Compose 部署
 #
 # 启动：   cp deploy/.env.example deploy/.env && 编辑 deploy/.env 设置令牌
 #          docker compose -f deploy/docker-compose.yml up -d --build

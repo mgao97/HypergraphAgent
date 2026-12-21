@@ -1,0 +1,28 @@
+Alice Bob Carol
+Bob Dave
+Carol Dave Erin
+Alice Erin
+Bob Carol Dave
+Frank Grace Heidi
+Grace Ivan
+Heidi Ivan Judy
+Frank Judy
+Grace Heidi Ivan
+Kevin Lily Mina
+Lily Noah
+Mina Noah Olivia
+Kevin Olivia
+Lily Mina Noah
+Peter Quinn Rita
+Quinn Sam
+Rita Sam Tina
+Peter Tina
+Quinn Rita Sam
+Carol Frank Heidi
+Dave Kevin Lily
+Erin Ivan Grace
+Olivia Peter Quinn
+Tina Alice Bob
+Sam Heidi Carol
+Mina Frank
+Rita Kevin Olivia

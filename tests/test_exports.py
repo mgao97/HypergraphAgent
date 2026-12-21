@@ -6,7 +6,7 @@ from __future__ import annotations
 def test_version_is_single_source() -> None:
     import hyper_engine
 
-    assert hyper_engine.__version__ == "0.1.0"
+    assert hyper_engine.__version__ == "0.1.1"
     assert "__version__" in hyper_engine.__all__
 
 

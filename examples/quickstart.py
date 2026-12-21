@@ -1,4 +1,4 @@
-"""快速上手：端到端跑通 HyperAgent 引擎。
+"""快速上手：端到端跑通 HypergraphAgent。
 
 用途
 ----

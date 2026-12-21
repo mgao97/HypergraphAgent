@@ -2,7 +2,7 @@
 # 用法：
 #   pip install pytest-cov
 #   python -m pytest --cov --cov-report=term-missing
-# 或在 CI 中：python -m pytest --cov=hyper_engine --cov=hyper_ml --cov-report=xml
+# 或在 CI 中：python -m pytest --cov=hyper_engine --cov=hyper_ml --cov-report=term-missing
 
 [run]
 source =

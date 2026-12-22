@@ -92,6 +92,11 @@ async def _repl(cfg: AgentRuntimeConfig) -> int:
 
 
 def main(argv: Optional[list[str]] = None) -> int:
+    # Load .env before building AgentRuntimeConfig; otherwise a fresh CLI
+    # process only sees variables that were already exported in the shell.
+    from hyper_engine.env import load_environment
+
+    load_environment()
     parser = argparse.ArgumentParser(prog="agent_runtime", description="HypergraphAgent 超图数据智能体")
     parser.add_argument("query", nargs="*", help="一次性问答；缺省进入交互模式")
     parser.add_argument("--session", help="会话标识（覆盖 HYPER_AGENT_SESSION_ID）")

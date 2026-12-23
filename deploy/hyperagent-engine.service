@@ -24,7 +24,7 @@
 #        curl -H "X-API-Key: <token>" http://127.0.0.1:21121/health
 #
 # 对外访问：默认只监听 127.0.0.1，请在其前放 Caddy/Nginx 做 HTTPS 反代
-# （见 README 第 8 章）。若确实要直连，把 HYPER_ENGINE_HOST 改为 0.0.0.0
+# （见 docs/guides/DEPLOYMENT.md）。若确实要直连，把 HYPER_ENGINE_HOST 改为 0.0.0.0
 # 并自行解决 TLS，否则令牌会明文传输。
 
 [Unit]

@@ -26,12 +26,12 @@ The current release includes ready-to-run paths for **Structure Analysis**, **Hy
 
 ## 🔥 News
 
-- **[2026/12/14]** The first release of **HypergraphAgent** (`v0.1.0`) brought a local-first hypergraph engine, HGNN family models, and HTTP / MCP / Agent tool layers together in one package. See the [0.1.0 changelog](CHANGELOG.md).
+- **[2026/12/14]** The first release of **HypergraphAgent**  brought a local-first hypergraph engine, HGNN family models, and HTTP / MCP / Agent tool layers together in one package. See the [CHANGELOG.md]().
 - **Technical report:** Explore the agent workflow, system design, and hypergraph tools in the bilingual [docs site](docs-site/) (`cd docs-site && npm run build && npm run dev`).
 
 ## 💡 What is HypergraphAgent?
 
-- **Build your hypergraph.** Load incidence-matrix data (`hypergraph_data.v1` / NPZ), clear or inspect a session graph, or start from a built-in labeled dataset.
+- **Build your hypergraph.** Load incidence-matrix data, clear or inspect a session graph, or start from a built-in labeled dataset.
 - **Ask and explore.** Investigate node degrees, hyperedge cardinality, s-connected components, communities, paths, similarity, and native hypergraph PageRank through tools or natural language.
 - **Analyze and learn.** Train and run HGNN / HyperGCN / HNHN / UniGNN for node classification, then inspect saved model artifacts.
 - **Connect your stack.** Use the same 25-tool catalog over FastAPI, MCP (stdio), or an OpenAI-compatible agent loop — lightweight and local-first, with no external graph database required.
@@ -50,22 +50,150 @@ Choose a demo script to start exploring, or bring your own hypergraph files and 
 
 ## 🚀 Get started
 
-1. Install and start the engine (Python 3.10+, Linux / macOS / WSL; Docker optional):
+This quick start installs HypergraphAgent with `pip`; **no source checkout is required**.
+Linux, macOS, and WSL share one Bash/Zsh flow; Windows uses a separate PowerShell flow.
+
+**Only one terminal is needed:** the engine runs in the background, and a `.env` file in your working directory is loaded automatically by the engine, the demo, and the Agent. No per-window `export` / `$env:` and no source download.
+
+### Linux / macOS / WSL (Bash or Zsh)
+
+#### 1. Install and configure
+
+Python 3.10+ is required; Docker is optional.
 
 ```bash
-pip install HypergraphAgent
-hyperagent api            # http://127.0.0.1:21121
-curl http://127.0.0.1:21121/health
+python3 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install --upgrade HypergraphAgent
+
+# Create a starter .env in the current directory
+.venv/bin/python -m hyper_engine init
 ```
 
-2. Run a no-LLM end-to-end demo, or talk to the agent after setting `HYPER_LLM_*` and `HYPER_ENGINE_URL`:
+Open the generated `.env` in an editor and set the model gateway:
+
+```dotenv
+HYPER_LLM_BASE_URL=https://your-model-provider.example/v1
+HYPER_LLM_API_KEY=your-api-key
+HYPER_LLM_MODEL=your-model-name
+```
+
+- `HYPER_LLM_BASE_URL` is required for the Agent. `HYPER_LLM_API_KEY` can stay blank for a local gateway that does not require authentication.
+- For the default `native` mode, choose a model that supports function calling; otherwise use `--mode text`.
+- Keep the generated local defaults (`HYPER_ENGINE_HOST=127.0.0.1`, `HYPER_ENGINE_PORT=21121`, empty `HYPER_ENGINE_API_KEY`) for this quick start.
+- `.env` is read from the current directory or its closest parent. It persists across new terminals; do not commit it to Git.
+
+#### 2. Start the engine in the background, then run the demo or Agent
+
+Run these commands in the same terminal:
 
 ```bash
-python scripts/demo_hyperagent.py
-python -m agent_runtime "Load hypergraph-small and describe its communities"
+# Start the engine in the background
+.venv/bin/python -m hyper_engine api >engine.log 2>&1 &
+ENGINE_PID=$!
+
+# Wait up to ~15 seconds for the engine to become healthy
+for i in {1..30}; do
+  if curl -fsS http://127.0.0.1:21121/health >/dev/null; then break; fi
+  sleep 0.5
+done
+curl -fsS http://127.0.0.1:21121/health
+
+# End-to-end demo (no LLM required; shipped inside the package)
+.venv/bin/python -m hyper_engine demo
+
+# Agent (reads the model settings from .env)
+.venv/bin/python -m agent_runtime "Load hypergraph-small and describe its communities"
 ```
 
-3. Inspect results in the live API docs at `http://127.0.0.1:21121/docs`, or walk through the curl case in `scripts/case_demo.sh`.
+- The `&` sends the engine to the background; `ENGINE_PID` stores its process ID. If the engine never becomes healthy, inspect `engine.log`.
+- To use interactive Agent mode instead, run `.venv/bin/python -m agent_runtime`; use `:reset` to clear memory and `:quit` to exit.
+- The generated `.env` is used automatically; there is nothing to export in each new terminal.
+
+#### 3. Inspect results and stop the engine
+
+While the engine is still running, open the live API docs at <http://127.0.0.1:21121/docs>.
+
+When finished, stop the background engine:
+
+```bash
+kill "$ENGINE_PID"
+```
+
+
+
+### Windows native (PowerShell)
+
+#### 1. Install and configure
+
+Python 3.10+ is required; Docker is optional. Open **one PowerShell window** in the directory where you want to keep `.env` and the demo data:
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install --upgrade HypergraphAgent
+
+# Create a starter .env in the current directory
+.\.venv\Scripts\python.exe -m hyper_engine init
+notepad .env
+```
+
+In `.env`, set the model gateway:
+
+```dotenv
+HYPER_LLM_BASE_URL=https://your-model-provider.example/v1
+HYPER_LLM_API_KEY=your-api-key
+HYPER_LLM_MODEL=your-model-name
+```
+
+- `HYPER_LLM_BASE_URL` is required for the Agent. `HYPER_LLM_API_KEY` can stay blank for a local gateway that does not require authentication.
+- For the default `native` mode, choose a model that supports function calling; otherwise use `--mode text`.
+- Keep the generated local defaults (`HYPER_ENGINE_HOST=127.0.0.1`, `HYPER_ENGINE_PORT=21121`, empty `HYPER_ENGINE_API_KEY`) for this quick start.
+- `.env` is read from the current directory or its closest parent. It persists across new PowerShell windows; do not commit it to Git.
+
+#### 2. Start the engine in the background, then run the demo or Agent
+
+Run this in the same PowerShell window:
+
+```powershell
+# Start the engine as a hidden background process
+$python = (Resolve-Path ".\.venv\Scripts\python.exe").Path
+$engine = Start-Process -FilePath $python -ArgumentList "-m", "hyper_engine", "api" -PassThru -WindowStyle Hidden -RedirectStandardOutput "engine.log" -RedirectStandardError "engine.err"
+
+# Wait up to ~20 seconds for the engine to become healthy
+$health = $null
+for ($i = 0; $i -lt 40; $i++) {
+    try {
+        $health = Invoke-RestMethod -Uri "http://127.0.0.1:21121/health" -TimeoutSec 2
+        if ($health.status -eq "ok") { break }
+    } catch { }
+    Start-Sleep -Milliseconds 500
+}
+if ($health.status -ne "ok") { throw "Engine did not become ready; inspect engine.log and engine.err." }
+Invoke-RestMethod -Uri "http://127.0.0.1:21121/health"
+
+# End-to-end demo (no LLM required; shipped inside the package)
+& $python -m hyper_engine demo
+
+# Agent (reads the model settings from .env)
+& $python -m agent_runtime "Load hypergraph-small and describe its communities"
+```
+
+- `Start-Process` runs the engine in the background, so you stay in one window; `$engine` stores the process object. If the engine never becomes healthy, inspect `engine.log` and `engine.err`.
+- To use interactive Agent mode instead, run `& $python -m agent_runtime`; use `:reset` to clear memory and `:quit` to exit.
+- The generated `.env` is used automatically; there are no `$env:HYPER_*` variables to re-enter in each window.
+
+#### 3. Inspect results and stop the engine
+
+While the engine is still running, open the live API docs at <http://127.0.0.1:21121/docs>.
+
+When finished, stop the background engine with:
+
+```powershell
+Stop-Process -Id $engine.Id
+```
+
+---
 
 The core path is **local-first**: file storage by default, one Python process, no external graph database.
 See the [local development guide](docs/guides/LOCAL_DEV.md) for editable installs and debugging, and the
@@ -73,6 +201,8 @@ See the [local development guide](docs/guides/LOCAL_DEV.md) for editable install
 
 For the broader design and capabilities, read the **[Technical Report](docs-site/)** (build and preview with `cd docs-site && npm run build && npm run dev`).
 For implementation notes in the repository, see [ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md).
+
+> **Version note:** `hyper_engine init` and the built-in `hyper_engine demo` are included from the package release built from this branch onward. If `pip install --upgrade HypergraphAgent` does not recognize these commands yet, the newer release has not been published to PyPI yet.
 
 ## 📬 Contact
 

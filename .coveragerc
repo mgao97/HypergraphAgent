@@ -1,0 +1,15 @@
+[run]
+branch = True
+source =
+    agent_runtime
+    hyper_engine
+    hyper_ml
+    mcp_service
+
+[report]
+# Coverage is informational; CI runs without instrumentation or thresholds.
+# See docs/guides/TESTING.md for optional local reports.
+fail_under = 0
+precision = 2
+show_missing = True
+skip_empty = True

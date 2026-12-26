@@ -2,7 +2,10 @@
   {
     "slug": "overview",
     "group": "start",
-    "title": { "zh": "HypergraphAgent 技术文档", "en": "HypergraphAgent documentation" },
+    "title": {
+      "zh": "HypergraphAgent 技术文档",
+      "en": "HypergraphAgent documentation"
+    },
     "description": {
       "zh": "HypergraphAgent 是本地优先的超图数据智能体：用关联矩阵表示超图，通过经典算法与 HGNN 获取证据，经 HTTP / MCP / Agent 编排分析与解释。",
       "en": "HypergraphAgent is a local-first hypergraph data agent: it represents hypergraphs as incidence matrices, gathers evidence with classic algorithms and HGNN models, and orchestrates analysis over HTTP, MCP, or an agent runtime."
@@ -10,7 +13,10 @@
     "sections": [
       {
         "id": "what-is",
-        "title": { "zh": "认识 HypergraphAgent", "en": "What is HypergraphAgent" },
+        "title": {
+          "zh": "认识 HypergraphAgent",
+          "en": "What is HypergraphAgent"
+        },
         "blocks": [
           {
             "type": "paragraph",
@@ -30,7 +36,10 @@
       },
       {
         "id": "start-here",
-        "title": { "zh": "从这里开始", "en": "Start here" },
+        "title": {
+          "zh": "从这里开始",
+          "en": "Start here"
+        },
         "blocks": [
           {
             "type": "cards",
@@ -38,16 +47,22 @@
               {
                 "slug": "quickstart",
                 "icon": "terminal",
-                "title": { "zh": "快速开始", "en": "Quickstart" },
+                "title": {
+                  "zh": "快速开始",
+                  "en": "Quickstart"
+                },
                 "text": {
-                  "zh": "安装包、启动引擎，跑通无 LLM 演示或 Agent 对话。",
-                  "en": "Install the package, start the engine, and run the no-LLM demo or the agent."
+                  "zh": "用 pip 安装、生成 .env，单终端后台启动引擎并跑通 demo / Agent（含 Windows）。",
+                  "en": "Install with pip, create .env, start the engine in one terminal, and run the demo or Agent (including Windows)."
                 }
               },
               {
                 "slug": "architecture",
                 "icon": "graph",
-                "title": { "zh": "架构说明", "en": "Architecture" },
+                "title": {
+                  "zh": "架构说明",
+                  "en": "Architecture"
+                },
                 "text": {
                   "zh": "访问路径、工具目录 SSOT 与一次请求路径。",
                   "en": "Access paths, tool-catalog SSOT, and a request path."
@@ -56,7 +71,10 @@
               {
                 "slug": "tools",
                 "icon": "sparkles",
-                "title": { "zh": "超图工具", "en": "Hypergraph tools" },
+                "title": {
+                  "zh": "超图工具",
+                  "en": "Hypergraph tools"
+                },
                 "text": {
                   "zh": "25 个工具、9 个分组，HTTP / MCP / Agent 共用。",
                   "en": "25 tools in 9 groups shared by HTTP, MCP, and the agent."
@@ -65,7 +83,10 @@
               {
                 "slug": "hypergraph-ml",
                 "icon": "cloud",
-                "title": { "zh": "超图学习", "en": "Hypergraph learning" },
+                "title": {
+                  "zh": "超图学习",
+                  "en": "Hypergraph learning"
+                },
                 "text": {
                   "zh": "HGNN 家族、内置数据集、训练与推理作业。",
                   "en": "HGNN family, built-in datasets, training and inference jobs."
@@ -74,7 +95,10 @@
               {
                 "slug": "api",
                 "icon": "code",
-                "title": { "zh": "API 参考", "en": "API reference" },
+                "title": {
+                  "zh": "API 参考",
+                  "en": "API reference"
+                },
                 "text": {
                   "zh": "会话、工具调用、异步作业与鉴权约定。",
                   "en": "Sessions, tool calls, async jobs, and auth conventions."
@@ -83,7 +107,10 @@
               {
                 "slug": "configuration",
                 "icon": "code",
-                "title": { "zh": "配置与环境变量", "en": "Configuration" },
+                "title": {
+                  "zh": "配置与环境变量",
+                  "en": "Configuration"
+                },
                 "text": {
                   "zh": "引擎 / Agent / MCP 常用环境变量。",
                   "en": "Common engine, agent, and MCP environment variables."
@@ -92,7 +119,10 @@
               {
                 "slug": "extending",
                 "icon": "sparkles",
-                "title": { "zh": "扩展工具与算子", "en": "Extending" },
+                "title": {
+                  "zh": "扩展工具与算子",
+                  "en": "Extending"
+                },
                 "text": {
                   "zh": "新增纯计算工具的四步流程，以及注册 HGNN 算子。",
                   "en": "Four steps to add a compute tool, plus registering an HGNN operator."
@@ -101,7 +131,10 @@
               {
                 "slug": "deployment",
                 "icon": "cloud",
-                "title": { "zh": "部署", "en": "Deployment" },
+                "title": {
+                  "zh": "部署",
+                  "en": "Deployment"
+                },
                 "text": {
                   "zh": "API Key、反向代理、Docker Compose 与 systemd。",
                   "en": "API keys, reverse proxies, Docker Compose, and systemd."
@@ -113,7 +146,10 @@
       },
       {
         "id": "scope",
-        "title": { "zh": "范围与边界", "en": "Scope and boundaries" },
+        "title": {
+          "zh": "范围与边界",
+          "en": "Scope and boundaries"
+        },
         "blocks": [
           {
             "type": "list",
@@ -132,32 +168,62 @@
       },
       {
         "id": "packages",
-        "title": { "zh": "三层包结构", "en": "Three packages" },
+        "title": {
+          "zh": "三层包结构",
+          "en": "Three packages"
+        },
         "blocks": [
           {
             "type": "table",
             "headers": [
-              { "zh": "包", "en": "Package" },
-              { "zh": "职责", "en": "Role" }
+              {
+                "zh": "包",
+                "en": "Package"
+              },
+              {
+                "zh": "职责",
+                "en": "Role"
+              }
             ],
             "rows": [
               [
-                { "zh": "hyper_engine (+ hyper_ml)", "en": "hyper_engine (+ hyper_ml)" },
-                { "zh": "数据、经典算法、HGNN、FastAPI、会话与异步作业", "en": "Data, classic algorithms, HGNN, FastAPI, sessions, and async jobs" }
+                {
+                  "zh": "hyper_engine (+ hyper_ml)",
+                  "en": "hyper_engine (+ hyper_ml)"
+                },
+                {
+                  "zh": "数据、经典算法、HGNN、FastAPI、会话与异步作业",
+                  "en": "Data, classic algorithms, HGNN, FastAPI, sessions, and async jobs"
+                }
               ],
               [
-                { "zh": "mcp_service", "en": "mcp_service" },
-                { "zh": "stdio MCP：动态注册工具目录，经 EngineClient 转发", "en": "stdio MCP: dynamically registers the catalog and forwards via EngineClient" }
+                {
+                  "zh": "mcp_service",
+                  "en": "mcp_service"
+                },
+                {
+                  "zh": "stdio MCP：动态注册工具目录，经 EngineClient 转发",
+                  "en": "stdio MCP: dynamically registers the catalog and forwards via EngineClient"
+                }
               ],
               [
-                { "zh": "agent_runtime", "en": "agent_runtime" },
-                { "zh": "OpenAI 兼容模型编排与工具桥，同样经 EngineClient", "en": "OpenAI-compatible model orchestration and tool bridge, also via EngineClient" }
+                {
+                  "zh": "agent_runtime",
+                  "en": "agent_runtime"
+                },
+                {
+                  "zh": "OpenAI 兼容模型编排与工具桥，同样经 EngineClient",
+                  "en": "OpenAI-compatible model orchestration and tool bridge, also via EngineClient"
+                }
               ]
             ]
           },
           {
             "type": "note",
-            "title": { "zh": "访问路径", "en": "Access paths" },
+            "title": {
+              "zh": "访问路径",
+              "en": "Access paths"
+            },
             "text": {
               "zh": "agent_runtime 与 mcp_service 各自经 EngineClient 访问 hyper_engine。",
               "en": "agent_runtime and mcp_service each reach hyper_engine through EngineClient."
@@ -167,7 +233,10 @@
       },
       {
         "id": "key-decisions",
-        "title": { "zh": "关键设计决策", "en": "Key design decisions" },
+        "title": {
+          "zh": "关键设计决策",
+          "en": "Key design decisions"
+        },
         "blocks": [
           {
             "type": "list",
@@ -191,11 +260,17 @@
             "items": [
               {
                 "href": "/architecture",
-                "label": { "zh": "架构与 ADR 摘要", "en": "Architecture and ADR summaries" }
+                "label": {
+                  "zh": "架构与 ADR 摘要",
+                  "en": "Architecture and ADR summaries"
+                }
               },
               {
                 "href": "/configuration",
-                "label": { "zh": "环境变量一览", "en": "Environment variable reference" }
+                "label": {
+                  "zh": "环境变量一览",
+                  "en": "Environment variable reference"
+                }
               }
             ]
           }
@@ -206,111 +281,331 @@
   {
     "slug": "quickstart",
     "group": "start",
-    "title": { "zh": "快速开始", "en": "Quickstart" },
+    "title": {
+      "zh": "快速开始",
+      "en": "Quickstart"
+    },
     "description": {
-      "zh": "在本机安装 HypergraphAgent、启动引擎，并跑通演示或 Agent。",
-      "en": "Install HypergraphAgent locally, start the engine, and run a demo or the agent."
+      "zh": "用 pip 安装 HypergraphAgent（无需源码），单终端后台启动引擎，并通过 .env 跑通演示或 Agent。",
+      "en": "Install HypergraphAgent with pip (no source checkout), start the engine in one terminal, and run the demo or Agent via .env."
     },
     "sections": [
       {
+        "id": "overview",
+        "title": {
+          "zh": "说明",
+          "en": "Overview"
+        },
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": {
+              "zh": "这份快速开始直接用 pip 安装，不需要下载源码。Linux / macOS / WSL 共用 Bash/Zsh 流程；Windows 原生使用 PowerShell。引擎在后台运行，当前目录的 .env 会被引擎、demo 与 Agent 自动读取，无需每个窗口再 export / 设置 $env:。",
+              "en": "This quick start installs with pip; no source checkout is required. Linux, macOS, and WSL share one Bash/Zsh flow; Windows uses PowerShell. The engine runs in the background, and a .env in your working directory is loaded automatically by the engine, the demo, and the Agent—no per-window export / $env:."
+            }
+          },
+          {
+            "type": "note",
+            "title": {
+              "zh": "版本说明",
+              "en": "Version note"
+            },
+            "text": {
+              "zh": "hyper_engine init 与内置 hyper_engine demo 自包含这些命令的包版本起可用。若 pip install --upgrade HypergraphAgent 后仍无法识别，说明新版本尚未发布到 PyPI。",
+              "en": "hyper_engine init and the built-in hyper_engine demo ship in package releases that include these commands. If pip install --upgrade HypergraphAgent does not recognize them yet, the newer release has not been published to PyPI."
+            }
+          }
+        ]
+      },
+      {
         "id": "requirements",
-        "title": { "zh": "环境要求", "en": "Requirements" },
+        "title": {
+          "zh": "环境要求",
+          "en": "Requirements"
+        },
         "blocks": [
           {
             "type": "list",
             "items": [
-              { "zh": "Python 3.10+（开发常用 3.11）", "en": "Python 3.10+ (development often uses 3.11)" },
-              { "zh": "Linux / macOS / WSL；核心链路无需 Docker", "en": "Linux / macOS / WSL; Docker is optional for the core path" }
+              {
+                "zh": "Python 3.10+（开发常用 3.11）",
+                "en": "Python 3.10+ (development often uses 3.11)"
+              },
+              {
+                "zh": "Linux / macOS / WSL，或 Windows 原生（PowerShell）",
+                "en": "Linux / macOS / WSL, or native Windows (PowerShell)"
+              },
+              {
+                "zh": "Docker 可选；核心链路不需要",
+                "en": "Docker is optional; not required for the core path"
+              }
             ]
           }
         ]
       },
       {
-        "id": "install",
-        "title": { "zh": "安装与启动", "en": "Install and start" },
+        "id": "unix-install",
+        "title": {
+          "zh": "Linux / macOS / WSL：安装与配置",
+          "en": "Linux / macOS / WSL: Install and configure"
+        },
         "blocks": [
           {
             "type": "code",
             "language": "bash",
-            "code": "pip install HypergraphAgent\nhyperagent api\ncurl http://127.0.0.1:21121/health"
+            "code": "python3 -m venv .venv\n.venv/bin/python -m pip install --upgrade pip\n.venv/bin/python -m pip install --upgrade HypergraphAgent\n\n# Create a starter .env in the current directory\n.venv/bin/python -m hyper_engine init"
+          },
+          {
+            "type": "paragraph",
+            "text": {
+              "zh": "用编辑器打开生成的 .env，设置模型网关：",
+              "en": "Open the generated .env in an editor and set the model gateway:"
+            }
+          },
+          {
+            "type": "code",
+            "language": "dotenv",
+            "code": "HYPER_LLM_BASE_URL=https://your-model-provider.example/v1\nHYPER_LLM_API_KEY=your-api-key\nHYPER_LLM_MODEL=your-model-name"
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "zh": "HYPER_LLM_BASE_URL 是 Agent 必需的；本地网关无需鉴权时 HYPER_LLM_API_KEY 可留空。",
+                "en": "HYPER_LLM_BASE_URL is required for the Agent. HYPER_LLM_API_KEY can stay blank for a local gateway that does not require authentication."
+              },
+              {
+                "zh": "默认 native 模式请选用支持 function calling 的模型，否则使用 --mode text。",
+                "en": "For the default native mode, choose a model that supports function calling; otherwise use --mode text."
+              },
+              {
+                "zh": "快速开始请保留本地默认：HYPER_ENGINE_HOST=127.0.0.1、HYPER_ENGINE_PORT=21121、HYPER_ENGINE_API_KEY 留空。",
+                "en": "Keep the generated local defaults (HYPER_ENGINE_HOST=127.0.0.1, HYPER_ENGINE_PORT=21121, empty HYPER_ENGINE_API_KEY) for this quick start."
+              },
+              {
+                "zh": ".env 从当前目录或最近上级目录读取，会跨终端保留；不要提交到 Git。",
+                "en": ".env is read from the current directory or its closest parent. It persists across new terminals; do not commit it to Git."
+              }
+            ]
           },
           {
             "type": "note",
-            "title": { "zh": "源码开发", "en": "From source" },
+            "title": {
+              "zh": "源码开发",
+              "en": "From source"
+            },
             "text": {
-              "zh": "在仓库根目录执行 pip install -e \".[dev]\"。可选扩展：pip install \"HypergraphAgent[torch]\"。HGNN 算子本身用 numpy/scipy，不依赖 torch。",
-              "en": "From a checkout: pip install -e \".[dev]\". Optional: pip install \"HypergraphAgent[torch]\". HGNN operators use numpy/scipy and do not need torch."
-            }
-          },
-          {
-            "type": "paragraph",
-            "text": {
-              "zh": "引擎默认监听 127.0.0.1:21121，数据目录为 ./data。健康检查返回类似 {\"status\":\"ok\",\"service\":\"hyper_engine\",\"sessions\":0}。",
-              "en": "The engine listens on 127.0.0.1:21121 by default and stores data under ./data. Health returns something like {\"status\":\"ok\",\"service\":\"hyper_engine\",\"sessions\":0}."
+              "zh": "从仓库开发请在根目录执行 pip install -e \".[dev]\"。可选：pip install \"HypergraphAgent[torch]\"。HGNN 算子用 numpy/scipy，不依赖 torch。详见本地开发指南。",
+              "en": "From a checkout: pip install -e \".[dev]\". Optional: pip install \"HypergraphAgent[torch]\". HGNN operators use numpy/scipy and do not need torch. See the local development guide."
             }
           }
         ]
       },
       {
-        "id": "demo",
-        "title": { "zh": "演示与 Agent", "en": "Demo and agent" },
+        "id": "unix-run",
+        "title": {
+          "zh": "Linux / macOS / WSL：启动、演示与 Agent",
+          "en": "Linux / macOS / WSL: Start, demo, and Agent"
+        },
         "blocks": [
+          {
+            "type": "paragraph",
+            "text": {
+              "zh": "在同一个终端执行：",
+              "en": "Run these commands in the same terminal:"
+            }
+          },
           {
             "type": "code",
             "language": "bash",
-            "code": "python scripts/demo_hyperagent.py\n\nexport HYPER_LLM_BASE_URL=http://127.0.0.1:8000/v1\nexport HYPER_LLM_API_KEY=sk-local\nexport HYPER_LLM_MODEL=qwen2.5-7b-instruct\nexport HYPER_ENGINE_URL=http://127.0.0.1:21121\npython -m agent_runtime \"Load hypergraph-small and describe its communities\""
+            "code": "# Start the engine in the background\n.venv/bin/python -m hyper_engine api >engine.log 2>&1 &\nENGINE_PID=$!\n\n# Wait up to ~15 seconds for the engine to become healthy\nfor i in {1..30}; do\n  if curl -fsS http://127.0.0.1:21121/health >/dev/null; then break; fi\n  sleep 0.5\ndone\ncurl -fsS http://127.0.0.1:21121/health\n\n# End-to-end demo (no LLM required; shipped inside the package)\n.venv/bin/python -m hyper_engine demo\n\n# Agent (reads the model settings from .env)\n.venv/bin/python -m agent_runtime \"Load hypergraph-small and describe its communities\"\n"
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "zh": "末尾的 & 让引擎后台运行，ENGINE_PID 保存进程号；健康检查失败时查看 engine.log。",
+                "en": "The & sends the engine to the background; ENGINE_PID stores its process ID. If health never succeeds, inspect engine.log."
+              },
+              {
+                "zh": "交互式 Agent：.venv/bin/python -m agent_runtime；:reset 清空记忆，:quit 退出。",
+                "en": "Interactive Agent: .venv/bin/python -m agent_runtime; :reset clears memory, :quit exits."
+              },
+              {
+                "zh": ".env 会自动加载，新开终端无需再 export。",
+                "en": "The generated .env is used automatically; there is nothing to export in each new terminal."
+              }
+            ]
           },
           {
             "type": "paragraph",
             "text": {
-              "zh": "交互式 API 文档在 http://127.0.0.1:21121/docs。无 LLM 演示会加载 hypergraph-small，打印结构 / 度 / 社群 / PageRank，训练 HGNN、推理并列出模型，走与 MCP/Agent 相同的 HTTP API。",
-              "en": "Interactive API docs are at http://127.0.0.1:21121/docs. The no-LLM demo loads hypergraph-small, prints structure/degrees/communities/PageRank, trains HGNN, runs inference, and lists models—via the same HTTP API MCP and the agent use."
+              "zh": "引擎运行时可打开 http://127.0.0.1:21121/docs。结束后停止后台引擎：",
+              "en": "While the engine is running, open http://127.0.0.1:21121/docs. When finished, stop the background engine:"
             }
+          },
+          {
+            "type": "code",
+            "language": "bash",
+            "code": "kill \"$ENGINE_PID\""
           }
         ]
       },
       {
-        "id": "interactive-scripts",
-        "title": { "zh": "交互脚本", "en": "Interactive scripts" },
+        "id": "windows-install",
+        "title": {
+          "zh": "Windows（PowerShell）：安装与配置",
+          "en": "Windows (PowerShell): Install and configure"
+        },
         "blocks": [
+          {
+            "type": "paragraph",
+            "text": {
+              "zh": "在准备保存 .env 与演示数据的目录中打开一个 PowerShell 窗口：",
+              "en": "Open one PowerShell window in the directory where you want to keep .env and the demo data:"
+            }
+          },
+          {
+            "type": "code",
+            "language": "powershell",
+            "code": "py -3 -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install --upgrade pip\n.\\.venv\\Scripts\\python.exe -m pip install --upgrade HypergraphAgent\n\n# Create a starter .env in the current directory\n.\\.venv\\Scripts\\python.exe -m hyper_engine init\nnotepad .env"
+          },
+          {
+            "type": "paragraph",
+            "text": {
+              "zh": "在 .env 中设置模型网关（字段含义与 Unix 流程相同）：",
+              "en": "In .env, set the model gateway (same fields and guidance as the Unix flow):"
+            }
+          },
+          {
+            "type": "code",
+            "language": "dotenv",
+            "code": "HYPER_LLM_BASE_URL=https://your-model-provider.example/v1\nHYPER_LLM_API_KEY=your-api-key\nHYPER_LLM_MODEL=your-model-name"
+          }
+        ]
+      },
+      {
+        "id": "windows-run",
+        "title": {
+          "zh": "Windows（PowerShell）：启动、演示与 Agent",
+          "en": "Windows (PowerShell): Start, demo, and Agent"
+        },
+        "blocks": [
+          {
+            "type": "code",
+            "language": "powershell",
+            "code": "# Start the engine as a hidden background process\n$python = (Resolve-Path \".\\.venv\\Scripts\\python.exe\").Path\n$engine = Start-Process -FilePath $python -ArgumentList \"-m\", \"hyper_engine\", \"api\" -PassThru -WindowStyle Hidden -RedirectStandardOutput \"engine.log\" -RedirectStandardError \"engine.err\"\n\n# Wait up to ~20 seconds for the engine to become healthy\n$health = $null\nfor ($i = 0; $i -lt 40; $i++) {\n    try {\n        $health = Invoke-RestMethod -Uri \"http://127.0.0.1:21121/health\" -TimeoutSec 2\n        if ($health.status -eq \"ok\") { break }\n    } catch { }\n    Start-Sleep -Milliseconds 500\n}\nif ($health.status -ne \"ok\") { throw \"Engine did not become ready; inspect engine.log and engine.err.\" }\nInvoke-RestMethod -Uri \"http://127.0.0.1:21121/health\"\n\n# End-to-end demo (no LLM required; shipped inside the package)\n& $python -m hyper_engine demo\n\n# Agent (reads the model settings from .env)\n& $python -m agent_runtime \"Load hypergraph-small and describe its communities\"\n"
+          },
+          {
+            "type": "list",
+            "items": [
+              {
+                "zh": "Start-Process 在后台跑引擎，$engine 保存进程对象；失败时查看 engine.log 与 engine.err。",
+                "en": "Start-Process runs the engine in the background; $engine stores the process object. If it never becomes healthy, inspect engine.log and engine.err."
+              },
+              {
+                "zh": "交互式 Agent：& $python -m agent_runtime；:reset / :quit 同上。",
+                "en": "Interactive Agent: & $python -m agent_runtime; :reset / :quit as above."
+              },
+              {
+                "zh": ".env 自动生效，无需在每个窗口重设 $env:HYPER_*。",
+                "en": "The generated .env is used automatically; there are no $env:HYPER_* variables to re-enter in each window."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": {
+              "zh": "引擎运行时可打开 http://127.0.0.1:21121/docs。结束后停止：",
+              "en": "While the engine is running, open http://127.0.0.1:21121/docs. When finished, stop with:"
+            }
+          },
+          {
+            "type": "code",
+            "language": "powershell",
+            "code": "Stop-Process -Id $engine.Id"
+          }
+        ]
+      },
+      {
+        "id": "optional-scripts",
+        "title": {
+          "zh": "仓库内可选脚本",
+          "en": "Optional repository scripts"
+        },
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": {
+              "zh": "以下脚本属于源码仓库，不是纯 pip 快速开始的一部分：",
+              "en": "These scripts belong to the source repository and are not part of the pip-only quick start:"
+            }
+          },
           {
             "type": "table",
             "headers": [
-              { "zh": "脚本", "en": "Script" },
-              { "zh": "用途", "en": "Purpose" }
+              {
+                "zh": "脚本",
+                "en": "Script"
+              },
+              {
+                "zh": "用途",
+                "en": "Purpose"
+              }
             ],
             "rows": [
               [
-                { "zh": "scripts/engine_repl.py", "en": "scripts/engine_repl.py" },
-                { "zh": "按工具名与 JSON 参数调用；:tools / :info / :reset / :help / :quit", "en": "Call tools by name with JSON args; :tools / :info / :reset / :help / :quit" }
+                {
+                  "zh": "scripts/engine_repl.py",
+                  "en": "scripts/engine_repl.py"
+                },
+                {
+                  "zh": "按工具名与 JSON 参数调用；:tools / :info / :reset / :help / :quit",
+                  "en": "Call tools by name with JSON args; :tools / :info / :reset / :help / :quit"
+                }
               ],
               [
-                { "zh": "scripts/case_demo.sh", "en": "scripts/case_demo.sh" },
-                { "zh": "完整 curl 走查：加载、概览、中心节点、社群、PageRank、训练、推理", "en": "Full curl walkthrough: load, overview, hubs, communities, PageRank, train, infer" }
+                {
+                  "zh": "scripts/case_demo.sh",
+                  "en": "scripts/case_demo.sh"
+                },
+                {
+                  "zh": "完整 curl 走查（Windows 需 WSL 或 Git Bash）",
+                  "en": "Full curl walkthrough (on Windows needs WSL or Git Bash)"
+                }
               ],
               [
-                { "zh": "scripts/demo_hyperagent.py", "en": "scripts/demo_hyperagent.py" },
-                { "zh": "经 EngineClient 的 Python 端到端演示", "en": "Python end-to-end demo through EngineClient" }
+                {
+                  "zh": "scripts/demo_hyperagent.py",
+                  "en": "scripts/demo_hyperagent.py"
+                },
+                {
+                  "zh": "经 EngineClient 的仓库内 Python 演示（包内请用 python -m hyper_engine demo）",
+                  "en": "In-repo Python demo via EngineClient (prefer python -m hyper_engine demo from the package)"
+                }
               ]
             ]
           },
           {
             "type": "code",
             "language": "bash",
-            "code": "python -m hyper_engine mcp\n# or: python -m mcp_service\n\npython -m agent_runtime\n# interactive; :reset clears memory, :quit exits\npython -m agent_runtime --mode text \"…\""
+            "code": "python -m hyper_engine mcp\n# or: python -m mcp_service\n\npython -m agent_runtime\n# interactive; :reset clears memory, :quit exits\npython -m agent_runtime --mode text \"…\"\n"
           }
         ]
       },
       {
         "id": "troubleshooting",
-        "title": { "zh": "常见问题", "en": "Troubleshooting" },
+        "title": {
+          "zh": "常见问题",
+          "en": "Troubleshooting"
+        },
         "blocks": [
           {
             "type": "list",
             "items": [
               {
-                "zh": "401：引擎设置了 HYPER_ENGINE_API_KEY，客户端未带同一密钥；EngineClient 读取同一环境变量。",
-                "en": "401: the engine has HYPER_ENGINE_API_KEY set but the client does not; EngineClient reads the same variable."
+                "zh": "401：引擎设置了 HYPER_ENGINE_API_KEY，客户端未带同一密钥；EngineClient 读取同一变量（也可来自 .env）。",
+                "en": "401: the engine has HYPER_ENGINE_API_KEY set but the client does not; EngineClient reads the same variable (including from .env)."
               },
               {
                 "zh": "Connection refused：客户端 HYPER_ENGINE_URL 的主机与端口须与引擎监听一致。",
@@ -319,6 +614,10 @@
               {
                 "zh": "\"requires a hypergraph\"：会话尚无图；先调用 load_hypergraph 或 load_dataset。",
                 "en": "\"requires a hypergraph\": the session has no graph yet; call load_hypergraph or load_dataset first."
+              },
+              {
+                "zh": "找不到 hyper_engine init / demo：升级 PyPI 包，或确认已安装包含这些命令的版本。",
+                "en": "Unknown hyper_engine init / demo: upgrade the PyPI package, or confirm you installed a release that includes these commands."
               }
             ]
           },
@@ -327,7 +626,10 @@
             "items": [
               {
                 "href": "/configuration",
-                "label": { "zh": "完整环境变量表", "en": "Full environment variable table" }
+                "label": {
+                  "zh": "完整环境变量表",
+                  "en": "Full environment variable table"
+                }
               }
             ]
           }
@@ -338,7 +640,10 @@
   {
     "slug": "architecture",
     "group": "start",
-    "title": { "zh": "架构说明", "en": "Architecture" },
+    "title": {
+      "zh": "架构说明",
+      "en": "Architecture"
+    },
     "description": {
       "zh": "agent_runtime 与 mcp_service 各自经 HTTP/EngineClient 访问超图引擎；工具目录为单一真相源。",
       "en": "agent_runtime and mcp_service each access the hypergraph engine over HTTP/EngineClient; the tool catalog is the single source of truth."
@@ -346,7 +651,10 @@
     "sections": [
       {
         "id": "layers",
-        "title": { "zh": "分层", "en": "Layers" },
+        "title": {
+          "zh": "分层",
+          "en": "Layers"
+        },
         "blocks": [
           {
             "type": "paragraph",
@@ -364,7 +672,10 @@
       },
       {
         "id": "ssot",
-        "title": { "zh": "工具目录 SSOT", "en": "Tool-catalog SSOT" },
+        "title": {
+          "zh": "工具目录 SSOT",
+          "en": "Tool-catalog SSOT"
+        },
         "blocks": [
           {
             "type": "paragraph",
@@ -377,7 +688,10 @@
       },
       {
         "id": "request-path",
-        "title": { "zh": "一次请求路径", "en": "Request path" },
+        "title": {
+          "zh": "一次请求路径",
+          "en": "Request path"
+        },
         "blocks": [
           {
             "type": "code",
@@ -395,45 +709,99 @@
       },
       {
         "id": "boundaries",
-        "title": { "zh": "设计边界", "en": "Design boundaries" },
+        "title": {
+          "zh": "设计边界",
+          "en": "Design boundaries"
+        },
         "blocks": [
           {
             "type": "list",
             "items": [
-              { "zh": "无独立前端与 BFF；本站是技术文档，不是产品工作台。", "en": "No separate frontend or BFF; this site is documentation, not a product workspace." },
-              { "zh": "默认文件存储；记忆为会话窗口级 ConversationMemory。", "en": "File storage by default; memory is session-scoped ConversationMemory." },
-              { "zh": "模型网关为非流式 OpenAI 兼容 complete。", "en": "The model gateway is a non-streaming OpenAI-compatible complete call." },
-              { "zh": "无外部图数据库 / 无 Docker 强依赖；MCP 依赖 httpx + mcp，Agent 再加 openai。", "en": "No external graph DB / no hard Docker dependency; MCP needs httpx + mcp, the agent adds openai." }
+              {
+                "zh": "无独立前端与 BFF；本站是技术文档，不是产品工作台。",
+                "en": "No separate frontend or BFF; this site is documentation, not a product workspace."
+              },
+              {
+                "zh": "默认文件存储；记忆为会话窗口级 ConversationMemory。",
+                "en": "File storage by default; memory is session-scoped ConversationMemory."
+              },
+              {
+                "zh": "模型网关为非流式 OpenAI 兼容 complete。",
+                "en": "The model gateway is a non-streaming OpenAI-compatible complete call."
+              },
+              {
+                "zh": "无外部图数据库 / 无 Docker 强依赖；MCP 依赖 httpx + mcp，Agent 再加 openai。",
+                "en": "No external graph DB / no hard Docker dependency; MCP needs httpx + mcp, the agent adds openai."
+              }
             ]
           }
         ]
       },
       {
         "id": "adr-summaries",
-        "title": { "zh": "ADR 摘要", "en": "ADR summaries" },
+        "title": {
+          "zh": "ADR 摘要",
+          "en": "ADR summaries"
+        },
         "blocks": [
           {
             "type": "table",
             "headers": [
-              { "zh": "ADR", "en": "ADR" },
-              { "zh": "决策", "en": "Decision" },
-              { "zh": "代价", "en": "Trade-off" }
+              {
+                "zh": "ADR",
+                "en": "ADR"
+              },
+              {
+                "zh": "决策",
+                "en": "Decision"
+              },
+              {
+                "zh": "代价",
+                "en": "Trade-off"
+              }
             ],
             "rows": [
               [
-                { "zh": "0001 关联矩阵", "en": "0001 Incidence matrix" },
-                { "zh": "COO 关联矩阵 H 为唯一内存表示；容器只读，编辑生成新对象", "en": "COO incidence matrix H is the sole in-memory form; the container is read-only" },
-                { "zh": "无边方向、无类型边；更丰富关系需副作用数组建模", "en": "No edge direction or typed edges; richer relations use side arrays" }
+                {
+                  "zh": "0001 关联矩阵",
+                  "en": "0001 Incidence matrix"
+                },
+                {
+                  "zh": "COO 关联矩阵 H 为唯一内存表示；容器只读，编辑生成新对象",
+                  "en": "COO incidence matrix H is the sole in-memory form; the container is read-only"
+                },
+                {
+                  "zh": "无边方向、无类型边；更丰富关系需副作用数组建模",
+                  "en": "No edge direction or typed edges; richer relations use side arrays"
+                }
               ],
               [
-                { "zh": "0002 工具目录 SSOT", "en": "0002 Tool-catalog SSOT" },
-                { "zh": "HTTP / MCP / Agent 共用 tool_catalog.py", "en": "HTTP / MCP / Agent share tool_catalog.py" },
-                { "zh": "规格与实现两处须同名；校验在测试时捕捉不一致", "en": "Spec and implementation must agree on names; validation catches mismatches at test time" }
+                {
+                  "zh": "0002 工具目录 SSOT",
+                  "en": "0002 Tool-catalog SSOT"
+                },
+                {
+                  "zh": "HTTP / MCP / Agent 共用 tool_catalog.py",
+                  "en": "HTTP / MCP / Agent share tool_catalog.py"
+                },
+                {
+                  "zh": "规格与实现两处须同名；校验在测试时捕捉不一致",
+                  "en": "Spec and implementation must agree on names; validation catches mismatches at test time"
+                }
               ],
               [
-                { "zh": "0003 本地优先", "en": "0003 Local-first" },
-                { "zh": "无 BFF、无前端；三包 + 文件/内存存储", "en": "No BFF or frontend; three packages + file/memory storage" },
-                { "zh": "无账户 / 项目 / 配额 / 浏览器 UI", "en": "No accounts, projects, quotas, or browser UI" }
+                {
+                  "zh": "0003 本地优先",
+                  "en": "0003 Local-first"
+                },
+                {
+                  "zh": "无 BFF、无前端；三包 + 文件/内存存储",
+                  "en": "No BFF or frontend; three packages + file/memory storage"
+                },
+                {
+                  "zh": "无账户 / 项目 / 配额 / 浏览器 UI",
+                  "en": "No accounts, projects, quotas, or browser UI"
+                }
               ]
             ]
           }
@@ -441,34 +809,73 @@
       },
       {
         "id": "key-files",
-        "title": { "zh": "关键文件索引", "en": "Key file index" },
+        "title": {
+          "zh": "关键文件索引",
+          "en": "Key file index"
+        },
         "blocks": [
           {
             "type": "table",
             "headers": [
-              { "zh": "关注点", "en": "Concern" },
-              { "zh": "位置", "en": "Location" }
+              {
+                "zh": "关注点",
+                "en": "Concern"
+              },
+              {
+                "zh": "位置",
+                "en": "Location"
+              }
             ],
             "rows": [
               [
-                { "zh": "超图数据容器 / 序列化", "en": "Hypergraph container / I/O" },
-                { "zh": "hyper_engine/hypergraph_data.py, io.py, codec.py", "en": "hyper_engine/hypergraph_data.py, io.py, codec.py" }
+                {
+                  "zh": "超图数据容器 / 序列化",
+                  "en": "Hypergraph container / I/O"
+                },
+                {
+                  "zh": "hyper_engine/hypergraph_data.py, io.py, codec.py",
+                  "en": "hyper_engine/hypergraph_data.py, io.py, codec.py"
+                }
               ],
               [
-                { "zh": "结构层与计算分发", "en": "Structure layer and compute dispatch" },
-                { "zh": "hypergraph_structure.py, compute.py", "en": "hypergraph_structure.py, compute.py" }
+                {
+                  "zh": "结构层与计算分发",
+                  "en": "Structure layer and compute dispatch"
+                },
+                {
+                  "zh": "hypergraph_structure.py, compute.py",
+                  "en": "hypergraph_structure.py, compute.py"
+                }
               ],
               [
-                { "zh": "工具目录与服务", "en": "Catalog and service" },
-                { "zh": "tool_catalog.py, service.py, app.py", "en": "tool_catalog.py, service.py, app.py" }
+                {
+                  "zh": "工具目录与服务",
+                  "en": "Catalog and service"
+                },
+                {
+                  "zh": "tool_catalog.py, service.py, app.py",
+                  "en": "tool_catalog.py, service.py, app.py"
+                }
               ],
               [
-                { "zh": "HGNN", "en": "HGNN" },
-                { "zh": "hyper_ml/operators.py, model.py, trainer.py, infer.py", "en": "hyper_ml/operators.py, model.py, trainer.py, infer.py" }
+                {
+                  "zh": "HGNN",
+                  "en": "HGNN"
+                },
+                {
+                  "zh": "hyper_ml/operators.py, model.py, trainer.py, infer.py",
+                  "en": "hyper_ml/operators.py, model.py, trainer.py, infer.py"
+                }
               ],
               [
-                { "zh": "MCP / Agent", "en": "MCP / Agent" },
-                { "zh": "mcp_service/bridge.py, client.py; agent_runtime/agent.py, tool_bridge.py", "en": "mcp_service/bridge.py, client.py; agent_runtime/agent.py, tool_bridge.py" }
+                {
+                  "zh": "MCP / Agent",
+                  "en": "MCP / Agent"
+                },
+                {
+                  "zh": "mcp_service/bridge.py, client.py; agent_runtime/agent.py, tool_bridge.py",
+                  "en": "mcp_service/bridge.py, client.py; agent_runtime/agent.py, tool_bridge.py"
+                }
               ]
             ]
           }
@@ -479,7 +886,10 @@
   {
     "slug": "agent-runtime",
     "group": "start",
-    "title": { "zh": "Agent 运行时", "en": "Agent runtime" },
+    "title": {
+      "zh": "Agent 运行时",
+      "en": "Agent runtime"
+    },
     "description": {
       "zh": "用 OpenAI 兼容模型网关编排工具调用，支持 native 与 text 两种协议。",
       "en": "Orchestrate tool calls with an OpenAI-compatible model gateway; native and text protocols are supported."
@@ -487,7 +897,10 @@
     "sections": [
       {
         "id": "loop",
-        "title": { "zh": "循环与协议", "en": "Loop and protocols" },
+        "title": {
+          "zh": "循环与协议",
+          "en": "Loop and protocols"
+        },
         "blocks": [
           {
             "type": "paragraph",
@@ -499,15 +912,24 @@
           {
             "type": "list",
             "items": [
-              { "zh": "native：模型 function calling。", "en": "native: model function calling." },
-              { "zh": "text：无 function calling 时用文本协议（--mode text 或 HYPER_AGENT_TOOL_MODE=text），含 <tool_call> / <answer>。", "en": "text: textual tool protocol when function calling is unavailable (--mode text or HYPER_AGENT_TOOL_MODE=text), with <tool_call> / <answer>." }
+              {
+                "zh": "native：模型 function calling。",
+                "en": "native: model function calling."
+              },
+              {
+                "zh": "text：无 function calling 时用文本协议（--mode text 或 HYPER_AGENT_TOOL_MODE=text），含 <tool_call> / <answer>。",
+                "en": "text: textual tool protocol when function calling is unavailable (--mode text or HYPER_AGENT_TOOL_MODE=text), with <tool_call> / <answer>."
+              }
             ]
           }
         ]
       },
       {
         "id": "memory",
-        "title": { "zh": "记忆", "en": "Memory" },
+        "title": {
+          "zh": "记忆",
+          "en": "Memory"
+        },
         "blocks": [
           {
             "type": "paragraph",
@@ -520,7 +942,10 @@
       },
       {
         "id": "cli",
-        "title": { "zh": "启动方式", "en": "How to run" },
+        "title": {
+          "zh": "启动方式",
+          "en": "How to run"
+        },
         "blocks": [
           {
             "type": "code",
@@ -531,40 +956,97 @@
       },
       {
         "id": "agent-env",
-        "title": { "zh": "相关环境变量", "en": "Related environment variables" },
+        "title": {
+          "zh": "相关环境变量",
+          "en": "Related environment variables"
+        },
         "blocks": [
           {
             "type": "table",
             "headers": [
-              { "zh": "变量", "en": "Variable" },
-              { "zh": "默认", "en": "Default" },
-              { "zh": "含义", "en": "Meaning" }
+              {
+                "zh": "变量",
+                "en": "Variable"
+              },
+              {
+                "zh": "默认",
+                "en": "Default"
+              },
+              {
+                "zh": "含义",
+                "en": "Meaning"
+              }
             ],
             "rows": [
               [
-                { "zh": "HYPER_AGENT_TOOL_MODE", "en": "HYPER_AGENT_TOOL_MODE" },
-                { "zh": "native", "en": "native" },
-                { "zh": "native 或 text", "en": "native or text" }
+                {
+                  "zh": "HYPER_AGENT_TOOL_MODE",
+                  "en": "HYPER_AGENT_TOOL_MODE"
+                },
+                {
+                  "zh": "native",
+                  "en": "native"
+                },
+                {
+                  "zh": "native 或 text",
+                  "en": "native or text"
+                }
               ],
               [
-                { "zh": "HYPER_AGENT_MAX_STEPS", "en": "HYPER_AGENT_MAX_STEPS" },
-                { "zh": "8", "en": "8" },
-                { "zh": "每问最大循环步数", "en": "Max loop steps per question" }
+                {
+                  "zh": "HYPER_AGENT_MAX_STEPS",
+                  "en": "HYPER_AGENT_MAX_STEPS"
+                },
+                {
+                  "zh": "8",
+                  "en": "8"
+                },
+                {
+                  "zh": "每问最大循环步数",
+                  "en": "Max loop steps per question"
+                }
               ],
               [
-                { "zh": "HYPER_AGENT_USER_ID / SESSION_ID", "en": "HYPER_AGENT_USER_ID / SESSION_ID" },
-                { "zh": "agent / agent-default", "en": "agent / agent-default" },
-                { "zh": "单次运行共享的身份与会话", "en": "Identity and session shared by one run" }
+                {
+                  "zh": "HYPER_AGENT_USER_ID / SESSION_ID",
+                  "en": "HYPER_AGENT_USER_ID / SESSION_ID"
+                },
+                {
+                  "zh": "agent / agent-default",
+                  "en": "agent / agent-default"
+                },
+                {
+                  "zh": "单次运行共享的身份与会话",
+                  "en": "Identity and session shared by one run"
+                }
               ],
               [
-                { "zh": "HYPER_AGENT_TEMPERATURE", "en": "HYPER_AGENT_TEMPERATURE" },
-                { "zh": "0.2", "en": "0.2" },
-                { "zh": "模型温度", "en": "Model temperature" }
+                {
+                  "zh": "HYPER_AGENT_TEMPERATURE",
+                  "en": "HYPER_AGENT_TEMPERATURE"
+                },
+                {
+                  "zh": "0.2",
+                  "en": "0.2"
+                },
+                {
+                  "zh": "模型温度",
+                  "en": "Model temperature"
+                }
               ],
               [
-                { "zh": "HYPER_AGENT_REQUEST_TIMEOUT", "en": "HYPER_AGENT_REQUEST_TIMEOUT" },
-                { "zh": "180", "en": "180" },
-                { "zh": "模型请求超时（秒）", "en": "Model request timeout in seconds" }
+                {
+                  "zh": "HYPER_AGENT_REQUEST_TIMEOUT",
+                  "en": "HYPER_AGENT_REQUEST_TIMEOUT"
+                },
+                {
+                  "zh": "180",
+                  "en": "180"
+                },
+                {
+                  "zh": "模型请求超时（秒）",
+                  "en": "Model request timeout in seconds"
+                }
               ]
             ]
           }
@@ -575,7 +1057,10 @@
   {
     "slug": "hyper-engine",
     "group": "engine",
-    "title": { "zh": "超图引擎", "en": "Hyper Engine" },
+    "title": {
+      "zh": "超图引擎",
+      "en": "Hyper Engine"
+    },
     "description": {
       "zh": "关联矩阵数据模型、经典算法、会话与异步作业、FastAPI 服务。",
       "en": "Incidence-matrix data model, classic algorithms, sessions and async jobs, FastAPI service."
@@ -583,7 +1068,10 @@
     "sections": [
       {
         "id": "data-model",
-        "title": { "zh": "数据模型", "en": "Data model" },
+        "title": {
+          "zh": "数据模型",
+          "en": "Data model"
+        },
         "blocks": [
           {
             "type": "paragraph",
@@ -596,50 +1084,125 @@
       },
       {
         "id": "fields",
-        "title": { "zh": "字段一览", "en": "Field reference" },
+        "title": {
+          "zh": "字段一览",
+          "en": "Field reference"
+        },
         "blocks": [
           {
             "type": "table",
             "headers": [
-              { "zh": "字段", "en": "Field" },
-              { "zh": "形状 / 类型", "en": "Shape / type" },
-              { "zh": "含义", "en": "Meaning" }
+              {
+                "zh": "字段",
+                "en": "Field"
+              },
+              {
+                "zh": "形状 / 类型",
+                "en": "Shape / type"
+              },
+              {
+                "zh": "含义",
+                "en": "Meaning"
+              }
             ],
             "rows": [
               [
-                { "zh": "num_nodes / num_hyperedges", "en": "num_nodes / num_hyperedges" },
-                { "zh": "int", "en": "int" },
-                { "zh": "规模", "en": "Size" }
+                {
+                  "zh": "num_nodes / num_hyperedges",
+                  "en": "num_nodes / num_hyperedges"
+                },
+                {
+                  "zh": "int",
+                  "en": "int"
+                },
+                {
+                  "zh": "规模",
+                  "en": "Size"
+                }
               ],
               [
-                { "zh": "hyperedge_weight", "en": "hyperedge_weight" },
-                { "zh": "[M] float", "en": "[M] float" },
-                { "zh": "超边权重", "en": "Hyperedge weights" }
+                {
+                  "zh": "hyperedge_weight",
+                  "en": "hyperedge_weight"
+                },
+                {
+                  "zh": "[M] float",
+                  "en": "[M] float"
+                },
+                {
+                  "zh": "超边权重",
+                  "en": "Hyperedge weights"
+                }
               ],
               [
-                { "zh": "node_feat / hyperedge_feat", "en": "node_feat / hyperedge_feat" },
-                { "zh": "[N, *] / [M, *] float", "en": "[N, *] / [M, *] float" },
-                { "zh": "特征", "en": "Features" }
+                {
+                  "zh": "node_feat / hyperedge_feat",
+                  "en": "node_feat / hyperedge_feat"
+                },
+                {
+                  "zh": "[N, *] / [M, *] float",
+                  "en": "[N, *] / [M, *] float"
+                },
+                {
+                  "zh": "特征",
+                  "en": "Features"
+                }
               ],
               [
-                { "zh": "node_text / hyperedge_text", "en": "node_text / hyperedge_text" },
-                { "zh": "list[str]", "en": "list[str]" },
-                { "zh": "名称或文本", "en": "Names or text" }
+                {
+                  "zh": "node_text / hyperedge_text",
+                  "en": "node_text / hyperedge_text"
+                },
+                {
+                  "zh": "list[str]",
+                  "en": "list[str]"
+                },
+                {
+                  "zh": "名称或文本",
+                  "en": "Names or text"
+                }
               ],
               [
-                { "zh": "node_label / hyperedge_label", "en": "node_label / hyperedge_label" },
-                { "zh": "[N] 或 [N, C]", "en": "[N] or [N, C]" },
-                { "zh": "标签", "en": "Labels" }
+                {
+                  "zh": "node_label / hyperedge_label",
+                  "en": "node_label / hyperedge_label"
+                },
+                {
+                  "zh": "[N] 或 [N, C]",
+                  "en": "[N] or [N, C]"
+                },
+                {
+                  "zh": "标签",
+                  "en": "Labels"
+                }
               ],
               [
-                { "zh": "train_mask / val_mask / test_mask", "en": "train_mask / val_mask / test_mask" },
-                { "zh": "[N] bool", "en": "[N] bool" },
-                { "zh": "节点划分掩码", "en": "Node split masks" }
+                {
+                  "zh": "train_mask / val_mask / test_mask",
+                  "en": "train_mask / val_mask / test_mask"
+                },
+                {
+                  "zh": "[N] bool",
+                  "en": "[N] bool"
+                },
+                {
+                  "zh": "节点划分掩码",
+                  "en": "Node split masks"
+                }
               ],
               [
-                { "zh": "id2node / id2hedge", "en": "id2node / id2hedge" },
-                { "zh": "{int: str}", "en": "{int: str}" },
-                { "zh": "名称映射", "en": "Name maps" }
+                {
+                  "zh": "id2node / id2hedge",
+                  "en": "id2node / id2hedge"
+                },
+                {
+                  "zh": "{int: str}",
+                  "en": "{int: str}"
+                },
+                {
+                  "zh": "名称映射",
+                  "en": "Name maps"
+                }
               ]
             ]
           }
@@ -647,7 +1210,10 @@
       },
       {
         "id": "serialization",
-        "title": { "zh": "序列化", "en": "Serialization" },
+        "title": {
+          "zh": "序列化",
+          "en": "Serialization"
+        },
         "blocks": [
           {
             "type": "paragraph",
@@ -660,21 +1226,36 @@
       },
       {
         "id": "algorithms",
-        "title": { "zh": "经典算法", "en": "Classic algorithms" },
+        "title": {
+          "zh": "经典算法",
+          "en": "Classic algorithms"
+        },
         "blocks": [
           {
             "type": "list",
             "items": [
-              { "zh": "结构：节点度、超边基数、s-连通分量、孤立节点、超边/节点邻接查询。", "en": "Structure: node degree, hyperedge cardinality, s-connected components, isolated nodes, membership queries." },
-              { "zh": "变换：团展开（边权为共享超边权重之和）、星展开（节点–超边二分图）。", "en": "Transforms: clique expansion (edge weight = sum of shared hyperedge weights) and star expansion (node–hyperedge bipartite graph)." },
-              { "zh": "中心性 / 社群 / 路径 / 相似度：团展开图上的度/介数/接近/特征向量/PageRank；超图原生 PageRank；Jaccard。", "en": "Centrality / community / path / similarity: degree/betweenness/closeness/eigenvector/PageRank on the clique-expanded graph; native hypergraph PageRank; Jaccard." }
+              {
+                "zh": "结构：节点度、超边基数、s-连通分量、孤立节点、超边/节点邻接查询。",
+                "en": "Structure: node degree, hyperedge cardinality, s-connected components, isolated nodes, membership queries."
+              },
+              {
+                "zh": "变换：团展开（边权为共享超边权重之和）、星展开（节点–超边二分图）。",
+                "en": "Transforms: clique expansion (edge weight = sum of shared hyperedge weights) and star expansion (node–hyperedge bipartite graph)."
+              },
+              {
+                "zh": "中心性 / 社群 / 路径 / 相似度：团展开图上的度/介数/接近/特征向量/PageRank；超图原生 PageRank；Jaccard。",
+                "en": "Centrality / community / path / similarity: degree/betweenness/closeness/eigenvector/PageRank on the clique-expanded graph; native hypergraph PageRank; Jaccard."
+              }
             ]
           }
         ]
       },
       {
         "id": "jobs",
-        "title": { "zh": "会话与作业", "en": "Sessions and jobs" },
+        "title": {
+          "zh": "会话与作业",
+          "en": "Sessions and jobs"
+        },
         "blocks": [
           {
             "type": "paragraph",
@@ -690,7 +1271,10 @@
   {
     "slug": "tools",
     "group": "engine",
-    "title": { "zh": "超图工具", "en": "Hypergraph tools" },
+    "title": {
+      "zh": "超图工具",
+      "en": "Hypergraph tools"
+    },
     "description": {
       "zh": "25 个工具、9 个分组；HTTP、MCP 与 Agent 共用同一目录。",
       "en": "25 tools in 9 groups; HTTP, MCP, and the agent share one catalog."
@@ -698,44 +1282,92 @@
     "sections": [
       {
         "id": "catalog",
-        "title": { "zh": "分组一览", "en": "Groups at a glance" },
+        "title": {
+          "zh": "分组一览",
+          "en": "Groups at a glance"
+        },
         "blocks": [
           {
             "type": "table",
             "headers": [
-              { "zh": "分组", "en": "Group" },
-              { "zh": "工具", "en": "Tools" }
+              {
+                "zh": "分组",
+                "en": "Group"
+              },
+              {
+                "zh": "工具",
+                "en": "Tools"
+              }
             ],
             "rows": [
               [
-                { "zh": "data", "en": "data" },
-                { "zh": "load_hypergraph, clear_hypergraph, get_hypergraph_info", "en": "load_hypergraph, clear_hypergraph, get_hypergraph_info" }
+                {
+                  "zh": "data",
+                  "en": "data"
+                },
+                {
+                  "zh": "load_hypergraph, clear_hypergraph, get_hypergraph_info",
+                  "en": "load_hypergraph, clear_hypergraph, get_hypergraph_info"
+                }
               ],
               [
-                { "zh": "structure", "en": "structure" },
-                { "zh": "compute_node_degrees, compute_hyperedge_cardinalities, find_s_connected_components, get_hyperedge_members, get_node_hyperedges, find_isolated_nodes", "en": "compute_node_degrees, compute_hyperedge_cardinalities, find_s_connected_components, get_hyperedge_members, get_node_hyperedges, find_isolated_nodes" }
+                {
+                  "zh": "structure",
+                  "en": "structure"
+                },
+                {
+                  "zh": "compute_node_degrees, compute_hyperedge_cardinalities, find_s_connected_components, get_hyperedge_members, get_node_hyperedges, find_isolated_nodes",
+                  "en": "compute_node_degrees, compute_hyperedge_cardinalities, find_s_connected_components, get_hyperedge_members, get_node_hyperedges, find_isolated_nodes"
+                }
               ],
               [
-                { "zh": "transform", "en": "transform" },
-                { "zh": "to_clique_graph, to_star_graph", "en": "to_clique_graph, to_star_graph" }
+                {
+                  "zh": "transform",
+                  "en": "transform"
+                },
+                {
+                  "zh": "to_clique_graph, to_star_graph",
+                  "en": "to_clique_graph, to_star_graph"
+                }
               ],
               [
-                { "zh": "centrality", "en": "centrality" },
-                { "zh": "compute_centrality, compute_hypergraph_pagerank", "en": "compute_centrality, compute_hypergraph_pagerank" }
+                {
+                  "zh": "centrality",
+                  "en": "centrality"
+                },
+                {
+                  "zh": "compute_centrality, compute_hypergraph_pagerank",
+                  "en": "compute_centrality, compute_hypergraph_pagerank"
+                }
               ],
               [
-                { "zh": "community / path / similarity", "en": "community / path / similarity" },
-                { "zh": "detect_communities; shortest_path, average_shortest_path_length; hyperedge_similarity, node_similarity", "en": "detect_communities; shortest_path, average_shortest_path_length; hyperedge_similarity, node_similarity" }
+                {
+                  "zh": "community / path / similarity",
+                  "en": "community / path / similarity"
+                },
+                {
+                  "zh": "detect_communities; shortest_path, average_shortest_path_length; hyperedge_similarity, node_similarity",
+                  "en": "detect_communities; shortest_path, average_shortest_path_length; hyperedge_similarity, node_similarity"
+                }
               ],
               [
-                { "zh": "dataset / ml", "en": "dataset / ml" },
-                { "zh": "list_datasets, load_dataset, list_builtin_datasets; train_hypergraph_model, infer_hypergraph_model, list_models, delete_model", "en": "list_datasets, load_dataset, list_builtin_datasets; train_hypergraph_model, infer_hypergraph_model, list_models, delete_model" }
+                {
+                  "zh": "dataset / ml",
+                  "en": "dataset / ml"
+                },
+                {
+                  "zh": "list_datasets, load_dataset, list_builtin_datasets; train_hypergraph_model, infer_hypergraph_model, list_models, delete_model",
+                  "en": "list_datasets, load_dataset, list_builtin_datasets; train_hypergraph_model, infer_hypergraph_model, list_models, delete_model"
+                }
               ]
             ]
           },
           {
             "type": "note",
-            "title": { "zh": "权威规格", "en": "Authoritative specs" },
+            "title": {
+              "zh": "权威规格",
+              "en": "Authoritative specs"
+            },
             "text": {
               "zh": "完整 description 与 JSON Schema 以仓库 hyper_engine/tool_catalog.py 为准；引擎启动后也可在 /docs 与 GET /tools 查看。",
               "en": "Full descriptions and JSON Schemas live in hyper_engine/tool_catalog.py; also available at /docs and GET /tools when the engine is running."
@@ -745,30 +1377,69 @@
       },
       {
         "id": "execution-layers",
-        "title": { "zh": "执行分层", "en": "Execution layers" },
+        "title": {
+          "zh": "执行分层",
+          "en": "Execution layers"
+        },
         "blocks": [
           {
             "type": "table",
             "headers": [
-              { "zh": "层", "en": "Layer" },
-              { "zh": "数量", "en": "Count" },
-              { "zh": "说明", "en": "Notes" }
+              {
+                "zh": "层",
+                "en": "Layer"
+              },
+              {
+                "zh": "数量",
+                "en": "Count"
+              },
+              {
+                "zh": "说明",
+                "en": "Notes"
+              }
             ],
             "rows": [
               [
-                { "zh": "compute", "en": "compute" },
-                { "zh": "16", "en": "16" },
-                { "zh": "hyper_engine/compute.py 的 TOOL_METHODS；只读当前超图", "en": "TOOL_METHODS in hyper_engine/compute.py; read the current hypergraph only" }
+                {
+                  "zh": "compute",
+                  "en": "compute"
+                },
+                {
+                  "zh": "16",
+                  "en": "16"
+                },
+                {
+                  "zh": "hyper_engine/compute.py 的 TOOL_METHODS；只读当前超图",
+                  "en": "TOOL_METHODS in hyper_engine/compute.py; read the current hypergraph only"
+                }
               ],
               [
-                { "zh": "session", "en": "session" },
-                { "zh": "4", "en": "4" },
-                { "zh": "service 层处理；会改写会话超图（如 load / clear / load_dataset / list_datasets）", "en": "Handled by the service layer; may change the session graph (load / clear / load_dataset / list_datasets)" }
+                {
+                  "zh": "session",
+                  "en": "session"
+                },
+                {
+                  "zh": "4",
+                  "en": "4"
+                },
+                {
+                  "zh": "service 层处理；会改写会话超图（如 load / clear / load_dataset / list_datasets）",
+                  "en": "Handled by the service layer; may change the session graph (load / clear / load_dataset / list_datasets)"
+                }
               ],
               [
-                { "zh": "service", "en": "service" },
-                { "zh": "5", "en": "5" },
-                { "zh": "需要 user id 或提交异步作业（训练 / 推理 / 模型管理 / list_builtin_datasets）", "en": "Need a user id or submit an async job (train / infer / model management / list_builtin_datasets)" }
+                {
+                  "zh": "service",
+                  "en": "service"
+                },
+                {
+                  "zh": "5",
+                  "en": "5"
+                },
+                {
+                  "zh": "需要 user id 或提交异步作业（训练 / 推理 / 模型管理 / list_builtin_datasets）",
+                  "en": "Need a user id or submit an async job (train / infer / model management / list_builtin_datasets)"
+                }
               ]
             ]
           },
@@ -783,21 +1454,36 @@
       },
       {
         "id": "channels",
-        "title": { "zh": "三条通道", "en": "Three channels" },
+        "title": {
+          "zh": "三条通道",
+          "en": "Three channels"
+        },
         "blocks": [
           {
             "type": "list",
             "items": [
-              { "zh": "HTTP：POST /sessions/{sid}/tools/{name}，body 为 {\"arguments\": {...}}。", "en": "HTTP: POST /sessions/{sid}/tools/{name} with {\"arguments\": {...}}." },
-              { "zh": "MCP：python -m hyper_engine mcp（stdio），动态注册全部工具。", "en": "MCP: python -m hyper_engine mcp (stdio) with dynamic registration of every tool." },
-              { "zh": "Agent：python -m agent_runtime ...，由模型选择工具。", "en": "Agent: python -m agent_runtime ..., with the model selecting tools." }
+              {
+                "zh": "HTTP：POST /sessions/{sid}/tools/{name}，body 为 {\"arguments\": {...}}。",
+                "en": "HTTP: POST /sessions/{sid}/tools/{name} with {\"arguments\": {...}}."
+              },
+              {
+                "zh": "MCP：python -m hyper_engine mcp（stdio），动态注册全部工具。",
+                "en": "MCP: python -m hyper_engine mcp (stdio) with dynamic registration of every tool."
+              },
+              {
+                "zh": "Agent：python -m agent_runtime ...，由模型选择工具。",
+                "en": "Agent: python -m agent_runtime ..., with the model selecting tools."
+              }
             ]
           }
         ]
       },
       {
         "id": "tool-purposes",
-        "title": { "zh": "工具用途摘要", "en": "Tool purpose summary" },
+        "title": {
+          "zh": "工具用途摘要",
+          "en": "Tool purpose summary"
+        },
         "blocks": [
           {
             "type": "list",
@@ -828,14 +1514,20 @@
       },
       {
         "id": "example-tools",
-        "title": { "zh": "示例工具说明", "en": "Example tool notes" },
+        "title": {
+          "zh": "示例工具说明",
+          "en": "Example tool notes"
+        },
         "blocks": [
           {
             "type": "tools",
             "items": [
               {
                 "name": "load_dataset",
-                "displayName": { "zh": "加载数据集", "en": "Load dataset" },
+                "displayName": {
+                  "zh": "加载数据集",
+                  "en": "Load dataset"
+                },
                 "description": {
                   "zh": "按 dataset_id 加载内置或已注册数据集到当前会话。",
                   "en": "Load a built-in or registered dataset into the current session by dataset_id."
@@ -845,14 +1537,20 @@
                     "name": "dataset_id",
                     "type": "string",
                     "required": true,
-                    "description": { "zh": "数据集标识，例如 hypergraph-small", "en": "Dataset id, e.g. hypergraph-small" }
+                    "description": {
+                      "zh": "数据集标识，例如 hypergraph-small",
+                      "en": "Dataset id, e.g. hypergraph-small"
+                    }
                   },
                   {
                     "name": "scope",
                     "type": "string",
                     "required": false,
                     "default": "global",
-                    "description": { "zh": "查找范围", "en": "Lookup scope" }
+                    "description": {
+                      "zh": "查找范围",
+                      "en": "Lookup scope"
+                    }
                   }
                 ],
                 "result": {
@@ -862,7 +1560,10 @@
               },
               {
                 "name": "train_hypergraph_model",
-                "displayName": { "zh": "训练超图模型", "en": "Train hypergraph model" },
+                "displayName": {
+                  "zh": "训练超图模型",
+                  "en": "Train hypergraph model"
+                },
                 "description": {
                   "zh": "在当前会话超图上训练 HGNN 家族模型；长任务以异步作业返回。",
                   "en": "Train an HGNN-family model on the session hypergraph; long runs return as async jobs."
@@ -873,7 +1574,10 @@
                     "type": "string",
                     "required": false,
                     "default": "hgnn",
-                    "description": { "zh": "hgnn / hgcn / hnhn / unignn", "en": "hgnn / hgcn / hnhn / unignn" }
+                    "description": {
+                      "zh": "hgnn / hgcn / hnhn / unignn",
+                      "en": "hgnn / hgcn / hnhn / unignn"
+                    }
                   }
                 ],
                 "result": {
@@ -890,7 +1594,10 @@
   {
     "slug": "hypergraph-ml",
     "group": "engine",
-    "title": { "zh": "超图学习", "en": "Hypergraph learning" },
+    "title": {
+      "zh": "超图学习",
+      "en": "Hypergraph learning"
+    },
     "description": {
       "zh": "纯 numpy/scipy 实现的 HGNN 家族，以及三个内置带标签数据集。",
       "en": "HGNN-family models in pure numpy/scipy, plus three built-in labeled datasets."
@@ -898,30 +1605,63 @@
     "sections": [
       {
         "id": "models",
-        "title": { "zh": "模型", "en": "Models" },
+        "title": {
+          "zh": "模型",
+          "en": "Models"
+        },
         "blocks": [
           {
             "type": "table",
             "headers": [
-              { "zh": "标识", "en": "Id" },
-              { "zh": "传播方式", "en": "Propagation" }
+              {
+                "zh": "标识",
+                "en": "Id"
+              },
+              {
+                "zh": "传播方式",
+                "en": "Propagation"
+              }
             ],
             "rows": [
               [
-                { "zh": "hgnn", "en": "hgnn" },
-                { "zh": "对称归一化谱卷积：Dv^-1/2 H W De^-1 H^T Dv^-1/2", "en": "Symmetric normalized spectral convolution: Dv^-1/2 H W De^-1 H^T Dv^-1/2" }
+                {
+                  "zh": "hgnn",
+                  "en": "hgnn"
+                },
+                {
+                  "zh": "对称归一化谱卷积：Dv^-1/2 H W De^-1 H^T Dv^-1/2",
+                  "en": "Symmetric normalized spectral convolution: Dv^-1/2 H W De^-1 H^T Dv^-1/2"
+                }
               ],
               [
-                { "zh": "hgcn", "en": "hgcn" },
-                { "zh": "随机游走式归一化：Dv^-1 H W De^-1 H^T", "en": "Random-walk style normalization: Dv^-1 H W De^-1 H^T" }
+                {
+                  "zh": "hgcn",
+                  "en": "hgcn"
+                },
+                {
+                  "zh": "随机游走式归一化：Dv^-1 H W De^-1 H^T",
+                  "en": "Random-walk style normalization: Dv^-1 H W De^-1 H^T"
+                }
               ],
               [
-                { "zh": "hnhn", "en": "hnhn" },
-                { "zh": "两阶段节点–超边传播，阶段间非线性", "en": "Two-stage node–hyperedge propagation with a nonlinearity between stages" }
+                {
+                  "zh": "hnhn",
+                  "en": "hnhn"
+                },
+                {
+                  "zh": "两阶段节点–超边传播，阶段间非线性",
+                  "en": "Two-stage node–hyperedge propagation with a nonlinearity between stages"
+                }
               ],
               [
-                { "zh": "unignn", "en": "unignn" },
-                { "zh": "团展开后 GCN 式传播（A = H W H^T，加自环）", "en": "GCN-style propagation after clique expansion (A = H W H^T, self-loops added)" }
+                {
+                  "zh": "unignn",
+                  "en": "unignn"
+                },
+                {
+                  "zh": "团展开后 GCN 式传播（A = H W H^T，加自环）",
+                  "en": "GCN-style propagation after clique expansion (A = H W H^T, self-loops added)"
+                }
               ]
             ]
           },
@@ -936,7 +1676,10 @@
       },
       {
         "id": "datasets",
-        "title": { "zh": "内置数据集", "en": "Built-in datasets" },
+        "title": {
+          "zh": "内置数据集",
+          "en": "Built-in datasets"
+        },
         "blocks": [
           {
             "type": "paragraph",
@@ -948,25 +1691,61 @@
           {
             "type": "table",
             "headers": [
-              { "zh": "dataset_id", "en": "dataset_id" },
-              { "zh": "规模", "en": "Size" },
-              { "zh": "特征 / 每类超边 / seed", "en": "Features / hedges per class / seed" }
+              {
+                "zh": "dataset_id",
+                "en": "dataset_id"
+              },
+              {
+                "zh": "规模",
+                "en": "Size"
+              },
+              {
+                "zh": "特征 / 每类超边 / seed",
+                "en": "Features / hedges per class / seed"
+              }
             ],
             "rows": [
               [
-                { "zh": "hypergraph-small", "en": "hypergraph-small" },
-                { "zh": "3×20 = 60 节点", "en": "3×20 = 60 nodes" },
-                { "zh": "16 / 8 / 42", "en": "16 / 8 / 42" }
+                {
+                  "zh": "hypergraph-small",
+                  "en": "hypergraph-small"
+                },
+                {
+                  "zh": "3×20 = 60 节点",
+                  "en": "3×20 = 60 nodes"
+                },
+                {
+                  "zh": "16 / 8 / 42",
+                  "en": "16 / 8 / 42"
+                }
               ],
               [
-                { "zh": "hypergraph-cora-mini", "en": "hypergraph-cora-mini" },
-                { "zh": "5×40 = 200 节点", "en": "5×40 = 200 nodes" },
-                { "zh": "32 / 12 / 1", "en": "32 / 12 / 1" }
+                {
+                  "zh": "hypergraph-cora-mini",
+                  "en": "hypergraph-cora-mini"
+                },
+                {
+                  "zh": "5×40 = 200 节点",
+                  "en": "5×40 = 200 nodes"
+                },
+                {
+                  "zh": "32 / 12 / 1",
+                  "en": "32 / 12 / 1"
+                }
               ],
               [
-                { "zh": "hypergraph-citeseer-mini", "en": "hypergraph-citeseer-mini" },
-                { "zh": "6×40 = 240 节点", "en": "6×40 = 240 nodes" },
-                { "zh": "48 / 10 / 7", "en": "48 / 10 / 7" }
+                {
+                  "zh": "hypergraph-citeseer-mini",
+                  "en": "hypergraph-citeseer-mini"
+                },
+                {
+                  "zh": "6×40 = 240 节点",
+                  "en": "6×40 = 240 nodes"
+                },
+                {
+                  "zh": "48 / 10 / 7",
+                  "en": "48 / 10 / 7"
+                }
               ]
             ]
           }
@@ -974,7 +1753,10 @@
       },
       {
         "id": "training",
-        "title": { "zh": "训练与推理", "en": "Training and inference" },
+        "title": {
+          "zh": "训练与推理",
+          "en": "Training and inference"
+        },
         "blocks": [
           {
             "type": "paragraph",
@@ -986,34 +1768,136 @@
           {
             "type": "table",
             "headers": [
-              { "zh": "参数", "en": "Parameter" },
-              { "zh": "默认", "en": "Default" }
+              {
+                "zh": "参数",
+                "en": "Parameter"
+              },
+              {
+                "zh": "默认",
+                "en": "Default"
+              }
             ],
             "rows": [
-              [{ "zh": "hidden", "en": "hidden" }, { "zh": "16", "en": "16" }],
-              [{ "zh": "layers", "en": "layers" }, { "zh": "2", "en": "2" }],
-              [{ "zh": "dropout", "en": "dropout" }, { "zh": "0.5", "en": "0.5" }],
-              [{ "zh": "lr", "en": "lr" }, { "zh": "0.05", "en": "0.05" }],
-              [{ "zh": "epochs", "en": "epochs" }, { "zh": "200", "en": "200" }],
-              [{ "zh": "weight_decay", "en": "weight_decay" }, { "zh": "0.0005", "en": "0.0005" }],
-              [{ "zh": "patience", "en": "patience" }, { "zh": "60", "en": "60" }],
-              [{ "zh": "seed", "en": "seed" }, { "zh": "42", "en": "42" }],
-              [{ "zh": "save", "en": "save" }, { "zh": "true", "en": "true" }]
+              [
+                {
+                  "zh": "hidden",
+                  "en": "hidden"
+                },
+                {
+                  "zh": "16",
+                  "en": "16"
+                }
+              ],
+              [
+                {
+                  "zh": "layers",
+                  "en": "layers"
+                },
+                {
+                  "zh": "2",
+                  "en": "2"
+                }
+              ],
+              [
+                {
+                  "zh": "dropout",
+                  "en": "dropout"
+                },
+                {
+                  "zh": "0.5",
+                  "en": "0.5"
+                }
+              ],
+              [
+                {
+                  "zh": "lr",
+                  "en": "lr"
+                },
+                {
+                  "zh": "0.05",
+                  "en": "0.05"
+                }
+              ],
+              [
+                {
+                  "zh": "epochs",
+                  "en": "epochs"
+                },
+                {
+                  "zh": "200",
+                  "en": "200"
+                }
+              ],
+              [
+                {
+                  "zh": "weight_decay",
+                  "en": "weight_decay"
+                },
+                {
+                  "zh": "0.0005",
+                  "en": "0.0005"
+                }
+              ],
+              [
+                {
+                  "zh": "patience",
+                  "en": "patience"
+                },
+                {
+                  "zh": "60",
+                  "en": "60"
+                }
+              ],
+              [
+                {
+                  "zh": "seed",
+                  "en": "seed"
+                },
+                {
+                  "zh": "42",
+                  "en": "42"
+                }
+              ],
+              [
+                {
+                  "zh": "save",
+                  "en": "save"
+                },
+                {
+                  "zh": "true",
+                  "en": "true"
+                }
+              ]
             ]
           }
         ]
       },
       {
         "id": "implementation",
-        "title": { "zh": "实现模块", "en": "Implementation modules" },
+        "title": {
+          "zh": "实现模块",
+          "en": "Implementation modules"
+        },
         "blocks": [
           {
             "type": "list",
             "items": [
-              { "zh": "hyper_ml/model.py：前向、损失、梯度与 Adam。", "en": "hyper_ml/model.py: forward pass, loss, gradients, and Adam." },
-              { "zh": "hyper_ml/trainer.py / infer.py：训练与推理入口。", "en": "hyper_ml/trainer.py / infer.py: training and inference entry points." },
-              { "zh": "hyper_ml/metrics.py：accuracy、macro-F1、混淆矩阵与分类报告。", "en": "hyper_ml/metrics.py: accuracy, macro-F1, confusion matrix, and classification report." },
-              { "zh": "hyper_ml/artifact_store.py：已保存模型工件。", "en": "hyper_ml/artifact_store.py: saved model artifacts." }
+              {
+                "zh": "hyper_ml/model.py：前向、损失、梯度与 Adam。",
+                "en": "hyper_ml/model.py: forward pass, loss, gradients, and Adam."
+              },
+              {
+                "zh": "hyper_ml/trainer.py / infer.py：训练与推理入口。",
+                "en": "hyper_ml/trainer.py / infer.py: training and inference entry points."
+              },
+              {
+                "zh": "hyper_ml/metrics.py：accuracy、macro-F1、混淆矩阵与分类报告。",
+                "en": "hyper_ml/metrics.py: accuracy, macro-F1, confusion matrix, and classification report."
+              },
+              {
+                "zh": "hyper_ml/artifact_store.py：已保存模型工件。",
+                "en": "hyper_ml/artifact_store.py: saved model artifacts."
+              }
             ]
           }
         ]
@@ -1023,7 +1907,10 @@
   {
     "slug": "api",
     "group": "reference",
-    "title": { "zh": "API 参考", "en": "API reference" },
+    "title": {
+      "zh": "API 参考",
+      "en": "API reference"
+    },
     "description": {
       "zh": "引擎 HTTP 约定：鉴权、会话、工具调用与异步作业。",
       "en": "Engine HTTP conventions: auth, sessions, tool calls, and async jobs."
@@ -1031,7 +1918,10 @@
     "sections": [
       {
         "id": "auth",
-        "title": { "zh": "鉴权", "en": "Authentication" },
+        "title": {
+          "zh": "鉴权",
+          "en": "Authentication"
+        },
         "blocks": [
           {
             "type": "paragraph",
@@ -1044,13 +1934,36 @@
       },
       {
         "id": "endpoints",
-        "title": { "zh": "主要端点", "en": "Main endpoints" },
+        "title": {
+          "zh": "主要端点",
+          "en": "Main endpoints"
+        },
         "blocks": [
-          { "type": "endpoint", "method": "GET", "path": "/health" },
-          { "type": "endpoint", "method": "GET", "path": "/tools" },
-          { "type": "endpoint", "method": "POST", "path": "/sessions/{session_id}" },
-          { "type": "endpoint", "method": "POST", "path": "/sessions/{session_id}/tools/{tool_name}" },
-          { "type": "endpoint", "method": "GET", "path": "/sessions/{session_id}/jobs/{job_id}" },
+          {
+            "type": "endpoint",
+            "method": "GET",
+            "path": "/health"
+          },
+          {
+            "type": "endpoint",
+            "method": "GET",
+            "path": "/tools"
+          },
+          {
+            "type": "endpoint",
+            "method": "POST",
+            "path": "/sessions/{session_id}"
+          },
+          {
+            "type": "endpoint",
+            "method": "POST",
+            "path": "/sessions/{session_id}/tools/{tool_name}"
+          },
+          {
+            "type": "endpoint",
+            "method": "GET",
+            "path": "/sessions/{session_id}/jobs/{job_id}"
+          },
           {
             "type": "code",
             "language": "bash",
@@ -1060,7 +1973,10 @@
       },
       {
         "id": "tool-call-contract",
-        "title": { "zh": "工具调用约定", "en": "Tool-call contract" },
+        "title": {
+          "zh": "工具调用约定",
+          "en": "Tool-call contract"
+        },
         "blocks": [
           {
             "type": "list",
@@ -1083,7 +1999,10 @@
       },
       {
         "id": "async-jobs",
-        "title": { "zh": "异步作业", "en": "Async jobs" },
+        "title": {
+          "zh": "异步作业",
+          "en": "Async jobs"
+        },
         "blocks": [
           {
             "type": "paragraph",
@@ -1094,7 +2013,10 @@
           },
           {
             "type": "note",
-            "title": { "zh": "MCP 作业超时", "en": "MCP job timeout" },
+            "title": {
+              "zh": "MCP 作业超时",
+              "en": "MCP job timeout"
+            },
             "text": {
               "zh": "MCP 出站等待异步作业的默认超时为 HYPER_MCP_JOB_TIMEOUT=600 秒。",
               "en": "MCP outbound waits for async jobs default to HYPER_MCP_JOB_TIMEOUT=600 seconds."
@@ -1104,7 +2026,10 @@
       },
       {
         "id": "more-endpoints",
-        "title": { "zh": "文档与健康", "en": "Docs and health" },
+        "title": {
+          "zh": "文档与健康",
+          "en": "Docs and health"
+        },
         "blocks": [
           {
             "type": "list",
@@ -1130,7 +2055,10 @@
   {
     "slug": "configuration",
     "group": "reference",
-    "title": { "zh": "配置与环境变量", "en": "Configuration" },
+    "title": {
+      "zh": "配置与环境变量",
+      "en": "Configuration"
+    },
     "description": {
       "zh": "引擎、Agent 与 MCP 的常用环境变量。",
       "en": "Common environment variables for the engine, agent, and MCP."
@@ -1138,40 +2066,97 @@
     "sections": [
       {
         "id": "engine-env",
-        "title": { "zh": "引擎", "en": "Engine" },
+        "title": {
+          "zh": "引擎",
+          "en": "Engine"
+        },
         "blocks": [
           {
             "type": "table",
             "headers": [
-              { "zh": "变量", "en": "Variable" },
-              { "zh": "默认", "en": "Default" },
-              { "zh": "含义", "en": "Meaning" }
+              {
+                "zh": "变量",
+                "en": "Variable"
+              },
+              {
+                "zh": "默认",
+                "en": "Default"
+              },
+              {
+                "zh": "含义",
+                "en": "Meaning"
+              }
             ],
             "rows": [
               [
-                { "zh": "HYPERAGENT_DATA_ROOT", "en": "HYPERAGENT_DATA_ROOT" },
-                { "zh": "./data", "en": "./data" },
-                { "zh": "全部持久化数据根目录", "en": "Root of all persisted data" }
+                {
+                  "zh": "HYPERAGENT_DATA_ROOT",
+                  "en": "HYPERAGENT_DATA_ROOT"
+                },
+                {
+                  "zh": "./data",
+                  "en": "./data"
+                },
+                {
+                  "zh": "全部持久化数据根目录",
+                  "en": "Root of all persisted data"
+                }
               ],
               [
-                { "zh": "HYPER_ENGINE_HOST / PORT", "en": "HYPER_ENGINE_HOST / PORT" },
-                { "zh": "127.0.0.1 / 21121", "en": "127.0.0.1 / 21121" },
-                { "zh": "引擎 HTTP 监听", "en": "Engine HTTP listener" }
+                {
+                  "zh": "HYPER_ENGINE_HOST / PORT",
+                  "en": "HYPER_ENGINE_HOST / PORT"
+                },
+                {
+                  "zh": "127.0.0.1 / 21121",
+                  "en": "127.0.0.1 / 21121"
+                },
+                {
+                  "zh": "引擎 HTTP 监听",
+                  "en": "Engine HTTP listener"
+                }
               ],
               [
-                { "zh": "HYPER_ENGINE_API_KEY", "en": "HYPER_ENGINE_API_KEY" },
-                { "zh": "空", "en": "empty" },
-                { "zh": "非空则启用 API Key 鉴权", "en": "Enables API key auth when set" }
+                {
+                  "zh": "HYPER_ENGINE_API_KEY",
+                  "en": "HYPER_ENGINE_API_KEY"
+                },
+                {
+                  "zh": "空",
+                  "en": "empty"
+                },
+                {
+                  "zh": "非空则启用 API Key 鉴权",
+                  "en": "Enables API key auth when set"
+                }
               ],
               [
-                { "zh": "HYPER_ENGINE_URL", "en": "HYPER_ENGINE_URL" },
-                { "zh": "http://{host}:{port}", "en": "http://{host}:{port}" },
-                { "zh": "MCP 与 Agent 使用的引擎地址", "en": "Engine address used by MCP and the agent" }
+                {
+                  "zh": "HYPER_ENGINE_URL",
+                  "en": "HYPER_ENGINE_URL"
+                },
+                {
+                  "zh": "http://{host}:{port}",
+                  "en": "http://{host}:{port}"
+                },
+                {
+                  "zh": "MCP 与 Agent 使用的引擎地址",
+                  "en": "Engine address used by MCP and the agent"
+                }
               ],
               [
-                { "zh": "HYPER_STORAGE_BACKEND", "en": "HYPER_STORAGE_BACKEND" },
-                { "zh": "file", "en": "file" },
-                { "zh": "file 或 memory", "en": "file or memory" }
+                {
+                  "zh": "HYPER_STORAGE_BACKEND",
+                  "en": "HYPER_STORAGE_BACKEND"
+                },
+                {
+                  "zh": "file",
+                  "en": "file"
+                },
+                {
+                  "zh": "file 或 memory",
+                  "en": "file or memory"
+                }
               ]
             ]
           }
@@ -1179,50 +2164,125 @@
       },
       {
         "id": "agent-env",
-        "title": { "zh": "Agent", "en": "Agent" },
+        "title": {
+          "zh": "Agent",
+          "en": "Agent"
+        },
         "blocks": [
           {
             "type": "table",
             "headers": [
-              { "zh": "变量", "en": "Variable" },
-              { "zh": "默认", "en": "Default" },
-              { "zh": "含义", "en": "Meaning" }
+              {
+                "zh": "变量",
+                "en": "Variable"
+              },
+              {
+                "zh": "默认",
+                "en": "Default"
+              },
+              {
+                "zh": "含义",
+                "en": "Meaning"
+              }
             ],
             "rows": [
               [
-                { "zh": "HYPER_LLM_BASE_URL / API_KEY / MODEL", "en": "HYPER_LLM_BASE_URL / API_KEY / MODEL" },
-                { "zh": "—", "en": "—" },
-                { "zh": "OpenAI 兼容模型网关", "en": "OpenAI-compatible model gateway" }
+                {
+                  "zh": "HYPER_LLM_BASE_URL / API_KEY / MODEL",
+                  "en": "HYPER_LLM_BASE_URL / API_KEY / MODEL"
+                },
+                {
+                  "zh": "—",
+                  "en": "—"
+                },
+                {
+                  "zh": "OpenAI 兼容模型网关",
+                  "en": "OpenAI-compatible model gateway"
+                }
               ],
               [
-                { "zh": "HYPER_AGENT_TOOL_MODE", "en": "HYPER_AGENT_TOOL_MODE" },
-                { "zh": "native", "en": "native" },
-                { "zh": "native（function calling）或 text", "en": "native (function calling) or text" }
+                {
+                  "zh": "HYPER_AGENT_TOOL_MODE",
+                  "en": "HYPER_AGENT_TOOL_MODE"
+                },
+                {
+                  "zh": "native",
+                  "en": "native"
+                },
+                {
+                  "zh": "native（function calling）或 text",
+                  "en": "native (function calling) or text"
+                }
               ],
               [
-                { "zh": "HYPER_AGENT_MAX_STEPS", "en": "HYPER_AGENT_MAX_STEPS" },
-                { "zh": "8", "en": "8" },
-                { "zh": "每问最大循环步数", "en": "Maximum loop steps per question" }
+                {
+                  "zh": "HYPER_AGENT_MAX_STEPS",
+                  "en": "HYPER_AGENT_MAX_STEPS"
+                },
+                {
+                  "zh": "8",
+                  "en": "8"
+                },
+                {
+                  "zh": "每问最大循环步数",
+                  "en": "Maximum loop steps per question"
+                }
               ],
               [
-                { "zh": "HYPER_AGENT_USER_ID / SESSION_ID", "en": "HYPER_AGENT_USER_ID / SESSION_ID" },
-                { "zh": "agent / agent-default", "en": "agent / agent-default" },
-                { "zh": "单次运行身份与会话", "en": "Identity and session for one run" }
+                {
+                  "zh": "HYPER_AGENT_USER_ID / SESSION_ID",
+                  "en": "HYPER_AGENT_USER_ID / SESSION_ID"
+                },
+                {
+                  "zh": "agent / agent-default",
+                  "en": "agent / agent-default"
+                },
+                {
+                  "zh": "单次运行身份与会话",
+                  "en": "Identity and session for one run"
+                }
               ],
               [
-                { "zh": "HYPER_AGENT_TEMPERATURE", "en": "HYPER_AGENT_TEMPERATURE" },
-                { "zh": "0.2", "en": "0.2" },
-                { "zh": "模型温度", "en": "Model temperature" }
+                {
+                  "zh": "HYPER_AGENT_TEMPERATURE",
+                  "en": "HYPER_AGENT_TEMPERATURE"
+                },
+                {
+                  "zh": "0.2",
+                  "en": "0.2"
+                },
+                {
+                  "zh": "模型温度",
+                  "en": "Model temperature"
+                }
               ],
               [
-                { "zh": "HYPER_AGENT_REQUEST_TIMEOUT", "en": "HYPER_AGENT_REQUEST_TIMEOUT" },
-                { "zh": "180", "en": "180" },
-                { "zh": "模型请求超时（秒）", "en": "Model request timeout in seconds" }
+                {
+                  "zh": "HYPER_AGENT_REQUEST_TIMEOUT",
+                  "en": "HYPER_AGENT_REQUEST_TIMEOUT"
+                },
+                {
+                  "zh": "180",
+                  "en": "180"
+                },
+                {
+                  "zh": "模型请求超时（秒）",
+                  "en": "Model request timeout in seconds"
+                }
               ],
               [
-                { "zh": "HYPER_AGENT_MEMORY_ROOT", "en": "HYPER_AGENT_MEMORY_ROOT" },
-                { "zh": "{data}/agent_runtime/memory", "en": "{data}/agent_runtime/memory" },
-                { "zh": "对话记忆落盘目录", "en": "Conversation memory on disk" }
+                {
+                  "zh": "HYPER_AGENT_MEMORY_ROOT",
+                  "en": "HYPER_AGENT_MEMORY_ROOT"
+                },
+                {
+                  "zh": "{data}/agent_runtime/memory",
+                  "en": "{data}/agent_runtime/memory"
+                },
+                {
+                  "zh": "对话记忆落盘目录",
+                  "en": "Conversation memory on disk"
+                }
               ]
             ]
           }
@@ -1230,25 +2290,55 @@
       },
       {
         "id": "mcp-env",
-        "title": { "zh": "MCP", "en": "MCP" },
+        "title": {
+          "zh": "MCP",
+          "en": "MCP"
+        },
         "blocks": [
           {
             "type": "table",
             "headers": [
-              { "zh": "变量", "en": "Variable" },
-              { "zh": "默认", "en": "Default" },
-              { "zh": "含义", "en": "Meaning" }
+              {
+                "zh": "变量",
+                "en": "Variable"
+              },
+              {
+                "zh": "默认",
+                "en": "Default"
+              },
+              {
+                "zh": "含义",
+                "en": "Meaning"
+              }
             ],
             "rows": [
               [
-                { "zh": "HYPER_MCP_USER_ID / SESSION_ID", "en": "HYPER_MCP_USER_ID / SESSION_ID" },
-                { "zh": "mcp / …", "en": "mcp / …" },
-                { "zh": "MCP 出站调用使用的身份", "en": "Identity used by MCP outbound calls" }
+                {
+                  "zh": "HYPER_MCP_USER_ID / SESSION_ID",
+                  "en": "HYPER_MCP_USER_ID / SESSION_ID"
+                },
+                {
+                  "zh": "mcp / …",
+                  "en": "mcp / …"
+                },
+                {
+                  "zh": "MCP 出站调用使用的身份",
+                  "en": "Identity used by MCP outbound calls"
+                }
               ],
               [
-                { "zh": "HYPER_MCP_JOB_TIMEOUT", "en": "HYPER_MCP_JOB_TIMEOUT" },
-                { "zh": "600", "en": "600" },
-                { "zh": "等待异步作业的秒数", "en": "Seconds to wait for async jobs over MCP" }
+                {
+                  "zh": "HYPER_MCP_JOB_TIMEOUT",
+                  "en": "HYPER_MCP_JOB_TIMEOUT"
+                },
+                {
+                  "zh": "600",
+                  "en": "600"
+                },
+                {
+                  "zh": "等待异步作业的秒数",
+                  "en": "Seconds to wait for async jobs over MCP"
+                }
               ]
             ]
           }
@@ -1256,7 +2346,10 @@
       },
       {
         "id": "env-example",
-        "title": { "zh": "配置模板", "en": "Configuration template" },
+        "title": {
+          "zh": "配置模板",
+          "en": "Configuration template"
+        },
         "blocks": [
           {
             "type": "paragraph",
@@ -1272,7 +2365,10 @@
   {
     "slug": "extending",
     "group": "reference",
-    "title": { "zh": "扩展工具与算子", "en": "Extending tools and operators" },
+    "title": {
+      "zh": "扩展工具与算子",
+      "en": "Extending tools and operators"
+    },
     "description": {
       "zh": "新增纯计算工具的四步流程，以及注册新的 HGNN 算子。",
       "en": "Four steps to add a pure-compute tool, plus registering a new HGNN operator."
@@ -1280,7 +2376,10 @@
     "sections": [
       {
         "id": "add-tool-overview",
-        "title": { "zh": "新增工具概览", "en": "Adding a tool" },
+        "title": {
+          "zh": "新增工具概览",
+          "en": "Adding a tool"
+        },
         "blocks": [
           {
             "type": "paragraph",
@@ -1293,7 +2392,10 @@
       },
       {
         "id": "step-implement",
-        "title": { "zh": "1. 在 compute.py 实现", "en": "1. Implement in compute.py" },
+        "title": {
+          "zh": "1. 在 compute.py 实现",
+          "en": "1. Implement in compute.py"
+        },
         "blocks": [
           {
             "type": "code",
@@ -1311,7 +2413,10 @@
       },
       {
         "id": "step-catalog",
-        "title": { "zh": "2. 在 tool_catalog.py 追加规格", "en": "2. Add a spec in tool_catalog.py" },
+        "title": {
+          "zh": "2. 在 tool_catalog.py 追加规格",
+          "en": "2. Add a spec in tool_catalog.py"
+        },
         "blocks": [
           {
             "type": "code",
@@ -1329,7 +2434,10 @@
       },
       {
         "id": "step-resources",
-        "title": { "zh": "3. 在 tool_execution.py 声明资源", "en": "3. Declare resources in tool_execution.py" },
+        "title": {
+          "zh": "3. 在 tool_execution.py 声明资源",
+          "en": "3. Declare resources in tool_execution.py"
+        },
         "blocks": [
           {
             "type": "code",
@@ -1347,7 +2455,10 @@
       },
       {
         "id": "step-verify",
-        "title": { "zh": "4. 校验", "en": "4. Verify" },
+        "title": {
+          "zh": "4. 校验",
+          "en": "4. Verify"
+        },
         "blocks": [
           {
             "type": "code",
@@ -1365,7 +2476,10 @@
       },
       {
         "id": "session-service-tools",
-        "title": { "zh": "会话层与服务层工具", "en": "Session- and service-layer tools" },
+        "title": {
+          "zh": "会话层与服务层工具",
+          "en": "Session- and service-layer tools"
+        },
         "blocks": [
           {
             "type": "list",
@@ -1388,7 +2502,10 @@
       },
       {
         "id": "add-hgnn",
-        "title": { "zh": "新增 HGNN 算子", "en": "Adding an HGNN operator" },
+        "title": {
+          "zh": "新增 HGNN 算子",
+          "en": "Adding an HGNN operator"
+        },
         "blocks": [
           {
             "type": "paragraph",
@@ -1402,11 +2519,17 @@
             "items": [
               {
                 "href": "/hypergraph-ml",
-                "label": { "zh": "现有模型与训练默认值", "en": "Existing models and training defaults" }
+                "label": {
+                  "zh": "现有模型与训练默认值",
+                  "en": "Existing models and training defaults"
+                }
               },
               {
                 "href": "/tools",
-                "label": { "zh": "工具目录与执行分层", "en": "Tool catalog and execution layers" }
+                "label": {
+                  "zh": "工具目录与执行分层",
+                  "en": "Tool catalog and execution layers"
+                }
               }
             ]
           }
@@ -1417,7 +2540,10 @@
   {
     "slug": "deployment",
     "group": "ship",
-    "title": { "zh": "部署", "en": "Deployment" },
+    "title": {
+      "zh": "部署",
+      "en": "Deployment"
+    },
     "description": {
       "zh": "对外暴露时绑定地址、开启 API Key，并置于 HTTPS 反代之后。",
       "en": "When exposing the engine, bind carefully, require an API key, and sit behind an HTTPS reverse proxy."
@@ -1425,7 +2551,10 @@
     "sections": [
       {
         "id": "expose",
-        "title": { "zh": "对外监听", "en": "Public listen" },
+        "title": {
+          "zh": "对外监听",
+          "en": "Public listen"
+        },
         "blocks": [
           {
             "type": "code",
@@ -1434,7 +2563,10 @@
           },
           {
             "type": "note",
-            "title": { "zh": "TLS", "en": "TLS" },
+            "title": {
+              "zh": "TLS",
+              "en": "TLS"
+            },
             "text": {
               "zh": "引擎自身不提供 TLS。跨公网请用 Caddy/Nginx 反代，或 cloudflared / ngrok 隧道。不要把 21121 直接暴露到公网。细节见仓库 docs/guides/DEPLOYMENT.md。",
               "en": "The engine does not terminate TLS. Use a Caddy/Nginx reverse proxy across the public internet, or a cloudflared/ngrok tunnel. Do not expose port 21121 directly. Details: docs/guides/DEPLOYMENT.md."
@@ -1444,7 +2576,10 @@
       },
       {
         "id": "reverse-proxy",
-        "title": { "zh": "反向代理示例", "en": "Reverse-proxy examples" },
+        "title": {
+          "zh": "反向代理示例",
+          "en": "Reverse-proxy examples"
+        },
         "blocks": [
           {
             "type": "code",
@@ -1467,14 +2602,26 @@
       },
       {
         "id": "artifacts",
-        "title": { "zh": "部署产物", "en": "Deploy artifacts" },
+        "title": {
+          "zh": "部署产物",
+          "en": "Deploy artifacts"
+        },
         "blocks": [
           {
             "type": "list",
             "items": [
-              { "zh": "deploy/Dockerfile 与 docker-compose.yml", "en": "deploy/Dockerfile and docker-compose.yml" },
-              { "zh": "deploy/hyperagent-engine.service（systemd）", "en": "deploy/hyperagent-engine.service (systemd)" },
-              { "zh": "scripts/serve_public.sh", "en": "scripts/serve_public.sh" }
+              {
+                "zh": "deploy/Dockerfile 与 docker-compose.yml",
+                "en": "deploy/Dockerfile and docker-compose.yml"
+              },
+              {
+                "zh": "deploy/hyperagent-engine.service（systemd）",
+                "en": "deploy/hyperagent-engine.service (systemd)"
+              },
+              {
+                "zh": "scripts/serve_public.sh",
+                "en": "scripts/serve_public.sh"
+              }
             ]
           },
           {
@@ -1493,7 +2640,10 @@
       },
       {
         "id": "systemd-backup",
-        "title": { "zh": "systemd 与备份", "en": "systemd and backups" },
+        "title": {
+          "zh": "systemd 与备份",
+          "en": "systemd and backups"
+        },
         "blocks": [
           {
             "type": "paragraph",
@@ -1519,15 +2669,30 @@
       },
       {
         "id": "production-notes",
-        "title": { "zh": "生产注意", "en": "Production notes" },
+        "title": {
+          "zh": "生产注意",
+          "en": "Production notes"
+        },
         "blocks": [
           {
             "type": "list",
             "items": [
-              { "zh": "API Key 是密码：勿提交、勿打进镜像。", "en": "The token is a password: never commit it or bake it into an image." },
-              { "zh": "限流与 IP 白名单交给反向代理。", "en": "Rate limits and IP allow-lists belong on the reverse proxy." },
-              { "zh": "一把密钥覆盖全部工具；无按用户鉴权或配额。", "en": "One API key covers every tool; there is no per-user auth or quota." },
-              { "zh": "/health 设计上免鉴权。", "en": "/health is exempt from authentication by design." }
+              {
+                "zh": "API Key 是密码：勿提交、勿打进镜像。",
+                "en": "The token is a password: never commit it or bake it into an image."
+              },
+              {
+                "zh": "限流与 IP 白名单交给反向代理。",
+                "en": "Rate limits and IP allow-lists belong on the reverse proxy."
+              },
+              {
+                "zh": "一把密钥覆盖全部工具；无按用户鉴权或配额。",
+                "en": "One API key covers every tool; there is no per-user auth or quota."
+              },
+              {
+                "zh": "/health 设计上免鉴权。",
+                "en": "/health is exempt from authentication by design."
+              }
             ]
           }
         ]
@@ -1537,7 +2702,10 @@
   {
     "slug": "changelog",
     "group": "ship",
-    "title": { "zh": "文档更新记录", "en": "Documentation changelog" },
+    "title": {
+      "zh": "文档更新记录",
+      "en": "Documentation changelog"
+    },
     "description": {
       "zh": "本技术文档站的版本记录。",
       "en": "Version notes for this documentation site."
@@ -1545,7 +2713,10 @@
     "sections": [
       {
         "id": "2026-12-23-thicken",
-        "title": { "zh": "2026-12-23（加厚）", "en": "2026-12-23 (thicken)" },
+        "title": {
+          "zh": "2026-12-23（加厚）",
+          "en": "2026-12-23 (thicken)"
+        },
         "blocks": [
           {
             "type": "list",
@@ -1568,7 +2739,10 @@
       },
       {
         "id": "2026-12-23",
-        "title": { "zh": "2026-12-23", "en": "2026-12-23" },
+        "title": {
+          "zh": "2026-12-23",
+          "en": "2026-12-23"
+        },
         "blocks": [
           {
             "type": "list",

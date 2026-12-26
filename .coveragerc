@@ -1,8 +1,8 @@
-# 覆盖率配置（coverage.py / pytest-cov 读取）
-# 用法：
+# Coverage configuration (read by coverage.py / pytest-cov)
+# Usage:
 #   pip install pytest-cov
 #   python -m pytest --cov --cov-report=term-missing
-# 或在 CI 中：python -m pytest --cov=hyper_engine --cov=hyper_ml --cov-report=term-missing
+# Or in CI: python -m pytest --cov=hyper_engine --cov=hyper_ml --cov-report=xml
 
 [run]
 source =

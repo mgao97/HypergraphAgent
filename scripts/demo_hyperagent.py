@@ -32,7 +32,7 @@ def _title(text: str) -> None:
 
 
 def _show(label: str, payload: dict, keys: list[str] | None = None) -> None:
-    print(f"\n▸ {label}")
+    print(f"\n> {label}")
     if keys:
         payload = {k: payload.get(k) for k in keys}
     import json
@@ -104,7 +104,7 @@ async def main() -> int:
         )
 
         # 5. Train HGNN (async job; the client polls automatically until it reaches a terminal state)
-        print("\n▸ 训练超图神经网络（hgnn，20 epochs）… 请稍候")
+        print("\n> 训练超图神经网络（hgnn，20 epochs）… 请稍候")
         trained = await _call(
             client, "train_hypergraph_model", {"model": "hgnn", "epochs": 20, "hidden": 16}
         )

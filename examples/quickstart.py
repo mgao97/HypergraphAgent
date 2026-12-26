@@ -45,7 +45,7 @@ from mcp_service.client import EngineClient  # noqa: E402
 
 
 def show(title: str, payload: dict, keys: list[str] | None = None) -> None:
-    print(f"\n▸ {title}")
+    print(f"\n> {title}")
     if keys:
         payload = {k: payload.get(k) for k in keys}
     print(json.dumps(payload, ensure_ascii=False, indent=2, default=str)[:1200])
@@ -88,7 +88,7 @@ async def main() -> int:
 
         # 4) Final end-to-end step: train an HGNN through the engine
         # (EngineClient automatically polls the async job until it reaches a terminal state)
-        print("\n▸ Training a hypergraph neural network (hgnn, 20 epochs)...")
+        print("\n> Training a hypergraph neural network (hgnn, 20 epochs)...")
         trained = await client.execute_tool(
             "train_hypergraph_model", {"model": "hgnn", "epochs": 20, "hidden": 16}
         )

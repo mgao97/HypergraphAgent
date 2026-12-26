@@ -1,28 +1,28 @@
-"""快速上手：端到端跑通 HypergraphAgent。
+"""Quick start: run the HypergraphAgent end to end.
 
-用途
-----
-给第一次接触本项目的人一个「照抄就能出结果」的入口：
-    1) 检查引擎是否在线
-    2) 载入内置数据集，看超图规模（节点 / 超边 / 超边大小分布）
-    3) 跑一个经典算法（节点度）与一个超图原生算法（PageRank）
-    4) 调用引擎训练一次 HGNN 节点分类模型
+Purpose
+-------
+A copy-and-run entry point for people new to this project:
+    1) Check whether the engine is online
+    2) Load a built-in dataset and inspect the hypergraph size (nodes / hyperedges / edge-size distribution)
+    3) Run one classic algorithm (node degree) and one hypergraph-native algorithm (PageRank)
+    4) Ask the engine to train an HGNN node classification model
 
-前置
-----
-先在另一个终端启动引擎（本仓库根目录执行）：
+Prerequisite
+------------
+Start the engine first in another terminal (from the repository root):
 
     python -m hyper_engine api
 
-然后运行本脚本：
+Then run this script:
 
     python examples/quickstart.py
 
-如果引擎在别的地址：
+If the engine is at a different address:
 
     HYPER_ENGINE_URL=http://127.0.0.1:21221 python examples/quickstart.py
 
-如果引擎开了鉴权（HYPER_ENGINE_API_KEY 非空），需要带上同样的令牌：
+If the engine has authentication enabled (HYPER_ENGINE_API_KEY is non-empty), pass the same token:
 
     HYPER_ENGINE_API_KEY=<token> python examples/quickstart.py
 """
@@ -35,7 +35,8 @@ import os
 import sys
 from pathlib import Path
 
-# 支持两种运行方式：仓库内直接运行（优先用本地源码），或 pip 安装后运行。
+# Support running either directly from the repository (prefer local source)
+# or after installing with pip.
 _REPO_ROOT = Path(__file__).resolve().parents[1]
 if (_REPO_ROOT / "hyper_engine").is_dir():
     sys.path.insert(0, str(_REPO_ROOT))
@@ -55,45 +56,46 @@ async def main() -> int:
     client = EngineClient(base_url, user_id="quickstart", session_id="quickstart")
 
     try:
-        # 1) 引擎是否在线
+        # 1) Check whether the engine is online
         try:
             health = await client.health()
         except Exception as exc:  # noqa: BLE001
-            print(f"[错误] 连不上引擎 {base_url}：{exc}")
-            print("       请先在另一个终端执行：python -m hyper_engine api")
+            print(f"[ERROR] Cannot connect to engine {base_url}: {exc}")
+            print("        Start it first in another terminal: python -m hyper_engine api")
             return 1
-        print(f"引擎 {base_url} 状态：{health.get('status', 'unknown')}")
+        print(f"Engine {base_url} status: {health.get('status', 'unknown')}")
 
-        # 2) 载入内置数据集并看规模
+        # 2) Load a built-in dataset and inspect its size
         available = await client.execute_tool("list_builtin_datasets", {})
-        show("可用的内置数据集", available, ["datasets"])
+        show("Available built-in datasets", available, ["datasets"])
 
         await client.execute_tool(
             "load_dataset", {"dataset_id": "hypergraph-small", "scope": "global"}
         )
         info = await client.execute_tool("get_hypergraph_info", {})
         show(
-            "超图规模",
+            "Hypergraph scale",
             info,
             ["name", "num_nodes", "num_hyperedges", "num_incidences", "density"],
         )
 
-        # 3) 一个经典算法 + 一个超图原生算法
+        # 3) One classic algorithm + one hypergraph-native algorithm
         degrees = await client.execute_tool("compute_node_degrees", {"top_k": 5})
-        show("度数最高的 5 个节点", degrees)
+        show("Top 5 nodes by degree", degrees)
 
         pagerank = await client.execute_tool("compute_hypergraph_pagerank", {"top_k": 5})
-        show("超图 PageRank 前 5", pagerank)
+        show("Hypergraph PageRank Top 5", pagerank)
 
-        # 4) 端到端最后一步：通过引擎训练一次 HGNN（异步作业由 EngineClient 自动轮询到终态）
-        print("\n▸ 训练一次超图神经网络（hgnn，20 epochs）…")
+        # 4) Final end-to-end step: train an HGNN through the engine
+        # (EngineClient automatically polls the async job until it reaches a terminal state)
+        print("\n▸ Training a hypergraph neural network (hgnn, 20 epochs)...")
         trained = await client.execute_tool(
             "train_hypergraph_model", {"model": "hgnn", "epochs": 20, "hidden": 16}
         )
         summary = trained.get("result") or {}
-        show("训练结果", summary, ["model_id", "saved", "metrics", "best_epoch"])
+        show("Training result", summary, ["model_id", "saved", "metrics", "best_epoch"])
 
-        print("\n完成：引擎可用，数据可载入，中心性可计算，HGNN 已训练。")
+        print("\nDone: the engine is available, data can be loaded, centrality can be computed, and the HGNN has been trained.")
         return 0
     finally:
         await client.aclose()

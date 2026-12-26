@@ -1,7 +1,7 @@
-"""HyperGraphData <-> 文档/JSON 视图转换。
+"""HyperGraphData <-> document/JSON view conversion.
 
-``hypergraph_to_document`` 输出面向前端可视化与 LLM 阅读的"完整结构快照"：
-节点（含度与名称）与超边（含成员与权重）。规模较大时由调用方决定是否分页。
+``hypergraph_to_document`` outputs a "complete structure snapshot" for frontend visualization and LLM reading:
+nodes (with degree and name) and hyperedges (with members and weight). For large graphs, the caller decides whether to paginate.
 """
 
 from __future__ import annotations

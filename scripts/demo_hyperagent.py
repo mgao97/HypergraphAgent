@@ -1,15 +1,15 @@
-"""HypergraphAgent 端到端演示（无需 LLM）。
+"""End-to-end HypergraphAgent demo (no LLM required).
 
-依次演示引擎的能力闭环：
-    加载内置数据集 → 结构概览 → 度数/社群/PageRank → 训练 HGNN → 推理
+Demonstrates the engine's full capability loop in order:
+    load a built-in dataset -> structure overview -> node degrees / communities / PageRank -> train HGNN -> inference
 
-用法：
-    # 先在一个终端启动引擎
+Usage:
+    # Start the engine in one terminal first
     python -m hyper_engine api
 
-    # 再跑本演示
+    # Then run this demo
     python scripts/demo_hyperagent.py
-    # 或指定引擎地址：
+    # Or specify the engine URL:
     HYPER_ENGINE_URL=http://127.0.0.1:21132 python scripts/demo_hyperagent.py
 """
 
@@ -41,7 +41,7 @@ def _show(label: str, payload: dict, keys: list[str] | None = None) -> None:
 
 
 async def _call(client, name: str, arguments: dict | None = None) -> dict:
-    """调用引擎工具；对 HTTP 错误给出清晰提示而非抛出裸 traceback。"""
+    """Call an engine tool; provide a clear message on HTTP errors instead of raising a bare traceback."""
     import httpx
 
     try:
@@ -81,21 +81,21 @@ async def main() -> int:
         _title("HypergraphAgent 端到端演示")
         print(f"引擎: {base_url}  状态: {health.get('status')}")
 
-        # 1. 内置数据集
+        # 1. Built-in datasets
         builtin = await _call(client, "list_builtin_datasets", {})
         _show("内置数据集", builtin, ["datasets"])
 
-        # 2. 加载数据集
+        # 2. Load a dataset
         loaded = await _call(
             client, "load_dataset", {"dataset_id": "hypergraph-small", "scope": "global"}
         )
         _show("加载 hypergraph-small", loaded)
 
-        # 3. 结构概览
+        # 3. Structure overview
         info = await _call(client, "get_hypergraph_info", {})
         _show("超图结构概览", info)
 
-        # 4. 经典算法
+        # 4. Classic algorithms
         _show("节点度分布（前 5）", await _call(client, "compute_node_degrees", {"top_k": 5}))
         _show("社群检测", await _call(client, "detect_communities", {"algorithm": "louvain"}))
         _show(
@@ -103,7 +103,7 @@ async def main() -> int:
             await _call(client, "compute_hypergraph_pagerank", {"top_k": 5}),
         )
 
-        # 5. 训练 HGNN（异步作业，客户端自动轮询到终态）
+        # 5. Train HGNN (async job; the client polls automatically until it reaches a terminal state)
         print("\n▸ 训练超图神经网络（hgnn，20 epochs）… 请稍候")
         trained = await _call(
             client, "train_hypergraph_model", {"model": "hgnn", "epochs": 20, "hidden": 16}
@@ -115,13 +115,13 @@ async def main() -> int:
             print("[警告] 未拿到 model_id，跳过推理。")
             return 0
 
-        # 6. 推理
+        # 6. Inference
         _show(
             "推理（前 5 预测）",
             await _call(client, "infer_hypergraph_model", {"model_id": model_id, "top_k": 5}),
         )
 
-        # 7. 模型工件管理
+        # 7. Model artifact management
         _show("已保存模型", await _call(client, "list_models", {}))
 
         _title("演示完成")

@@ -1,4 +1,4 @@
-"""python -m mcp_service 入口。"""
+"""Entry point for python -m mcp_service."""
 
 from __future__ import annotations
 

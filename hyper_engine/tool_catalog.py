@@ -1,21 +1,21 @@
-"""超图工具规格唯一真相源（tool catalog, SSOT）。
+"""Single source of truth for hypergraph tool specifications (tool catalog, SSOT).
 
-所有下游消费方（MCP 注册、Agent 的工具声明、execute_tool 分发）都从这里
-读取工具规格，不再各自维护副本。
+All downstream consumers (MCP registration, Agent tool declarations, execute_tool dispatch) read tool specifications
+from here instead of maintaining their own copies.
 
-每条规格：
+Each specification:
     {
-        "name":        工具名（与 compute / dispatch 方法同名）,
-        "description": 面向 LLM 的自然语言说明（含参数与返回）,
-        "inputSchema": JSON Schema（type=object + properties + required）,
-        "category":    分组标签,
+        "name":        tool name (same as the compute / dispatch method name),
+        "description": natural-language description for the LLM (including parameters and returns),
+        "inputSchema": JSON Schema (type=object + properties + required),
+        "category":    grouping label,
     }
 
-新增工具步骤：
-  1. 在 hyper_engine/compute.py 实现算法，注册进 TOOL_METHODS；
-  2. 在本文件 TOOLS 列表末尾追加一条规格；
-  3. 在 hyper_engine/tool_execution.py 声明读写资源；
-  4. 完成——MCP 注册与 Agent 工具声明自动生效。
+Steps for adding a tool:
+  1. Implement the algorithm in hyper_engine/compute.py and register it in TOOL_METHODS;
+  2. Append a specification to the end of the TOOLS list in this file;
+  3. Declare read/write resources in hyper_engine/tool_execution.py;
+  4. Done: MCP registration and Agent tool declarations take effect automatically.
 """
 
 from __future__ import annotations

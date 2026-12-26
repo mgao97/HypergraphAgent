@@ -1,12 +1,12 @@
-"""Agent Runtime 命令行入口。
+"""Agent Runtime command-line entry point.
 
-用法：
-    python -m agent_runtime                       # 交互式对话
-    python -m agent_runtime "统计一下当前超图的节点度分布"
-    python -m agent_runtime --session demo "加载数据集 hypergraph-small"
-    python -m agent_runtime --mode text "..."     # 无 function calling 的模型
+Usage:
+    python -m agent_runtime                       # interactive chat
+    python -m agent_runtime "Show the node degree distribution of the current hypergraph"
+    python -m agent_runtime --session demo "Load the dataset hypergraph-small"
+    python -m agent_runtime --mode text "..."     # models without function calling
 
-可选环境变量见 .env.example（HYPER_LLM_* / HYPER_ENGINE_URL / HYPER_AGENT_*）。
+See .env.example for optional environment variables (HYPER_LLM_* / HYPER_ENGINE_URL / HYPER_AGENT_*).
 """
 
 from __future__ import annotations

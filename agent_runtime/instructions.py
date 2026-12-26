@@ -1,9 +1,9 @@
-"""系统提示词与工具协议说明。
+"""System prompts and tool protocol documentation.
 
-两种工具模式共用同一段"角色 + 工作方式"提示词，差异在于工具如何暴露：
+Both tool modes share the same "role + working style" prompt; they differ only in how tools are exposed:
 
-- native 模式：工具以 OpenAI function-calling 形式下发，模型直接返回结构化调用；
-- text   模式：把工具目录与 ``<tool_call>`` 协议写进系统提示词，由文本解析器提取。
+- native mode: tools are supplied in OpenAI function-calling form, and the model returns structured calls directly;
+- text   mode: the tool catalog and the ``<tool_call>`` protocol are written into the system prompt and extracted by the text parser.
 """
 
 from __future__ import annotations
@@ -50,7 +50,7 @@ TOOL_PROTOCOL = """你必须用如下文本协议与工具交互，且每轮仅�
 
 
 def build_system_prompt(*, native_tools: bool, tool_catalog: str = "") -> str:
-    """组装系统提示词。"""
+    """Assemble the system prompt."""
     parts: List[str] = [BASE_INSTRUCTIONS]
     if native_tools:
         parts.append(

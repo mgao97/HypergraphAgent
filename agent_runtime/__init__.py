@@ -1,8 +1,8 @@
-"""HypergraphAgent Agent Runtime。
+"""HypergraphAgent Agent Runtime.
 
-面向超图数据的智能体运行时：把 HyperEngine 的工具能力交给大模型编排。
-对外只暴露装配入口（``create_agent`` / ``run_query``）与核心类型，
-其余（网关、工具桥、循环、记忆）可按需从子模块导入。
+An agent runtime for hypergraph data: it hands HyperEngine's tool capabilities to an LLM for orchestration.
+It publicly exposes only the assembly entry points (``create_agent`` / ``run_query``) and core types;
+the rest (gateway, tool bridge, loop, memory) can be imported from submodules as needed.
 """
 
 from __future__ import annotations

@@ -1,10 +1,10 @@
-"""超图经典算法计算层。
+"""Classic hypergraph algorithm computation layer.
 
-职责：在 HyperGraphData 上执行超图结构与图论分析，返回 JSON 可序列化的
-结果字典。所有方法保持"纯计算"语义——不读写会话，不修改输入对象；
-会话级写入（加载/清空/子图替换）由上层 dispatch 负责。
+Responsibility: run hypergraph structure and graph-theoretic analysis on HyperGraphData, returning JSON-serializable
+result dictionaries. All methods keep "pure computation" semantics: they do not read or write sessions and do not mutate input objects;
+session-level writes (load/clear/subgraph replacement) are handled by the upper dispatch layer.
 
-规模约定：任何节点/超边列表默认最多返回 20 条，细粒度枚举仅作预览。
+Scale convention: any node/hyperedge list returns at most 20 items by default; fine-grained enumerations are previews only.
 """
 
 from __future__ import annotations
@@ -40,7 +40,7 @@ def _stats(values: np.ndarray) -> Dict[str, float]:
 
 
 def _resolve_node(hg: HyperGraphData, ref: Any) -> Optional[int]:
-    """节点引用可以是 id(int) 或名称(str)。"""
+    """A node reference can be an id (int) or a name (str)."""
     if isinstance(ref, (int, np.integer)) and not isinstance(ref, bool):
         nid = int(ref)
         return nid if 0 <= nid < hg.num_nodes else None
@@ -67,9 +67,9 @@ def _resolve_hyperedge(hg: HyperGraphData, ref: Any) -> Optional[int]:
 
 
 class HyperCompute:
-    """超图计算工具集。每个方法对应一个对外工具，签名 (hg, args) -> dict。"""
+    """Hypergraph computation toolset. Each method corresponds to one public tool with signature (hg, args) -> dict."""
 
-    # ── 概览 ────────────────────────────────────────────────────────
+    # ── Overview ────────────────────────────────────────────────────
 
     @staticmethod
     def get_hypergraph_info(hg: Optional[HyperGraphData], args: dict) -> dict:
@@ -91,7 +91,7 @@ class HyperCompute:
             "structure": meta,
         }
 
-    # ── 度分布 ──────────────────────────────────────────────────────
+    # ── Degree distribution ─────────────────────────────────────────
 
     @staticmethod
     def compute_node_degrees(hg: Optional[HyperGraphData], args: dict) -> dict:
@@ -121,7 +121,7 @@ class HyperCompute:
         listed, truncated = _truncate(top)
         return {"success": True, "stats": _stats(card), "top_hyperedges": listed, "truncated": truncated}
 
-    # ── 连通 / 邻接 ─────────────────────────────────────────────────
+    # ── Connectivity / adjacency ────────────────────────────────────
 
     @staticmethod
     def find_s_connected_components(hg: Optional[HyperGraphData], args: dict) -> dict:
@@ -194,7 +194,7 @@ class HyperCompute:
         listed, truncated = _truncate(names)
         return {"success": True, "count": len(isolated), "nodes": listed, "truncated": truncated}
 
-    # ── 展开 / 投影 ─────────────────────────────────────────────────
+    # ── Expansion / projection ──────────────────────────────────────
 
     @staticmethod
     def to_clique_graph(hg: Optional[HyperGraphData], args: dict) -> dict:
@@ -230,7 +230,7 @@ class HyperCompute:
             "note": "超边节点编号从 num_nodes 开始（num_nodes + e）",
         }
 
-    # ── 中心性 ──────────────────────────────────────────────────────
+    # ── Centrality ──────────────────────────────────────────────────
 
     @staticmethod
     def compute_centrality(hg: Optional[HyperGraphData], args: dict) -> dict:
@@ -267,7 +267,7 @@ class HyperCompute:
 
     @staticmethod
     def compute_hypergraph_pagerank(hg: Optional[HyperGraphData], args: dict) -> dict:
-        """节点-超边随机游走的超图 PageRank（Zhou 等归一化版本）。"""
+        """Hypergraph PageRank via node-hyperedge random walks (the normalized version of Zhou et al.)."""
         if hg is None:
             return {"success": False, "error": "当前会话没有超图"}
         damping = float(args.get("damping", 0.85))
@@ -310,7 +310,7 @@ class HyperCompute:
         listed, truncated = _truncate(top)
         return {"success": True, "damping": damping, "top_nodes": listed, "truncated": truncated}
 
-    # ── 社群 ────────────────────────────────────────────────────────
+    # ── Community detection ─────────────────────────────────────────
 
     @staticmethod
     def detect_communities(hg: Optional[HyperGraphData], args: dict) -> dict:
@@ -352,7 +352,7 @@ class HyperCompute:
             "truncated": len(ordered) > _MAX_LIST_ITEMS,
         }
 
-    # ── 路径 ────────────────────────────────────────────────────────
+    # ── Paths ───────────────────────────────────────────────────────
 
     @staticmethod
     def shortest_path(hg: Optional[HyperGraphData], args: dict) -> dict:
@@ -399,7 +399,7 @@ class HyperCompute:
             "largest_component_size": len(largest),
         }
 
-    # ── 相似度 ──────────────────────────────────────────────────────
+    # ── Similarity ──────────────────────────────────────────────────
 
     @staticmethod
     def hyperedge_similarity(hg: Optional[HyperGraphData], args: dict) -> dict:
@@ -443,7 +443,7 @@ class HyperCompute:
         }
 
 
-# 工具名 -> 计算方法 的映射（供 dispatch 使用）。
+# Mapping from tool name -> computation method (used by dispatch).
 TOOL_METHODS = {
     "get_hypergraph_info": HyperCompute.get_hypergraph_info,
     "compute_node_degrees": HyperCompute.compute_node_degrees,

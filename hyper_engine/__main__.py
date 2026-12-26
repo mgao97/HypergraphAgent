@@ -1,9 +1,9 @@
-"""HypergraphAgent 命令行入口。
+"""HypergraphAgent command-line entry point.
 
-用法：
-    python -m hyper_engine api            # 启动 HTTP 引擎服务
-    python -m hyper_engine mcp            # 启动 MCP 服务（stdio 传输）
-    python -m hyper_engine agent [参数...] # 启动 Agent Runtime（透传给 agent_runtime）
+Usage:
+    python -m hyper_engine api            # Start the HTTP engine service
+    python -m hyper_engine mcp            # Start the MCP service (stdio transport)
+    python -m hyper_engine agent [args...] # Start the Agent Runtime (pass through to agent_runtime)
 """
 
 from __future__ import annotations

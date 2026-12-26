@@ -1,4 +1,4 @@
-# 构建上下文排除项（Dockerfile 位于 deploy/，上下文为项目根）
+# Build context exclusions (Dockerfile is in deploy/; context is the project root)
 .git/
 .gitignore
 __pycache__/
@@ -9,7 +9,7 @@ venv/
 .pytest_cache/
 .mypy_cache/
 
-# 数据与机密：绝不进镜像
+# Data and secrets: never included in the image
 data/
 *.sqlite3
 *.npz
@@ -17,7 +17,7 @@ data/
 deploy/.env
 deploy/*.secret
 
-# 文档/脚本不必进运行镜像
+# Docs/scripts are not needed in the runtime image
 docs/
 scripts/
 deploy/

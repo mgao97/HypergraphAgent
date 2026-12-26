@@ -1,10 +1,10 @@
-"""工具桥：把引擎 tool catalog 动态注册为 MCP 工具并转发调用。
+"""Tool bridge: dynamically register the engine's tool catalog as MCP tools and forward calls.
 
-要点（对齐 iGraph 的 MCP 动态注册）：
-- **单一真相源**：工具清单来自 ``hyper_engine.tool_catalog``，此处不硬编码任何工具；
-- **真实参数名**：用 ``inspect.Signature`` 为每个工具生成带真实参数名与默认值的
-  handler，同时保留 catalog 里的 JSON Schema 约束作为 MCP 工具声明；
-- **纯转发**：handler 只负责把实参交给 ``EngineClient``，不含任何业务逻辑。
+Key points (aligned with iGraph's dynamic MCP registration):
+- **Single source of truth**: the tool list comes from ``hyper_engine.tool_catalog``; no tools are hardcoded here;
+- **Real parameter names**: use ``inspect.Signature`` to generate, for each tool, a
+  handler with the real parameter names and defaults, while keeping the JSON Schema constraints from the catalog as the MCP tool declaration;
+- **Pure forwarding**: handlers only pass the arguments to ``EngineClient`` and contain no business logic.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from hyper_engine import __version__
 from hyper_engine.tool_catalog import get_tools
 from mcp_service.client import EngineClient, dumps
 
-# JSON Schema 基础类型 -> Python 注解（用于生成 Signature）
+# JSON Schema primitive types -> Python annotations (used to build the Signature)
 _JSON_TO_PY: Dict[str, type] = {
     "string": str,
     "integer": int,
@@ -50,9 +50,9 @@ def build_dynamic_handler(
     *,
     session_id: Optional[str] = None,
 ) -> Callable[..., Awaitable[dict]]:
-    """为一条工具规格生成带真实参数名的异步 handler。
+    """Generate an async handler with real parameter names for a tool spec.
 
-    调用方式：``await handler(**arguments)``，未提供的可选参数落到默认值。
+    Usage: ``await handler(**arguments)``; omitted optional parameters fall back to their defaults.
     """
     schema = spec.get("inputSchema") or {}
     properties: Dict[str, dict] = schema.get("properties") or {}
@@ -73,7 +73,7 @@ def build_dynamic_handler(
                 annotation=_annotation(pschema),
             )
         )
-    # 允许调用方透传任意进阶参数而无需改名
+    # Allow callers to pass through arbitrary advanced parameters without renaming them
     parameters.append(
         inspect.Parameter("_extra", inspect.Parameter.VAR_KEYWORD)
     )
@@ -81,7 +81,7 @@ def build_dynamic_handler(
     async def _handler(**kwargs: Any) -> dict:
         extra = kwargs.pop("_extra", {}) or {}
         arguments = {**kwargs, **extra}
-        # 丢弃 None 值（保持与 catalog 默认语义一致）
+        # Drop None values (to match the catalog's default semantics)
         arguments = {k: v for k, v in arguments.items() if v is not None}
         return await client.execute_tool(tool_name, arguments, session_id=session_id)
 
@@ -92,7 +92,7 @@ def build_dynamic_handler(
 
 
 class HyperMCPBridge:
-    """持有工具注册表与引擎客户端，供 MCP server 的 list/call 使用。"""
+    """Holds the tool registry and engine client for the MCP server's list/call callbacks."""
 
     def __init__(
         self,
@@ -114,7 +114,7 @@ class HyperMCPBridge:
                 handler=handler,
             )
 
-    # ── 供 MCP server 使用 ──────────────────────────────────────────
+    # ── For use by the MCP server ───────────────────────────────────
 
     def list_tool_specs(self) -> List[types.Tool]:
         return [
@@ -132,9 +132,9 @@ class HyperMCPBridge:
             return {"success": False, "error": f"未知工具: {name}"}
         try:
             return await registered.handler(**(arguments or {}))
-        except TypeError as exc:  # 参数签名不匹配
+        except TypeError as exc:  # argument signature mismatch
             return {"success": False, "error": f"参数错误: {exc}"}
-        except Exception as exc:  # noqa: BLE001 - 统一转结构化错误
+        except Exception as exc:  # noqa: BLE001 - normalize any error into a structured error
             return {"success": False, "error": f"{name} 调用失败: {exc}"}
 
     async def aclose(self) -> None:
@@ -142,12 +142,12 @@ class HyperMCPBridge:
 
 
 def build_mcp_server(bridge: Optional[HyperMCPBridge] = None, *, name: str = "hyperagent"):
-    """构造低层 MCP Server，注册 list/call 回调。"""
+    """Build the low-level MCP Server and register the list/call callbacks."""
     from mcp.server.lowlevel import Server
 
     br = bridge or HyperMCPBridge()
 
-    async def _on_list_tools(ctx, params):  # noqa: ANN001 - 由 MCP 框架注入
+    async def _on_list_tools(ctx, params):  # noqa: ANN001 - injected by the MCP framework
         return types.ListToolsResult(tools=br.list_tool_specs())
 
     async def _on_call_tool(ctx, params):  # noqa: ANN001
@@ -171,5 +171,5 @@ def build_mcp_server(bridge: Optional[HyperMCPBridge] = None, *, name: str = "hy
         on_list_tools=_on_list_tools,
         on_call_tool=_on_call_tool,
     )
-    server.bridge = br  # type: ignore[attr-defined] - 便于测试/关闭
+    server.bridge = br  # type: ignore[attr-defined] - for easy testing/closing
     return server

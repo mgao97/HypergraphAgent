@@ -1,22 +1,22 @@
-"""HypergraphAgent 引擎交互式 REPL —— 一条条手敲工具，边试边看结果（无需 LLM）。
+"""Interactive REPL for the HypergraphAgent engine —— type tools one at a time and inspect results as you go (no LLM required).
 
-用法：
+Usage:
     python scripts/engine_repl.py
-    # 或指定引擎：
+    # Or specify the engine:
     HYPER_ENGINE_URL=http://127.0.0.1:21121 python scripts/engine_repl.py
 
-进来后：
-    load_dataset {"dataset_id":"hypergraph-small"}   # 工具名 + 参数JSON
-    get_hypergraph_info                              # 无参数工具直接敲名字
+Once inside:
+    load_dataset {"dataset_id":"hypergraph-small"}   # tool name + JSON arguments
+    get_hypergraph_info                              # run tools with no arguments by name
     compute_node_degrees {"top_k":5}
     detect_communities {"algorithm":"louvain"}
-    train_hypergraph_model {"model":"hgnn","epochs":20}   # 异步作业会自动等到终态
+    train_hypergraph_model {"model":"hgnn","epochs":20}   # async jobs wait automatically for a terminal state
 
-    :tools   列出全部可用工具
-    :info    当前会话的超图概览
-    :reset   重建一个干净会话
-    :help    帮助
-    :quit    退出
+    :tools   list all available tools
+    :info    hypergraph overview for the current session
+    :reset   recreate a clean session
+    :help    help
+    :quit    exit
 """
 
 from __future__ import annotations

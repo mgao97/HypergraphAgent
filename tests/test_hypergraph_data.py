@@ -1,4 +1,4 @@
-"""超图数据容器与 IO 的最小回归测试。"""
+"""Minimal regression tests for the hypergraph data container and IO."""
 
 from __future__ import annotations
 

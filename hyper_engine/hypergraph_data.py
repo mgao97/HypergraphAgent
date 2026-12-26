@@ -1,45 +1,45 @@
-"""HyperGraphData: 通用超图数据容器（只读）。
+"""HyperGraphData: general-purpose hypergraph data container (read-only).
 
-设计对齐 iGraph 的 GraphData，但把"边"提升为"超边"：普通图的 edge_index
-在这里变成关联矩阵的 COO 表示 hyperedge_index。
+The design mirrors iGraph's GraphData, but promotes "edges" to "hyperedges": a plain graph's edge_index
+becomes here hyperedge_index, the COO representation of the incidence matrix.
 
-内部存储约定
-------------
-[基础结构]
+Internal storage conventions
+----------------------------
+[Basic structure]
     hyperedge_index : np.ndarray, shape [2, nnz], dtype int64
-                      hyperedge_index[0] = 节点 id
-                      hyperedge_index[1] = 超边 id
-                      即一条"关联"(incidence)，两行合起来等价于关联矩阵 H 的
-                      非零元坐标列表（COO）。H 的形状为 [num_nodes, num_hyperedges]。
-    hyperedge_ptr   : np.ndarray, shape [num_hyperedges + 1], dtype int64（可选）
-                      按超边分组的 CSR 式偏移；缺省时由 hyperedge_index 推导。
+                      hyperedge_index[0] = node id
+                      hyperedge_index[1] = hyperedge id
+                      i.e. one "incidence"; together the two rows are equivalent to the
+                      coordinate list (COO) of the nonzeros of incidence matrix H. H has shape [num_nodes, num_hyperedges].
+    hyperedge_ptr   : np.ndarray, shape [num_hyperedges + 1], dtype int64 (optional)
+                      CSR-style offsets grouped by hyperedge; derived from hyperedge_index when omitted.
 
-[可选属性]
-    hyperedge_weight : np.ndarray, shape [M], dtype float32         超边权重
-    node_feat        : np.ndarray, shape [N, *], dtype float32       节点特征
-    hyperedge_feat   : np.ndarray, shape [M, *], dtype float32       超边特征
-    node_text        : List[str], 长度 N                             节点文本 (TAG)
-    hyperedge_text   : List[str], 长度 M                             超边文本 (TAG)
-    hypergraph_desc  : str                                           超图文本描述
+[Optional attributes]
+    hyperedge_weight : np.ndarray, shape [M], dtype float32         hyperedge weight
+    node_feat        : np.ndarray, shape [N, *], dtype float32       node features
+    hyperedge_feat   : np.ndarray, shape [M, *], dtype float32       hyperedge features
+    node_text        : List[str], length N                           node text (TAG)
+    hyperedge_text   : List[str], length M                           hyperedge text (TAG)
+    hypergraph_desc  : str                                           hypergraph text description
 
-[超图学习]
-    node_label       : np.ndarray, shape [N] (int64/object) 或 [N, C] (float32, one-hot)
-    node_type        : np.ndarray, shape [N], dtype object (str 类型名)
-    hyperedge_label  : np.ndarray, shape [M] 或 [M, C]
+[Hypergraph learning]
+    node_label       : np.ndarray, shape [N] (int64/object) or [N, C] (float32, one-hot)
+    node_type        : np.ndarray, shape [N], dtype object (str type name)
+    hyperedge_label  : np.ndarray, shape [M] or [M, C]
     hyperedge_type   : np.ndarray, shape [M], dtype object
-    label_names      : List[str]                                     类别名
+    label_names      : List[str]                                     class names
     train_mask / val_mask / test_mask : np.ndarray, shape [N], dtype bool
 
-[名称映射]
+[Name mappings]
     _id2node  : Dict[int, str]     node_id    -> node_name
     _node2id  : Dict[str, int]     node_name  -> node_id
     _id2hedge : Dict[int, str]     hedge_id   -> hedge_name
     _hedge2id : Dict[str, int]     hedge_name -> hedge_id
 
-只读约定
---------
-本对象不支持增删改。任何"编辑"都通过构造新的 HyperGraphData 完成，
-从而保证下游算法与 GNN 拿到的始终是一致的快照。
+Read-only contract
+------------------
+This object does not support insertion, deletion, or modification. Any "edit" is done by constructing a new HyperGraphData,
+so downstream algorithms and GNNs always receive a consistent snapshot.
 """
 
 from __future__ import annotations
@@ -52,10 +52,10 @@ from hyper_engine import hypergraph_structure as _hs
 
 
 class HyperGraphData:
-    """通用超图数据容器（只读）。"""
+    """General-purpose hypergraph data container (read-only)."""
 
     # ------------------------------------------------------------------
-    # 构造
+    # Construction
     # ------------------------------------------------------------------
 
     def __init__(
@@ -65,20 +65,20 @@ class HyperGraphData:
         hyperedge_index: Optional[np.ndarray] = None,
         *,
         hyperedge_ptr: Optional[np.ndarray] = None,
-        # 名称映射
+        # Name mappings
         id2node: Optional[Dict[int, str]] = None,
         node2id: Optional[Dict[str, int]] = None,
         id2hedge: Optional[Dict[int, str]] = None,
         hedge2id: Optional[Dict[str, int]] = None,
-        # 结构属性
+        # Structural attributes
         hyperedge_weight: Optional[np.ndarray] = None,
         node_feat: Optional[np.ndarray] = None,
         hyperedge_feat: Optional[np.ndarray] = None,
-        # 文本
+        # Text
         node_text: Optional[List[str]] = None,
         hyperedge_text: Optional[List[str]] = None,
         hypergraph_desc: Optional[str] = None,
-        # 超图学习
+        # Hypergraph learning
         node_label: Optional[Union[List, np.ndarray]] = None,
         node_type: Optional[Union[List[str], np.ndarray]] = None,
         hyperedge_label: Optional[Union[List, np.ndarray]] = None,
@@ -87,7 +87,7 @@ class HyperGraphData:
         train_mask: Optional[np.ndarray] = None,
         val_mask: Optional[np.ndarray] = None,
         test_mask: Optional[np.ndarray] = None,
-        # 元信息
+        # Metadata
         name: str = "",
         metadata: Optional[Dict[str, Any]] = None,
         transform_log: Optional[List[str]] = None,
@@ -98,7 +98,7 @@ class HyperGraphData:
         self.metadata: Dict[str, Any] = dict(metadata or {})
         self.transform_log: List[str] = list(transform_log or [])
 
-        # ── 关联结构 ────────────────────────────────────────────────
+        # ── Incidence structure ─────────────────────────────────────
         if hyperedge_index is None:
             idx = np.empty((2, 0), dtype=np.int64)
         else:
@@ -117,13 +117,13 @@ class HyperGraphData:
         self._validate_incidence(idx)
         self.hyperedge_index = idx
 
-        # ── 名称映射 ────────────────────────────────────────────────
+        # ── Name mappings ───────────────────────────────────────────
         self._id2node, self._node2id = self._resolve_map(id2node, node2id)
         self._id2hedge, self._hedge2id = self._resolve_map(
             id2hedge, hedge2id, id_name="hyperedge"
         )
 
-        # ── 结构属性 ────────────────────────────────────────────────
+        # ── Structural attributes ───────────────────────────────────
         self.hyperedge_weight = self._as_float_1d(hyperedge_weight, "hyperedge_weight")
         self.node_feat = self._as_float_feat(node_feat, self.num_nodes, "node_feat")
         self.hyperedge_feat = self._as_float_feat(
@@ -132,13 +132,13 @@ class HyperGraphData:
         if self.hyperedge_weight is not None:
             self._check_len(self.hyperedge_weight, self.num_hyperedges, "hyperedge_weight")
 
-        # ── 文本 ────────────────────────────────────────────────────
+        # ── Text ────────────────────────────────────────────────────
         self.node_text = self._as_str_list(node_text, self.num_nodes, "node_text")
         self.hyperedge_text = self._as_str_list(
             hyperedge_text, self.num_hyperedges, "hyperedge_text"
         )
 
-        # ── 超图学习 ────────────────────────────────────────────────
+        # ── Hypergraph learning ─────────────────────────────────────
         self.node_label = self._as_label(node_label, self.num_nodes, "node_label")
         self.node_type = self._as_type(node_type, self.num_nodes, "node_type")
         self.hyperedge_label = self._as_label(
@@ -152,14 +152,14 @@ class HyperGraphData:
         self.val_mask = self._as_mask(val_mask, self.num_nodes, "val_mask")
         self.test_mask = self._as_mask(test_mask, self.num_nodes, "test_mask")
 
-        # ── 派生结构信息（懒加载）────────────────────────────────────
+        # ── Derived structural info (lazy-loaded) ────────────────────
         self._hyperedge_ptr: Optional[np.ndarray] = (
             np.asarray(hyperedge_ptr, dtype=np.int64) if hyperedge_ptr is not None else None
         )
         self._incidence_cache = None
 
     # ------------------------------------------------------------------
-    # 校验 / 归一化辅助
+    # Validation / normalization helpers
     # ------------------------------------------------------------------
 
     def _validate_incidence(self, idx: np.ndarray) -> None:
@@ -261,12 +261,12 @@ class HyperGraphData:
             raise ValueError(f"{name} 长度({len(arr)})与数量({expected})不一致")
 
     # ------------------------------------------------------------------
-    # 只读属性
+    # Read-only properties
     # ------------------------------------------------------------------
 
     @property
     def num_incidences(self) -> int:
-        """关联总数 = 关联矩阵非零元个数 = sum_e |e|。"""
+        """Total number of incidences = number of nonzero entries in the incidence matrix = sum_e |e|."""
         return int(self.hyperedge_index.shape[1])
 
     @property
@@ -275,16 +275,16 @@ class HyperGraphData:
 
     @property
     def density(self) -> float:
-        """关联矩阵稠密度。"""
+        """Density of the incidence matrix."""
         denom = self.num_nodes * self.num_hyperedges
         return float(self.num_incidences / denom) if denom else 0.0
 
     # ------------------------------------------------------------------
-    # 关联矩阵与结构计算
+    # Incidence matrix and structural computations
     # ------------------------------------------------------------------
 
     def incidence_matrix(self):
-        """返回 CSR 关联矩阵 H [num_nodes, num_hyperedges]。"""
+        """Return the CSR incidence matrix H [num_nodes, num_hyperedges]."""
         if self._incidence_cache is None:
             self._incidence_cache = _hs.build_incidence(
                 self.num_nodes, self.num_hyperedges, self.hyperedge_index
@@ -292,58 +292,58 @@ class HyperGraphData:
         return self._incidence_cache
 
     def node_degrees(self) -> np.ndarray:
-        """节点度 d(v)：每个节点所属的超边数量。"""
+        """Node degree d(v): the number of hyperedges containing each node."""
         return _hs.degrees_from_incidence(self.incidence_matrix())
 
     def hyperedge_cardinalities(self) -> np.ndarray:
-        """超边度 δ(e)：每条超边包含的节点数量。"""
+        """Hyperedge cardinality δ(e): the number of nodes contained in each hyperedge."""
         return _hs.cardinalities_from_incidence(self.incidence_matrix())
 
     def hyperedges_of_node(self, node_id: int) -> List[int]:
-        """节点所属超边 id 列表。"""
+        """List of ids of the hyperedges containing the node."""
         H = self.incidence_matrix()
         return [int(e) for e in H.indices[H.indptr[node_id] : H.indptr[node_id + 1]]]
 
     def nodes_of_hyperedge(self, hedge_id: int) -> List[int]:
-        """超边包含的节点 id 列表。"""
+        """List of ids of the nodes contained in the hyperedge."""
         H = self.incidence_matrix().tocsc()
         return [int(v) for v in H.indices[H.indptr[hedge_id] : H.indptr[hedge_id + 1]]]
 
     def is_isolated_node(self, node_id: int) -> bool:
-        """孤立节点：不属于任何超边。"""
+        """Isolated nodes: not contained in any hyperedge."""
         return len(self.hyperedges_of_node(node_id)) == 0
 
     def structural_metadata(self) -> Dict[str, object]:
-        """结构级元信息摘要。"""
+        """Structural metadata summary."""
         return _hs.structural_metadata(self.incidence_matrix(), self.hyperedge_weight)
 
     def s_connected_components(self, s: int = 1) -> Tuple[List[int], int]:
-        """基于 s-连通的连通分量。"""
+        """Connected components based on s-connectivity."""
         return _hs.s_connected_components(self.incidence_matrix(), s)
 
     def s_adjacency_pairs(self, s: int = 1) -> List[Tuple[int, int]]:
-        """s-邻接节点对。"""
+        """s-adjacent node pairs."""
         return _hs.s_adjacency_pairs(self.incidence_matrix(), s)
 
     # ------------------------------------------------------------------
-    # 展开 / 投影
+    # Expansion / projection
     # ------------------------------------------------------------------
 
     def to_clique(self) -> Tuple[np.ndarray, np.ndarray]:
-        """团展开：返回 (edge_index[2,E], edge_weight[E]) 的普通图表示。"""
+        """Clique expansion: return a plain-graph representation as (edge_index[2,E], edge_weight[E])."""
         return _hs.clique_expansion(self.incidence_matrix(), self.hyperedge_weight)
 
     def to_star(self) -> np.ndarray:
-        """星展开：返回节点-超边二部图的 edge_index[2, nnz]。
+        """Star expansion: return edge_index[2, nnz] of the node-hyperedge bipartite graph.
 
-        超边节点编号为 num_nodes + e。
+        Hyperedge nodes are numbered num_nodes + e.
         """
         return _hs.star_expansion_edge_index(
             self.num_nodes, self.num_hyperedges, self.hyperedge_index
         )
 
     def to_networkx(self, use_names: bool = False):
-        """基于团展开导出 networkx.Graph。"""
+        """Export a networkx.Graph based on clique expansion."""
         names = None
         if use_names and self._id2node:
             names = [self._id2node.get(i, str(i)) for i in range(self.num_nodes)]
@@ -352,7 +352,7 @@ class HyperGraphData:
         )
 
     # ------------------------------------------------------------------
-    # 名称映射
+    # Name mappings
     # ------------------------------------------------------------------
 
     def node_name(self, node_id: int) -> str:
@@ -367,7 +367,7 @@ class HyperGraphData:
     def hyperedge_id(self, hedge_name: str) -> Optional[int]:
         return self._hedge2id.get(str(hedge_name))
 
-    # 兼容 iGraph GraphData 的命名
+    # Names compatible with iGraph GraphData
     @property
     def id2node(self) -> Dict[int, str]:
         return self._id2node
@@ -384,7 +384,7 @@ class HyperGraphData:
     def hedge2id(self) -> Dict[str, int]:
         return self._hedge2id
 
-    def __repr__(self) -> str:  # pragma: no cover - 调试用
+    def __repr__(self) -> str:  # pragma: no cover - for debugging
         return (
             f"HyperGraphData(name={self.name!r}, num_nodes={self.num_nodes}, "
             f"num_hyperedges={self.num_hyperedges}, num_incidences={self.num_incidences})"

@@ -1,8 +1,8 @@
-"""引擎 HTTP 客户端（上层 MCP / Agent 共用的唯一出站通道）。
+"""Engine HTTP client (the single outbound channel shared by the MCP and Agent layers).
 
-所有上层调用（MCP 工具、Agent 工具执行）最终都经由此客户端转发到
-HyperEngine 的 HTTP API，从而保证各通道与直连 HTTP 行为完全一致
-（同一套 service 逻辑）。
+All upper-layer calls (MCP tools, Agent tool execution) are ultimately forwarded through this client to
+HyperEngine's HTTP API, ensuring every channel behaves exactly like direct HTTP
+(the same service logic).
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ class EngineClient:
         self.api_key = engine_api_key()
         self._client = httpx.AsyncClient(base_url=self.base_url, timeout=timeout)
 
-    # ── 生命周期 ────────────────────────────────────────────────────
+    # ── Lifecycle ───────────────────────────────────────────────────
 
     async def aclose(self) -> None:
         await self._client.aclose()
@@ -51,7 +51,7 @@ class EngineClient:
             headers["X-API-Key"] = self.api_key
         return headers
 
-    # ── 基础操作 ────────────────────────────────────────────────────
+    # ── Basic operations ────────────────────────────────────────────
 
     async def health(self) -> dict:
         resp = await self._client.get("/health")
@@ -79,7 +79,7 @@ class EngineClient:
         session_id: Optional[str] = None,
         wait: bool = True,
     ) -> dict:
-        """调用一个工具；若返回异步作业则按需轮询到终态。"""
+        """Invoke a tool; if it returns an asynchronous job, poll it to a terminal state as needed."""
         sid = await self.ensure_session(session_id)
         resp = await self._client.post(
             f"/sessions/{sid}/tools/{tool_name}",
@@ -92,7 +92,7 @@ class EngineClient:
             return await self.wait_job(str(result["job_id"]), session_id=sid)
         return result
 
-    # ── 异步作业 ────────────────────────────────────────────────────
+    # ── Async jobs ──────────────────────────────────────────────────
 
     async def job_status(self, job_id: str, *, session_id: Optional[str] = None) -> dict:
         sid = session_id or self.session_id
@@ -120,7 +120,7 @@ class EngineClient:
         timeout: Optional[float] = None,
         interval: float = 0.25,
     ) -> dict:
-        """轮询作业至终态，返回 {success, job} 结构。"""
+        """Poll a job until it reaches a terminal state and return a {success, job} structure."""
         deadline = asyncio.get_event_loop().time() + (timeout or config.job_wait_timeout())
         last: dict = {}
         while True:
@@ -145,7 +145,7 @@ class EngineClient:
                 }
             await asyncio.sleep(interval)
 
-    # ── 便捷方法 ────────────────────────────────────────────────────
+    # ── Convenience methods ─────────────────────────────────────────
 
     async def load_hypergraph_text(
         self, hyperedge_text: str, *, name: str = "", session_id: Optional[str] = None
@@ -169,5 +169,5 @@ class EngineClient:
 
 
 def dumps(payload: Any) -> str:
-    """统一 JSON 文本序列化（MCP 文本内容）。"""
+    """Uniform JSON text serialization (for MCP text content)."""
     return json.dumps(payload, ensure_ascii=False, indent=2, default=str)

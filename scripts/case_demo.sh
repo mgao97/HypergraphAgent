@@ -1,22 +1,22 @@
 #!/usr/bin/env bash
 # =============================================================================
-# HypergraphAgent · Case Demo —— 「探索一个小型合著超图」
+# HypergraphAgent · Case Demo —— "Exploring a Small Co-authorship Hypergraph"
 # -----------------------------------------------------------------------------
-# 场景：把一个带标签的小型超图看作"论文合作网络"，做一轮完整的探索分析：
-#   加载数据 → 结构概览 → 找核心节点 → 社群划分 → 超图原生 PageRank
-#   → 训练超图神经网络做节点分类 → 推理 → 查看模型工件
+# Scenario: treat a small labeled hypergraph as a "paper collaboration network" and run a full exploratory analysis:
+#   Load data → Structure overview → Find core nodes → Community detection → Hypergraph-native PageRank
+#   → Train a hypergraph neural network for node classification → Inference → Inspect model artifacts
 #
-# 全部通过 HTTP API + curl 完成，演示"怎么用"这套服务。
+# Everything is done via the HTTP API + curl, demonstrating how to use the service.
 #
-# 用法：
+# Usage:
 #   bash scripts/case_demo.sh
-#   引擎地址/token 可覆盖：
+#   Engine URL/token can be overridden:
 #   HYPER_ENGINE_URL=http://127.0.0.1:21121 HYPER_ENGINE_API_KEY=xxx bash scripts/case_demo.sh
 # =============================================================================
 set -u
 
 BASE="${HYPER_ENGINE_URL:-http://127.0.0.1:21121}"
-# 未显式提供 token 时，尝试从仓库根目录的 .env 读取（对外部署一般用环境变量注入）
+# If no token is explicitly provided, try reading it from .env in the repository root (external deployments typically inject it via environment variables)
 if [ -z "${HYPER_ENGINE_API_KEY:-}" ] && [ -f "$(dirname "$0")/../.env" ]; then
   HYPER_ENGINE_API_KEY="$(grep -E '^HYPER_ENGINE_API_KEY=' "$(dirname "$0")/../.env" | cut -d= -f2-)"
 fi
@@ -27,7 +27,7 @@ PY="$(command -v python3 || command -v python)"
 echo "引擎: $BASE"
 [ -n "$TOKEN" ] && echo "令牌: ${TOKEN:0:8}…（已加载）" || echo "令牌: （未设置，仅当引擎关闭鉴权时可用）"
 
-# ── 小工具 ───────────────────────────────────────────────────────────────────
+# ── Helpers ──────────────────────────────────────────────────────────────────
 api() { # api METHOD PATH [JSON_BODY]
   local method="$1" path="$2" body="${3:-}"
   if [ -n "$body" ]; then
@@ -39,7 +39,7 @@ api() { # api METHOD PATH [JSON_BODY]
 }
 pp() { "$PY" -m json.tool --no-ensure-ascii 2>/dev/null || cat; }
 step() { printf '\n\033[1;36m── %s\033[0m\n' "$1"; }
-# 从 stdin 的 JSON 里按表达式取值；任何解析/取键失败都返回 NONE（而非抛异常）
+# Extract a value from stdin JSON using an expression; any parse or key lookup failure returns NONE instead of raising
 jq_get() {
   "$PY" -c '
 import sys, json
@@ -52,11 +52,11 @@ except Exception:
 ' "$1"
 }
 
-# ── 0. 健康检查 ──────────────────────────────────────────────────────────────
+# ── 0. Health check ──────────────────────────────────────────────────────────
 step "0. 健康检查"
 api GET /health | pp || { echo "无法连接引擎，请先启动：python -m hyper_engine api"; exit 1; }
 
-# ── 1. 建立会话（所有工具调用都归属于一个会话，携带当前超图状态）─────────────
+# ── 1. Create a session (all tool calls share its hypergraph state) ──────────
 SID="case-$(date +%s)"
 step "1. 建立会话  session_id=$SID"
 created=$(api POST "/sessions/$SID?name=case-demo")
@@ -68,34 +68,34 @@ if ! printf '%s' "$created" | grep -q '"success": *true'; then
 fi
 echo "会话已创建。"
 
-# 该会话内调用工具的统一入口：tool <工具名> [参数JSON]
+# Unified entry point for tool calls in this session: tool <tool_name> [JSON arguments]
 tool() {
   local name="$1" args="${2:-}"
   [ -z "$args" ] && args="{}"
   api POST "/sessions/$SID/tools/$name" "{\"arguments\": $args}" | pp
 }
 
-# ── 2. 加载内置数据集（3 类节点，带标签，用于节点分类）───────────────────────
+# ── 2. Load built-in dataset (3 labeled node classes for node classification) ─
 step "2. 加载数据集 hypergraph-small"
 tool load_dataset '{"dataset_id":"hypergraph-small","scope":"global"}'
 
-# ── 3. 结构概览 ──────────────────────────────────────────────────────────────
+# ── 3. Structure overview ────────────────────────────────────────────────────
 step "3. 超图结构概览（节点数/超边数/稠密度/度分布…）"
 tool get_hypergraph_info
 
-# ── 4. 核心节点：节点度 top5 ────────────────────────────────────────────────
+# ── 4. Core nodes: top 5 by node degree ─────────────────────────────────────
 step "4. 度数最高的 5 个节点（谁连接最多超边）"
 tool compute_node_degrees '{"top_k":5}'
 
-# ── 5. 社群划分 ──────────────────────────────────────────────────────────────
+# ── 5. Community detection ───────────────────────────────────────────────────
 step "5. 社群检测（Louvain，看模块度与各社群规模）"
 tool detect_communities '{"algorithm":"louvain"}'
 
-# ── 6. 超图原生 PageRank（不经图形投影直接在超图上随机游走）─────────────────
+# ── 6. Hypergraph-native PageRank (direct random walk, no graph projection) ─
 step "6. 超图原生 PageRank top5"
 tool compute_hypergraph_pagerank '{"damping":0.85,"top_k":5}'
 
-# ── 7. 训练 HGNN 做节点分类（异步作业，下面轮询到终态）──────────────────────
+# ── 7. Train HGNN for node classification (async job; polled below to a terminal state) ─
 step "7. 训练超图神经网络（hgnn, 20 epochs）… 后台异步执行，脚本自动轮询"
 train=$(api POST "/sessions/$SID/tools/train_hypergraph_model" \
   '{"arguments":{"model":"hgnn","epochs":20,"hidden":16}}')
@@ -129,7 +129,7 @@ echo
 [ "$JOB" != "" ] && printf '%s\n' "$payload" | pp
 MODEL_ID=$(printf '%s' "$payload" | jq_get "['job']['result']['model_id']")
 
-# ── 8. 用刚训练的模型推理 ───────────────────────────────────────────────────
+# ── 8. Inference with the newly trained model ───────────────────────────────
 if [ -n "$MODEL_ID" ] && [ "$MODEL_ID" != "NONE" ]; then
   step "8. 推理：用模型 $MODEL_ID 预测节点类别（top5）"
   tool infer_hypergraph_model "{\"model_id\":\"$MODEL_ID\",\"top_k\":5}"
@@ -137,7 +137,7 @@ else
   echo "[跳过] 未拿到 model_id，训练可能失败。"
 fi
 
-# ── 9. 模型工件管理 ─────────────────────────────────────────────────────────
+# ── 9. Model artifact management ────────────────────────────────────────────
 step "9. 已保存的模型列表"
 tool list_models
 

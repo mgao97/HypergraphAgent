@@ -1,4 +1,4 @@
-"""超图机器学习训练与推理的最小回归测试。"""
+"""Minimal regression tests for hypergraph machine learning training and inference."""
 
 from __future__ import annotations
 

@@ -1,11 +1,11 @@
-"""异步作业管理。
+"""Asynchronous job management.
 
-长耗时工具（超图构建、GNN 训练、大规模算法）以"作业"形式提交：
-- ``submit`` 立即返回 job_id，真正的执行在后台 asyncio.Task 中；
-- 进度通过 ``_progress_kwarg`` 注入的回调持续写入 JobProgressStore；
-- 读侧用 ``status`` / ``read_progress`` 拉取终态与增量进度。
+Long-running tools (hypergraph construction, GNN training, large-scale algorithms) are submitted as "jobs":
+- ``submit`` returns job_id immediately; actual execution runs in a background asyncio.Task;
+- progress is continuously written to JobProgressStore through the callback injected via ``_progress_kwarg``;
+- readers use ``status`` / ``read_progress`` to fetch the terminal state and incremental progress.
 
-本模块刻意不依赖 execution_host / 隔离进程，保持本地优先的轻量形态。
+This module deliberately avoids execution_host / isolated processes, staying lightweight and local-first.
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ def _now_iso() -> str:
 
 
 async def run_sync(fn: Callable[..., Any], *args, **kwargs) -> Any:
-    """把同步函数放到默认线程池执行，避免阻塞事件循环。"""
+    """Run a synchronous function in the default thread pool to avoid blocking the event loop."""
     loop = asyncio.get_running_loop()
     return await loop.run_in_executor(None, lambda: fn(*args, **kwargs))
 
@@ -59,7 +59,7 @@ class JobManager:
         self._progress_lock = threading.RLock()
         self._progress_store = JobProgressStore(progress_root) if progress_root is not None else None
 
-    # ── 提交 ────────────────────────────────────────────────────────
+    # ── Submission ──────────────────────────────────────────────────
 
     async def submit(
         self,
@@ -105,11 +105,11 @@ class JobManager:
                 job.progress, job.status, job.message = 1.0, "done", "completed"
         except asyncio.CancelledError:
             job.status, job.message = "cancelled", "cancelled"
-        except Exception as exc:  # noqa: BLE001 - 作业失败需回传给调用方
+        except Exception as exc:  # noqa: BLE001 - job failures must be reported back to the caller
             job.status = "cancelled" if signal.is_set() else "failed"
             job.message = "cancelled" if signal.is_set() else str(exc)
 
-    # ── 进度 ────────────────────────────────────────────────────────
+    # ── Progress ────────────────────────────────────────────────────
 
     def _make_progress_callback(self, job: Job) -> Callable[[dict], None]:
         def _callback(update: dict) -> None:
@@ -169,7 +169,7 @@ class JobManager:
             )
             return {"success": True, "job": job.to_dict(), **page}
 
-    # ── 查询 / 取消 ─────────────────────────────────────────────────
+    # ── Queries / cancellation ──────────────────────────────────────
 
     def status(self, job_id: str) -> Optional[Job]:
         return self._jobs.get(job_id)
@@ -201,7 +201,7 @@ class JobManager:
             await asyncio.gather(asyncio.shield(task), return_exceptions=True)
 
     async def wait_terminal(self, job_id: str, *, timeout: Optional[float] = None) -> Optional[Job]:
-        """等待作业进入终态并返回 Job（供工具层透明轮询使用）。"""
+        """Wait for the job to reach a terminal state and return the Job (for transparent polling by the tool layer)."""
         task = self._tasks.get(job_id)
         if task:
             try:

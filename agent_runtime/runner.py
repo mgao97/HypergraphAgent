@@ -1,7 +1,7 @@
-"""Agent Runtime 高层装配与调用入口。
+"""High-level assembly and invocation entry points for Agent Runtime.
 
-把配置、模型网关、工具桥、记忆组装成可运行的 ``HypergraphAgent``，
-并对外提供最小 API：``create_agent`` / ``run_query``。
+Assemble the configuration, model gateway, tool bridge, and memory into a runnable ``HypergraphAgent``,
+and expose a minimal public API: ``create_agent`` / ``run_query``.
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ def create_agent(
     bridge: Optional[ToolBridge] = None,
     memory: Optional[ConversationMemory] = None,
 ) -> HypergraphAgent:
-    """按配置装配一个 HypergraphAgent（各依赖可注入，便于测试替换）。"""
+    """Assemble a HypergraphAgent from configuration (dependencies are injectable for easy test substitution)."""
     load_environment()
     cfg = config or AgentRuntimeConfig.from_env()
 
@@ -52,7 +52,7 @@ async def run_query(
     config: Optional[AgentRuntimeConfig] = None,
     on_event: Optional[EventHook] = None,
 ) -> dict:
-    """一次性问答：装配 Agent、执行、关闭。"""
+    """One-shot query: assemble the Agent, run it, and close it."""
     agent = create_agent(config)
     try:
         return await agent.run(query, on_event=on_event)

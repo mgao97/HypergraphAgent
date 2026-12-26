@@ -1,4 +1,4 @@
-"""工具目录（SSOT）一致性的最小回归测试。"""
+"""Minimal regression tests for tool catalog (SSOT) consistency."""
 
 from __future__ import annotations
 

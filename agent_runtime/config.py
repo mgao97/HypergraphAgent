@@ -1,8 +1,8 @@
-"""Agent Runtime 配置（环境变量解析，轻量本地优先）。
+"""Agent Runtime configuration (environment-variable parsing, lightweight and local-first).
 
-Agent Runtime 只拥有"会话 + 智能体循环"两件事，不拥有超图数据与用户身份：
-超图数据经工具桥转发给 HyperEngine，用户/会话标识由调用方注入。
-因此这里只解析模型网关、循环上限、工具模式等运行参数。
+Agent Runtime owns only "session + agent loop", not hypergraph data or user identity:
+hypergraph data is forwarded to HyperEngine through the tool bridge, while user/session identifiers are injected by the caller.
+Therefore, only runtime parameters such as the model gateway, loop limit, and tool mode are parsed here.
 """
 
 from __future__ import annotations
@@ -38,23 +38,23 @@ def _env_int(name: str, default: int) -> int:
 
 @dataclass(frozen=True)
 class AgentRuntimeConfig:
-    # 服务
+    # Service
     host: str
     port: int
     engine_url: str
-    # 模型网关（OpenAI 兼容）
+    # Model gateway (OpenAI-compatible)
     llm_base_url: str
     llm_api_key: str
     llm_model: str
     temperature: float
     request_timeout: float
-    # 循环
+    # Loop
     max_steps: int
     tool_mode: str  # native | text
-    # 身份（同一次运行内所有工具调用共享）
+    # Identity (shared by all tool calls within a single run)
     user_id: str
     session_id: str
-    # 记忆
+    # Memory
     memory_root: Path
 
     @classmethod

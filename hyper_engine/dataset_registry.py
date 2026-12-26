@@ -1,9 +1,9 @@
-"""数据集注册表。
+"""Dataset registry.
 
-数据集 = 一个目录，内含 ``meta.json`` 与超图文件（默认 ``hypergraph.json``）。
-分两类作用域：
-- ``global``：``global/datasets/{dataset_id}/``，全局共享；
-- ``user``  ：``users/{user_id}/datasets/{dataset_id}/``，用户私有。
+A dataset = one directory containing ``meta.json`` and a hypergraph file (default ``hypergraph.json``).
+Two scopes:
+- ``global``: ``global/datasets/{dataset_id}/``, globally shared;
+- ``user``  : ``users/{user_id}/datasets/{dataset_id}/``, private to a user.
 """
 
 from __future__ import annotations
@@ -43,9 +43,9 @@ class DatasetEntry:
 
 class DatasetRegistry:
     def __init__(self, root=None) -> None:
-        self._root = root  # 覆盖测试用；正常由 paths 决定
+        self._root = root  # For overriding in tests; normally determined by paths
 
-    # ── 目录解析 ────────────────────────────────────────────────────
+    # ── Directory resolution ────────────────────────────────────────
 
     def _scope_dir(self, scope: str, user_id: Optional[str]):
         if self._root is not None:
@@ -61,7 +61,7 @@ class DatasetRegistry:
     def _dataset_dir(self, dataset_id: str, scope: str, user_id: Optional[str]):
         return self._scope_dir(scope, user_id) / paths.safe_path_component(dataset_id)
 
-    # ── 列举 / 读取 ─────────────────────────────────────────────────
+    # ── Listing / reading ───────────────────────────────────────────
 
     def list_datasets(
         self, scope: str = "global", user_id: Optional[str] = None
@@ -92,7 +92,7 @@ class DatasetRegistry:
         path = self._dataset_dir(dataset_id, scope, user_id) / entry.hypergraph_file
         return load_hypergraph_data(str(path), HyperGraphData)
 
-    # ── 写入 ────────────────────────────────────────────────────────
+    # ── Writing ─────────────────────────────────────────────────────
 
     def register(
         self,
@@ -134,7 +134,7 @@ class DatasetRegistry:
         target.rmdir()
         return True
 
-    # ── 内部 ────────────────────────────────────────────────────────
+    # ── Internals ───────────────────────────────────────────────────
 
     @staticmethod
     def _read_meta(dataset_dir) -> Optional[DatasetEntry]:

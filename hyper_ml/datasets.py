@@ -1,11 +1,11 @@
-"""内置超图数据集：生成带社区结构与节点标签的超图，供节点分类训练/演示。
+"""Built-in hypergraph datasets: generate hypergraphs with community structure and node labels for node classification training/demos.
 
-真实超图数据集（如 Cora-CA 引文网络、DBLP 合著网络）体积较大且需下载，
-本项目"轻量本地优先"，因此内置若干**可控生成器**：通过社区结构 + 特征簇
-构造可学习的超图，使 HGNN 能取得显著优于随机的分类精度，便于端到端验证。
+Real hypergraph datasets (such as the Cora-CA citation network and the DBLP co-authorship network) are large and require downloads.
+This project is "lightweight and local-first", so it includes several **controllable generators**: they combine community structure + feature clusters
+to construct learnable hypergraphs, enabling HGNN to achieve classification accuracy significantly better than random and supporting end-to-end validation.
 
-也可通过 ``register_builtin_datasets`` 把生成的数据集写入 DatasetRegistry，
-从而复用 ``load_dataset`` 工具在会话中加载。
+Generated datasets can also be written to DatasetRegistry via ``register_builtin_datasets``,
+then loaded in a session with the ``load_dataset`` tool.
 """
 
 from __future__ import annotations
@@ -28,22 +28,22 @@ def _community_hypergraph(
     seed: int,
     name: str,
 ) -> HyperGraphData:
-    """构造带社区结构的超图。
+    """Construct a hypergraph with community structure.
 
-    - 节点特征：每类一个高斯簇中心，节点特征 = 中心 + 噪声；
-    - 超边：以较大比例从同一社区采样成员（同质超边），少量跨类混合；
-    - 标签：节点所属社区；同时给出 train/val/test 掩码。
+    - Node features: one Gaussian cluster center per class; node features = center + noise;
+    - Hyperedges: sample members mostly from the same community (homophilic hyperedges), with a small amount of cross-class mixing;
+    - Labels: the community a node belongs to; also provide train/val/test masks.
     """
     rng = np.random.default_rng(seed)
     num_nodes = num_classes * nodes_per_class
 
-    # 节点特征与标签
+    # Node features and labels
     centers = rng.normal(0.0, 1.0, size=(num_classes, num_features))
     labels = np.repeat(np.arange(num_classes), nodes_per_class).astype(np.int64)
     feats = centers[labels] + rng.normal(0.0, 0.6, size=(num_nodes, num_features))
     feats = feats.astype(np.float32)
 
-    # 每类的成员池
+    # Member pool for each class
     class_members = [np.where(labels == c)[0] for c in range(num_classes)]
 
     rows: List[List[int]] = []
@@ -66,7 +66,7 @@ def _community_hypergraph(
     hedge_col = [e for e, row in enumerate(rows) for _ in row]
     incident = np.array([node_col, hedge_col], dtype=np.int64) if rows else np.empty((2, 0), dtype=np.int64)
 
-    # 掩码：20% 训练 / 20% 验证 / 60% 测试
+    # Masks: 20% train / 20% validation / 60% test
     perm = rng.permutation(num_nodes)
     n_train = int(num_nodes * 0.2)
     n_val = int(num_nodes * 0.2)
@@ -98,7 +98,7 @@ def _community_hypergraph(
     )
 
 
-# 内置数据集配置表：dataset_id -> 生成参数
+# Built-in dataset configuration table: dataset_id -> generation parameters
 BUILTIN_SPECS: Dict[str, dict] = {
     "hypergraph-cora-mini": dict(
         num_classes=5, nodes_per_class=40, num_features=32,
@@ -128,7 +128,7 @@ def list_builtin() -> List[dict]:
 
 
 def build_builtin(dataset_id: str) -> HyperGraphData:
-    """按内置 id 生成超图；未知 id 抛 KeyError。"""
+    """Generate a hypergraph for a built-in id; raise KeyError for an unknown id."""
     spec = BUILTIN_SPECS.get(dataset_id)
     if spec is None:
         raise KeyError(f"未知内置数据集: {dataset_id}（可选: {', '.join(BUILTIN_SPECS)}）")
@@ -136,7 +136,7 @@ def build_builtin(dataset_id: str) -> HyperGraphData:
 
 
 def register_builtin_datasets(registry, *, overwrite: bool = False) -> List[str]:
-    """把所有内置数据集写入 DatasetRegistry（global 作用域）。"""
+    """Write all built-in datasets to DatasetRegistry (global scope)."""
     registered: List[str] = []
     for dataset_id in BUILTIN_SPECS:
         if not overwrite and registry.get(dataset_id, scope="global") is not None:
@@ -154,7 +154,7 @@ def register_builtin_datasets(registry, *, overwrite: bool = False) -> List[str]
 
 
 def ensure_builtin_dataset(registry, dataset_id: str, *, overwrite: bool = False) -> bool:
-    """确保某个内置数据集已注册；返回是否新建。"""
+    """Ensure a built-in dataset is registered; return whether it was newly created."""
     if not overwrite and registry.get(dataset_id, scope="global") is not None:
         return False
     hg = build_builtin(dataset_id)

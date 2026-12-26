@@ -1,8 +1,8 @@
-"""超图节点分类训练。
+"""Hypergraph node classification training.
 
-把 HyperGraphData 预处理为 (特征 X, 标签 y, train/val/test 掩码)，构造超图
-传播算子 Theta，实例化 ``HypergraphNN`` 并用 Adam 训练，在验证集上做早停。
-训练过程通过 ``progress`` 回调上报，便于接入异步作业的进度存储。
+Preprocess HyperGraphData into (features X, labels y, train/val/test masks), build the hypergraph
+propagation operator Theta, instantiate ``HypergraphNN``, train with Adam, and perform early stopping on the validation set.
+Training progress is reported through the ``progress`` callback for integration with async-job progress storage.
 """
 
 from __future__ import annotations
@@ -20,13 +20,13 @@ from hyper_ml.operators import MODELS, hypergraph_operator
 ProgressFn = Optional[Callable[[dict], None]]
 
 
-# ── 预处理 ─────────────────────────────────────────────────────────
+# ── Preprocessing ──────────────────────────────────────────────────
 
 
 def resolve_features(hg: HyperGraphData, *, dim: int = 16) -> Tuple[np.ndarray, str]:
-    """解析节点特征。
+    """Resolve node features.
 
-    优先级：``node_feat`` > 关联矩阵谱嵌入（SVD）> 单位阵回退。
+    Priority: ``node_feat`` > incidence-matrix spectral embeddings (SVD) > identity-matrix fallback.
     """
     if hg.node_feat is not None and hg.node_feat.size:
         X = np.asarray(hg.node_feat, dtype=np.float64)
@@ -47,15 +47,15 @@ def resolve_features(hg: HyperGraphData, *, dim: int = 16) -> Tuple[np.ndarray, 
             order = np.argsort(-S)
             emb = U[:, order] * S[order]
             return emb.astype(np.float64), "spectral_embedding"
-        except Exception:  # noqa: BLE001 - 数据过小时回退
+        except Exception:  # noqa: BLE001 - fall back when the data is too small
             pass
-    # 回退：度 + 单位阵信号
+    # Fallback: degree + identity-matrix signal
     deg = hg.node_degrees().astype(np.float64).reshape(-1, 1)
     return deg, "degree"
 
 
 def encode_labels(hg: HyperGraphData) -> Tuple[np.ndarray, List[str], np.ndarray]:
-    """把 node_label 编码为 int 索引，返回 (y, label_names, labeled_mask)。"""
+    """Encode node_label as int indices; return (y, label_names, labeled_mask)."""
     if hg.node_label is None:
         raise ValueError("超图没有 node_label，无法进行节点分类训练")
     raw = np.asarray(hg.node_label)
@@ -83,13 +83,13 @@ def encode_labels(hg: HyperGraphData) -> Tuple[np.ndarray, List[str], np.ndarray
 
 
 def build_masks(hg: HyperGraphData, y: np.ndarray, *, seed: int = 42) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """返回 (train_mask, val_mask, test_mask)；无显式掩码时按 20/20/60 划分。"""
+    """Return (train_mask, val_mask, test_mask); split 20/20/60 when no explicit masks are provided."""
     n = hg.num_nodes
     if hg.train_mask is not None and hg.test_mask is not None:
         train = np.asarray(hg.train_mask, dtype=bool)
         test = np.asarray(hg.test_mask, dtype=bool)
         val = np.asarray(hg.val_mask, dtype=bool) if hg.val_mask is not None else np.zeros(n, dtype=bool)
-        if not val.any():  # 从训练集里切 20% 作验证
+        if not val.any():  # Carve out 20% of the training set for validation
             idx = np.where(train)[0]
             rng = np.random.default_rng(seed)
             rng.shuffle(idx)
@@ -112,12 +112,12 @@ def build_masks(hg: HyperGraphData, y: np.ndarray, *, seed: int = 42) -> Tuple[n
     train[labeled[:n_train]] = True
     val[labeled[n_train : n_train + n_val]] = True
     test[labeled[n_train + n_val :]] = True
-    if not test.any():  # 数据极小时兜底
+    if not test.any():  # Fallback for extremely small datasets
         test = train.copy()
     return train, val, test
 
 
-# ── 训练 ───────────────────────────────────────────────────────────
+# ── Training ───────────────────────────────────────────────────────
 
 
 def train_node_classification(
@@ -134,7 +134,7 @@ def train_node_classification(
     seed: int = 42,
     progress: ProgressFn = None,
 ) -> Dict[str, object]:
-    """训练节点分类模型，返回指标与配置。"""
+    """Train the node classification model and return metrics and configuration."""
     model = (model or "hgnn").lower()
     if model not in MODELS:
         raise ValueError(f"未知模型: {model}（可选: {', '.join(MODELS)}）")

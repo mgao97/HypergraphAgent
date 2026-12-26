@@ -1,7 +1,7 @@
-"""文件后端（本地优先默认实现）。
+"""File backend (local-first default implementation).
 
-每个会话一个目录：``<data_root>/snapshots/<session_id>/hypergraph.json``。
-写入采用"临时文件 + 原子替换"，避免进程中断留下半截文件。
+One directory per session: ``<data_root>/snapshots/<session_id>/hypergraph.json``.
+Writes use "temporary file + atomic replace" to avoid leaving partial files if the process is interrupted.
 """
 
 from __future__ import annotations
@@ -41,7 +41,7 @@ class FileBackend(HypergraphStorageBackend):
                 path.unlink()
             return
         paths.ensure_dir(path.parent)
-        # 保留 .json 后缀，确保 IO 层按 JSON 分支序列化
+        # Keep the .json suffix so the IO layer serializes through the JSON branch
         tmp = path.parent / f"{path.stem}.tmp{path.suffix}"
         save_hypergraph_data(hypergraph, str(tmp))
         os.replace(tmp, path)

@@ -1,11 +1,11 @@
-"""超图神经网络模型工件的持久化。
+"""Persistence for hypergraph neural network model artifacts.
 
-模型工件 = ``users/{user_id}/models/{model_id}/`` 目录，内含：
+A model artifact is a ``users/{user_id}/models/{model_id}/`` directory containing:
 
-- ``params.npz``：各层权重 ``W0`` / ``W1`` / ...（numpy 原生格式）；
-- ``meta.json``：结构超参与训练指标（模型名、层数、维度、标签映射、metrics）。
+- ``params.npz``: layer weights ``W0`` / ``W1`` / ... (native numpy format);
+- ``meta.json``: structural hyperparameters and training metrics (model name, layer count, dimensions, label mapping, and metrics).
 
-从而支持"训练一次、多次推理"，并让 agent 能在会话间复用模型。
+This supports "train once, infer many times" and lets agents reuse models across sessions.
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ def save_model(
     params: List[np.ndarray],
     meta: Dict[str, Any],
 ) -> Dict[str, Any]:
-    """保存模型参数与元信息，返回完整 meta（含 model_id / created_at）。"""
+    """Save model parameters and metadata; return the full meta (including model_id / created_at)."""
     target = paths.ensure_dir(_model_dir(user_id, model_id))
     payload = {f"W{i}": np.asarray(w, dtype=np.float64) for i, w in enumerate(params)}
     np.savez(str(target / PARAMS_FILE), **payload)
@@ -51,7 +51,7 @@ def save_model(
 
 
 def load_model(user_id: str, model_id: str) -> Tuple[List[np.ndarray], Dict[str, Any]]:
-    """读取模型参数与元信息；不存在时抛 FileNotFoundError。"""
+    """Load model parameters and metadata; raise FileNotFoundError if the model does not exist."""
     target = _model_dir(user_id, model_id)
     params_path = target / PARAMS_FILE
     meta_path = target / META_FILE
@@ -70,7 +70,7 @@ def exists(user_id: str, model_id: str) -> bool:
 
 
 def list_models(user_id: str) -> List[Dict[str, Any]]:
-    """列出该用户全部模型工件（按创建时间倒序）。"""
+    """List all model artifacts for the user (in reverse creation-time order)."""
     base = paths.user_models_dir(user_id)
     if not base.exists():
         return []

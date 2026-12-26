@@ -1,11 +1,11 @@
-"""会话管理。
+"""Session management.
 
-一个"会话"= 用户的一段超图工作区，包含：
-- 元信息（名称、版本号、最近更新的超图名）；
-- 当前超图快照（由存储后端持久化）。
+A "session" = a user's hypergraph workspace, containing:
+- metadata (name, version number, name of the most recently updated hypergraph);
+- the current hypergraph snapshot (persisted by the storage backend).
 
-会话索引按用户落在 ``users/{user_id}/sessions.json``，超图快照键为
-``{user_id}__{session_id}``，从而保证跨用户隔离。
+The session index is stored per user at ``users/{user_id}/sessions.json``, and the hypergraph snapshot key is
+``{user_id}__{session_id}``, ensuring cross-user isolation.
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ class SessionStore:
     def __init__(self, backend: Optional[HypergraphStorageBackend] = None) -> None:
         self.backend = backend or get_backend()
 
-    # ── 索引读写 ────────────────────────────────────────────────────
+    # ── Index read/write ────────────────────────────────────────────
 
     @staticmethod
     def _index_path(user_id: str):
@@ -66,7 +66,7 @@ class SessionStore:
             json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8"
         )
 
-    # ── 会话生命周期 ────────────────────────────────────────────────
+    # ── Session lifecycle ───────────────────────────────────────────
 
     def list_sessions(self, user_id: str) -> List[SessionState]:
         index = self._read_index(user_id)
@@ -86,7 +86,7 @@ class SessionStore:
         return state
 
     def ensure(self, user_id: str, session_id: str, name: str = "") -> SessionState:
-        """获取或按调用方给定的 session_id 创建会话（幂等）。"""
+        """Get or create a session with the caller-provided session_id (idempotent)."""
         index = self._read_index(user_id)
         row = index.get(session_id)
         if row is not None:
@@ -116,7 +116,7 @@ class SessionStore:
         self._write_index(user_id, index)
         return True
 
-    # ── 超图快照 ────────────────────────────────────────────────────
+    # ── Hypergraph snapshots ────────────────────────────────────────
 
     @staticmethod
     def _key(user_id: str, session_id: str) -> str:
@@ -130,7 +130,7 @@ class SessionStore:
     async def save_hypergraph(
         self, user_id: str, session_id: str, hypergraph: Optional[HyperGraphData]
     ) -> SessionState:
-        """保存当前超图并递增会话版本号。"""
+        """Save the current hypergraph and increment the session version number."""
         await self.backend.save(self._key(user_id, session_id), hypergraph)
         state = self.get(user_id, session_id)
         if state is None:

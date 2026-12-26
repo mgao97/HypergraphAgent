@@ -1,4 +1,4 @@
-"""引擎服务的会话生命周期与工具执行回归测试。"""
+"""Regression tests for the engine service's session lifecycle and tool execution."""
 
 from __future__ import annotations
 

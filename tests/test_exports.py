@@ -1,4 +1,4 @@
-"""公开 API 与版本单源性回归测试。"""
+"""Regression tests for the public API and single-source versioning."""
 
 from __future__ import annotations
 

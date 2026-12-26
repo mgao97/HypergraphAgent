@@ -1,4 +1,4 @@
-"""经典超图算法的最小回归测试。"""
+"""Minimal regression tests for classical hypergraph algorithms."""
 
 from __future__ import annotations
 

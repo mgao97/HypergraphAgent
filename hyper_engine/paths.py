@@ -1,15 +1,15 @@
-"""HypergraphAgent Engine 的数据路径归属。
+"""Data path ownership for the HypergraphAgent Engine.
 
-所有持久化数据统一落在 HYPERAGENT_DATA_ROOT 下，禁止在业务代码里
-硬编码散落路径。目录布局：
+All persistent data lives under HYPERAGENT_DATA_ROOT; scattered hard-coded paths are
+forbidden in business code. Directory layout:
 
     HYPERAGENT_DATA_ROOT/
     ├── global/
-    │   └── datasets/{dataset_id}/        # 全局共享超图数据集
+    │   └── datasets/{dataset_id}/        # Globally shared hypergraph datasets
     └── users/{user_id}/
-        ├── sessions/{session_id}/        # 会话快照（当前超图 + 历史版本）
-        ├── datasets/                     # 用户私有数据集
-        └── uploads/{session_id}/         # 会话上传文件
+        ├── sessions/{session_id}/        # Session snapshots (current hypergraph + historical versions)
+        ├── datasets/                     # User-private datasets
+        └── uploads/{session_id}/         # Files uploaded in the session
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ _DEFAULT_DATA_ROOT = "data"
 
 
 def data_root() -> Path:
-    """解析 HYPERAGENT_DATA_ROOT（相对路径基于当前工作目录）。"""
+    """Resolve HYPERAGENT_DATA_ROOT (relative paths are based on the current working directory)."""
     root = Path(os.getenv("HYPERAGENT_DATA_ROOT", _DEFAULT_DATA_ROOT))
     return root.expanduser().resolve()
 
@@ -56,7 +56,7 @@ def user_models_dir(user_id: str) -> Path:
 
 
 def safe_path_component(value: str, default: str = "_") -> str:
-    """把任意用户输入清洗成安全的单层路径片段。"""
+    """Sanitize arbitrary user input into a safe single path component."""
     text = str(value or "").strip()
     cleaned = "".join(
         "_" if ord(ch) < 32 or ch in _INVALID_PATH_CHARS else ch for ch in text

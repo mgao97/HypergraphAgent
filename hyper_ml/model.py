@@ -1,18 +1,18 @@
-"""纯 numpy 超图神经网络（两层及以上，手动反向传播）。
+"""Pure-numpy hypergraph neural network (two or more layers, manual backpropagation).
 
-网络结构（HGNN 式）：
+Network structure (HGNN-style):
 
     H^(0) = X
-    Z^(l) = Theta @ (H^(l-1) @ W^(l))          # 超图谱传播 + 线性变换
-    H^(l) = ReLU(Z^(l))                          # 隐层激活（末层不加）
+    Z^(l) = Theta @ (H^(l-1) @ W^(l))          # hypergraph spectral propagation + linear transform
+    H^(l) = ReLU(Z^(l))                          # hidden-layer activation (omitted on the last layer)
     logits = Z^(L)
 
-其中 ``Theta`` 为由 ``hyper_ml.operators`` 依据关联矩阵 H 预计算得到的
-超图传播算子（[N, N]，稀疏），在训练中固定；可训练参数为各层权重
-``W^(l)``。这套结构对应 HGNN 论文的"谱卷积层 + 输出层"，只是把传播算子
-显式分离，从而可以在无 torch 的环境下用 numpy 完成完整的前向与反向传播。
+Here ``Theta`` is a hypergraph propagation operator ([N, N], sparse) precomputed by
+``hyper_ml.operators`` from the incidence matrix H and fixed during training; the trainable parameters are the layer weights
+``W^(l)``. This structure corresponds to the HGNN paper's "spectral convolution layer + output layer", except that the propagation operator is
+separated explicitly, enabling complete forward and backward propagation with numpy in a torch-free environment.
 
-优化器：Adam（含权重衰减），见 ``Adam``。
+Optimizer: Adam (with weight decay), see ``Adam``.
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ def _glorot(rng: np.random.Generator, fan_in: int, fan_out: int) -> np.ndarray:
 
 
 class Adam:
-    """Adam 优化器（稀疏/稠密参数统一按稠密张量处理）。"""
+    """Adam optimizer (sparse and dense parameters are treated uniformly as dense tensors)."""
 
     def __init__(self, params: List[np.ndarray], lr: float = 0.01, weight_decay: float = 5e-4,
                  beta1: float = 0.9, beta2: float = 0.999, eps: float = 1e-8) -> None:
@@ -64,7 +64,7 @@ class Adam:
 
 
 class HypergraphNN:
-    """numpy 超图神经网络。"""
+    """NumPy hypergraph neural network."""
 
     def __init__(
         self,
@@ -92,7 +92,7 @@ class HypergraphNN:
             _glorot(self.rng, dims[i], dims[i + 1]) for i in range(self.layers)
         ]
 
-    # ── 前向 / 反向 ─────────────────────────────────────────────────
+    # ── Forward / backward ──────────────────────────────────────────
 
     def forward(self, X: np.ndarray, *, training: bool = False) -> Tuple[np.ndarray, Dict]:
         X = np.asarray(X, dtype=np.float64)
@@ -150,7 +150,7 @@ class HypergraphNN:
             dout = dM @ self.Ws[l].T
         return loss, [g for g in grads]  # type: ignore[return-value]
 
-    # ── 推理 ────────────────────────────────────────────────────────
+    # ── Inference ───────────────────────────────────────────────────
 
     def logits(self, X: np.ndarray) -> np.ndarray:
         out, _ = self.forward(X, training=False)
@@ -160,7 +160,7 @@ class HypergraphNN:
         return np.argmax(self.logits(X), axis=1)
 
     def embed(self, X: np.ndarray) -> np.ndarray:
-        """返回末层隐藏表示（无隐层时退化为输入特征）。"""
+        """Return the final hidden representation (falls back to the input features when there are no hidden layers)."""
         X = np.asarray(X, dtype=np.float64)
         if X.ndim == 1:
             X = X.reshape(-1, 1)
@@ -169,7 +169,7 @@ class HypergraphNN:
             h = _relu(self.theta @ (h @ self.Ws[l]))
         return h
 
-    # ── 参数序列化 ──────────────────────────────────────────────────
+    # ── Parameter serialization ─────────────────────────────────────
 
     def get_params(self) -> List[np.ndarray]:
         return [np.asarray(w, dtype=np.float64) for w in self.Ws]

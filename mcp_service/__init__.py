@@ -1,7 +1,7 @@
-"""HypergraphAgent MCP 服务包。
+"""HypergraphAgent MCP service package.
 
-把引擎的 tool catalog（SSOT）动态注册为 MCP 工具，并把调用转发到引擎 HTTP API。
-MCP 层不含业务逻辑，只是"目录 + 转发 + 结果整形"。
+Dynamically register the engine's tool catalog (SSOT) as MCP tools and forward calls to the engine HTTP API.
+The MCP layer contains no business logic; it is just "catalog + forwarding + result shaping".
 """
 
 from __future__ import annotations

@@ -1,9 +1,9 @@
-"""超图构建：从文本 / 表格构造 HyperGraphData。
+"""Hypergraph construction: build HyperGraphData from text or tables.
 
-- ``hypergraph_from_edge_text``：解析超边列表文本，每行一条超边；
-- ``hypergraph_from_rows``：从「行=超边、列=成员」的二维结构构造（供 CSV 上传复用）。
+- ``hypergraph_from_edge_text``: parses hyperedge-list text with one hyperedge per line;
+- ``hypergraph_from_rows``: builds from a two-dimensional structure (rows = hyperedges, columns = members) for reuse by CSV upload.
 
-节点采用首次出现顺序分配 id，并建立 id<->名称双向映射，便于跨工具引用。
+Nodes are assigned ids in order of first appearance, with a bidirectional id <-> name mapping for cross-tool references.
 """
 
 from __future__ import annotations
@@ -29,13 +29,13 @@ def hypergraph_from_edge_text(
     comment_prefix: str = "#",
     dedupe: bool = True,
 ) -> HyperGraphData:
-    """把超边列表文本解析为 HyperGraphData。
+    """Parse hyperedge-list text into a HyperGraphData.
 
     Args:
-        text: 每行一条超边，行内以空格/逗号/分号/Tab 分隔节点。
-        name: 超图名称。
-        comment_prefix: 以该前缀开头的行视为注释跳过。
-        dedupe: 是否对同一条超边内的重复节点去重。
+        text: One hyperedge per line; nodes within a line are separated by spaces, commas, semicolons, or tabs.
+        name: Hypergraph name.
+        comment_prefix: Lines starting with this prefix are treated as comments and skipped.
+        dedupe: Whether to deduplicate repeated nodes within the same hyperedge.
     """
     node2id: dict[str, int] = {}
     id2node: dict[int, str] = {}
@@ -56,7 +56,7 @@ def hypergraph_from_edge_text(
                 node2id[tok] = nid
                 id2node[nid] = tok
             members.append(node2id[tok])
-        if len(members) >= 2:  # 单元素行不构成超边
+        if len(members) >= 2:  # A single-element row does not form a hyperedge
             rows.append(members)
 
     return _pack(rows, id2node, node2id, name=name)
@@ -69,7 +69,7 @@ def hypergraph_from_rows(
     header: Optional[Sequence] = None,
     dedupe: bool = True,
 ) -> HyperGraphData:
-    """从「每行一条超边」的二维结构构造超图（供 CSV 复用）。"""
+    """Build a hypergraph from a two-dimensional structure with one hyperedge per row (for CSV reuse)."""
     node2id: dict[str, int] = {}
     id2node: dict[int, str] = {}
     packed: List[List[int]] = []

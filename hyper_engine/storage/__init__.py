@@ -1,10 +1,10 @@
-"""存储后端工厂。
+"""Storage backend factory.
 
-通过环境变量 ``HYPER_STORAGE_BACKEND`` 选择实现：
-- ``file``   （默认）本地文件快照，轻量本地优先；
-- ``memory`` 进程内存，测试用。
+Select the implementation via the ``HYPER_STORAGE_BACKEND`` environment variable:
+- ``file``   (default) local file snapshots, lightweight and local-first;
+- ``memory`` in-process memory, for testing.
 
-Neo4j / Nebula 等远端后端可在本包内继续扩展，实现同一 ABC 即可。
+Remote backends such as Neo4j / Nebula can be added in this package by implementing the same ABC.
 """
 
 from __future__ import annotations

@@ -1,7 +1,7 @@
-"""Hyper Engine 服务层。
+"""Hyper Engine service layer.
 
-集中承载业务逻辑：会话/超图生命周期、工具分发、数据集、异步作业。
-HTTP 路由（app.py）与 MCP 层都只调用这里的方法。
+Centralizes business logic: session/hypergraph lifecycle, tool dispatch, datasets, and asynchronous jobs.
+Both the HTTP routes (app.py) and the MCP layer only call methods here.
 """
 
 from __future__ import annotations
@@ -39,15 +39,15 @@ class HyperEngineService:
         self.registry = registry or DatasetRegistry()
         self.jobs = job_manager or JobManager(progress_root=job_progress_db().parent)
         self.ml = HyperGraphMLModule()
-        # 首次启动时把内置超图数据集注册进全局作用域（幂等）
+        # Register built-in hypergraph datasets in the global scope on first startup (idempotent)
         try:
             register_builtin_datasets(self.registry)
-        except Exception:  # noqa: BLE001 - 数据集种子失败不应阻断服务启动
+        except Exception:  # noqa: BLE001 - dataset seeding failure must not block service startup
             pass
-        # 当前会话超图的内存缓存，key = user_id::session_id
+        # In-memory cache of current session hypergraphs, key = user_id::session_id
         self._current: Dict[str, HyperGraphData] = {}
 
-    # ── 会话 ────────────────────────────────────────────────────────
+    # ── Sessions ────────────────────────────────────────────────────
 
     def ensure_session(self, user_id: str, session_id: str, name: str = "") -> SessionState:
         return self.sessions.ensure(user_id, session_id, name)
@@ -61,7 +61,7 @@ class HyperEngineService:
         removed = self.sessions.delete(user_id, session_id)
         return {"success": True, "session_id": session_id, "removed": removed}
 
-    # ── 超图 ────────────────────────────────────────────────────────
+    # ── Hypergraph ──────────────────────────────────────────────────
 
     async def get_hypergraph(self, user_id: str, session_id: str) -> Optional[HyperGraphData]:
         key = _session_key(user_id, session_id)
@@ -98,7 +98,7 @@ class HyperEngineService:
         state = await self.set_hypergraph(user_id, session_id, None)
         return {"success": True, "session_id": session_id, "version": state.version}
 
-    # ── 数据集 ──────────────────────────────────────────────────────
+    # ── Datasets ────────────────────────────────────────────────────
 
     def list_datasets(self, user_id: str, scope: str = "all") -> dict:
         items: List[dict] = []
@@ -122,7 +122,7 @@ class HyperEngineService:
             "num_hyperedges": hg.num_hyperedges,
         }
 
-    # ── 工具 ────────────────────────────────────────────────────────
+    # ── Tools ───────────────────────────────────────────────────────
 
     @staticmethod
     def list_tools() -> dict:
@@ -159,7 +159,7 @@ class HyperEngineService:
         if tool_name == "list_builtin_datasets":
             return {"success": True, "datasets": list_builtin()}
 
-        # ── 超图机器学习工具 ──────────────────────────────────────
+        # ── Hypergraph ML tools ───────────────────────────────────
         if tool_name == "train_hypergraph_model":
             return await self.train_model(user_id, session_id, arguments)
         if tool_name == "infer_hypergraph_model":
@@ -175,12 +175,12 @@ class HyperEngineService:
         hg = await self.get_hypergraph(user_id, session_id)
         return dispatch_compute(tool_name, hg, arguments)
 
-    # ── 超图机器学习（异步训练）─────────────────────────────────────
+    # ── Hypergraph machine learning (async training) ────────────────
 
     async def train_model(
         self, user_id: str, session_id: str, arguments: Dict[str, Any]
     ) -> dict:
-        """把节点分类训练提交为异步作业。"""
+        """Submit node classification training as an asynchronous job."""
         hg = await self.get_hypergraph(user_id, session_id)
         if hg is None:
             return {"success": False, "error": "当前会话没有超图，请先加载超图"}
@@ -208,7 +208,7 @@ class HyperEngineService:
             "message": "训练作业已提交。可轮询作业状态接口（GET /sessions/{sid}/jobs/{job_id}）至终态后读取 result。",
         }
 
-    # ── 异步作业（供 ML 等长耗时工具复用）────────────────────────────
+    # ── Async jobs (reused by long-running tools such as ML) ─────────
 
     def job_status(self, user_id: str, session_id: str, job_id: str) -> dict:
         job = self.jobs.owned(job_id, session_id, user_id)
@@ -230,7 +230,7 @@ class HyperEngineService:
             return {"success": False, "error": "作业不存在或无权访问"}
         return {"success": True, "cancelled": self.jobs.cancel(job_id)}
 
-    # ── 快照 ────────────────────────────────────────────────────────
+    # ── Snapshots ───────────────────────────────────────────────────
 
     @staticmethod
     def document(hg: Optional[HyperGraphData], session_id: str, version: int = 0) -> dict:

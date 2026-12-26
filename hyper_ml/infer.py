@@ -1,7 +1,7 @@
-"""超图神经网络推理：加载模型参数，对当前超图做节点分类与嵌入。
+"""Hypergraph neural network inference: load model parameters to run node classification and embedding on the current hypergraph.
 
-与 ``trainer`` 的预处理保持一致（同样的特征解析与传播算子构造），
-因此"训练得到的参数"能直接用于推理。
+Preprocessing matches ``trainer`` (the same feature resolution and propagation-operator construction),
+so the parameters learned during training can be used directly for inference.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from hyper_ml.trainer import encode_labels, resolve_features
 
 
 def build_network(hg: HyperGraphData, config: dict, num_features: int, num_classes: int) -> HypergraphNN:
-    """按训练配置重建网络结构（不含训练得到的权重）。"""
+    """Rebuild the network structure from the training configuration (without the trained weights)."""
     model = str(config.get("model", "hgnn")).lower()
     if model not in MODELS:
         model = "hgnn"
@@ -44,7 +44,7 @@ def infer_node_classification(
     top_k: int = 20,
     include_embeddings: bool = False,
 ) -> Dict[str, object]:
-    """对当前超图做节点分类推理。"""
+    """Run node classification inference on the current hypergraph."""
     config = dict(meta.get("config", {}))
     data_info = dict(meta.get("data", {}))
     try:
@@ -91,7 +91,7 @@ def infer_node_classification(
         "predictions_preview": preview,
     }
 
-    # 若当前超图带标签，则同时输出评估指标
+    # If the current hypergraph has labels, also output evaluation metrics
     try:
         y, _, labeled = encode_labels(hg)
         idx = np.where((y >= 0) & labeled)[0]
@@ -101,7 +101,7 @@ def infer_node_classification(
                 "macro_f1": round(_metrics.macro_f1(y[idx], pred[idx], num_classes), 4),
                 "num_labeled": int(idx.size),
             }
-    except Exception:  # noqa: BLE001 - 无标签时跳过评估
+    except Exception:  # noqa: BLE001 - skip evaluation when there are no labels
         pass
 
     if include_embeddings:

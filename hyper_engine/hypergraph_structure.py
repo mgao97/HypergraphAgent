@@ -1,15 +1,15 @@
-"""超图结构计算（纯函数层，只依赖 numpy / scipy）。
+"""Hypergraph structure computations (pure-function layer, depends only on numpy / scipy).
 
-本模块不依赖 HyperGraphData，接收原始数组（节点数、超边数、关联矩阵）
-并返回可序列化结果，从而避免循环依赖，并让算法层可以被独立测试。
+This module does not depend on HyperGraphData; it takes raw arrays (node count, hyperedge count, incidence matrix)
+and returns serializable results, avoiding circular dependencies and allowing the algorithm layer to be tested independently.
 
-术语约定（与 HypergraphAgent / 超图理论一致）：
-- 关联矩阵 H: shape [num_nodes, num_hyperedges]，H[i, e] = 1 表示节点 i 属于超边 e。
-- 节点度 d(v): 节点所在的超边数量。
-- 超边度 δ(e): 超边包含的节点数量（基数 cardinality）。
-- clique expansion（团展开）: A = H W H^T - diag，两点权重为共同超边权重之和。
-- star expansion（星展开）: 构造节点-超边二部图。
-- s-邻接 / s-连通: 两个节点至少共享 s 条超边才算相邻。
+Terminology conventions (consistent with HypergraphAgent / hypergraph theory):
+- Incidence matrix H: shape [num_nodes, num_hyperedges]; H[i, e] = 1 means node i belongs to hyperedge e.
+- Node degree d(v): the number of hyperedges containing the node.
+- Hyperedge cardinality δ(e): the number of nodes contained in the hyperedge.
+- clique expansion: A = H W H^T - diag; the weight between two nodes is the sum of weights of their shared hyperedges.
+- star expansion: constructs the node-hyperedge bipartite graph.
+- s-adjacency / s-connectivity: two nodes are adjacent only if they share at least s hyperedges.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
-try:  # scipy 是引擎核心依赖，但仍允许在缺省时降级
+try:  # scipy is a core engine dependency, but still allow degradation when it is unavailable
     import scipy.sparse as sp
 except Exception:  # pragma: no cover
     sp = None  # type: ignore
@@ -29,7 +29,7 @@ def build_incidence(
     num_hyperedges: int,
     hyperedge_index: np.ndarray,
 ):
-    """由 COO 关联索引构造 CSR 关联矩阵 H [num_nodes, num_hyperedges]。"""
+    """Build the CSR incidence matrix H [num_nodes, num_hyperedges] from COO incidence indices."""
     if sp is None:  # pragma: no cover
         raise RuntimeError("计算关联矩阵需要 scipy，请先安装 scipy。")
     idx = np.asarray(hyperedge_index, dtype=np.int64)
@@ -47,19 +47,19 @@ def build_incidence(
 
 
 def degrees_from_incidence(H) -> np.ndarray:
-    """节点度：每个节点所在的超边数量。"""
+    """Node degrees: the number of hyperedges containing each node."""
     return np.asarray(H.sum(axis=1)).ravel().astype(np.int64)
 
 
 def cardinalities_from_incidence(H) -> np.ndarray:
-    """超边度：每条超边包含的节点数量。"""
+    """Hyperedge cardinalities: the number of nodes contained in each hyperedge."""
     return np.asarray(H.sum(axis=0)).ravel().astype(np.int64)
 
 
 def clique_expansion(H, weights: Optional[np.ndarray] = None):
-    """团展开：返回 (edge_index[2,E], edge_weight[E])，不含自环。
+    """Clique expansion: return (edge_index[2,E], edge_weight[E]) without self-loops.
 
-    A = H · diag(w) · H^T；对角线为节点承载的总超边权重，非对角线为共现权重。
+    A = H · diag(w) · H^T; the diagonal holds the total hyperedge weight carried by each node, and off-diagonal entries hold co-occurrence weights.
     """
     num_nodes = H.shape[0]
     if weights is None:
@@ -80,7 +80,7 @@ def star_expansion_edge_index(
     num_hyperedges: int,
     hyperedge_index: np.ndarray,
 ) -> np.ndarray:
-    """星展开：节点-超边二部图的边索引，超边节点编号为 num_nodes + e。"""
+    """Star expansion: edge indices of the node-hyperedge bipartite graph; hyperedge nodes are numbered num_nodes + e."""
     idx = np.asarray(hyperedge_index, dtype=np.int64)
     if idx.size == 0:
         return np.zeros((2, 0), dtype=np.int64)
@@ -90,7 +90,7 @@ def star_expansion_edge_index(
 
 
 def _node_hyperedge_sets(H) -> List[set]:
-    """每个节点所属超边集合，用于 s-邻接 / s-连通计算。"""
+    """Set of hyperedges containing each node, used for s-adjacency / s-connectivity computations."""
     csr = H.tocsr()
     out: List[set] = []
     indptr, indices = csr.indptr, csr.indices
@@ -100,9 +100,9 @@ def _node_hyperedge_sets(H) -> List[set]:
 
 
 def s_connected_components(H, s: int = 1) -> Tuple[List[int], int]:
-    """基于"至少共享 s 条超边"的 s-连通分量（并查集实现）。
+    """s-connected components based on "sharing at least s hyperedges" (union-find implementation).
 
-    返回 (每个节点的分量标签, 分量数量)。
+    Return (component label for each node, number of components).
     """
     s = max(1, int(s))
     num_nodes = H.shape[0]
@@ -120,7 +120,7 @@ def s_connected_components(H, s: int = 1) -> Tuple[List[int], int]:
         if ra != rb:
             parent[rb] = ra
 
-    # 用 超边 -> 节点 的倒排，只在同一超边内两两比较，避免 O(N^2)
+    # Use the hyperedge -> node inverted index and compare pairs only within the same hyperedge to avoid O(N^2)
     csc = H.tocsc()
     indptr, indices = csc.indptr, csc.indices
     for e in range(csc.shape[1]):
@@ -142,7 +142,7 @@ def s_connected_components(H, s: int = 1) -> Tuple[List[int], int]:
 
 
 def s_adjacency_pairs(H, s: int = 1) -> List[Tuple[int, int]]:
-    """返回满足 s-邻接的节点对（去重，i < j）。"""
+    """Return node pairs satisfying s-adjacency (deduplicated, i < j)."""
     s = max(1, int(s))
     node_hedges = _node_hyperedge_sets(H)
     csc = H.tocsc()
@@ -159,7 +159,7 @@ def s_adjacency_pairs(H, s: int = 1) -> List[Tuple[int, int]]:
 
 
 def to_networkx_clique(H, node_names: Optional[Sequence[str]] = None, weights=None):
-    """基于团展开构造 networkx.Graph（普通图投影）。"""
+    """Build a networkx.Graph from clique expansion (plain-graph projection)."""
     import networkx as nx
 
     G = nx.Graph()
@@ -174,7 +174,7 @@ def to_networkx_clique(H, node_names: Optional[Sequence[str]] = None, weights=No
 
 
 def structural_metadata(H, weights=None) -> Dict[str, object]:
-    """超图结构级元信息摘要。"""
+    """Structural metadata summary of the hypergraph."""
     node_deg = degrees_from_incidence(H)
     hedge_deg = cardinalities_from_incidence(H)
     num_nodes = int(H.shape[0])

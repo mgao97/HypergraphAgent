@@ -1,7 +1,7 @@
-"""异步作业的进度日志：append-only + 游标分页。
+"""Progress log for asynchronous jobs: append-only + cursor pagination.
 
-设计对齐 iGraph：进度以 (job_id, seq) 单调追加写入 SQLite（WAL 模式），
-读取方自带 cursor，互不干扰；作业结束时终态与最后一批进度需一并读取。
+The design follows iGraph: progress is appended monotonically as (job_id, seq) into SQLite (WAL mode),
+each reader keeps its own cursor without interfering with others; when a job ends, the terminal state and the final batch of progress must be read together.
 """
 
 from __future__ import annotations

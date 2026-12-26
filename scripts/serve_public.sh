@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# 对外部署启动脚本：绑定 0.0.0.0（所有网卡）并启用 API Key 鉴权。
+# External deployment launcher: binds to 0.0.0.0 (all interfaces) and enables API key authentication.
 #
-# 用法：
-#   export HYPER_ENGINE_API_KEY=$(openssl rand -hex 16)   # 首次生成并妥善保存
+# Usage:
+#   export HYPER_ENGINE_API_KEY=$(openssl rand -hex 16)   # generate once and save it securely
 #   bash scripts/serve_public.sh
 #
-# 可覆盖的环境变量：
-#   HYPER_ENGINE_PORT       监听端口（默认 21121）
-#   HYPERENGINE_DATA_ROOT   数据根目录（默认 ./data）
-#   HYPER_ENGINE_API_KEY    访问令牌（强烈建议设置）
+# Overridable environment variables:
+#   HYPER_ENGINE_PORT       listening port (default 21121)
+#   HYPERENGINE_DATA_ROOT   data root directory (default ./data)
+#   HYPER_ENGINE_API_KEY    access token (strongly recommended)
 set -euo pipefail
 
 export HYPER_ENGINE_HOST="${HYPER_ENGINE_HOST:-0.0.0.0}"

@@ -1,134 +1,25 @@
-"""HypergraphAgent 端到端演示（无需 LLM）。
+"""End-to-end HypergraphAgent demo (no LLM required).
 
-依次演示引擎的能力闭环：
-    加载内置数据集 → 结构概览 → 度数/社群/PageRank → 训练 HGNN → 推理
+This is the source-checkout wrapper around :mod:`agent_runtime.demo`.
+Installed users can run the same demo with ``hyperagent demo``.
 
-用法：
-    # 先在一个终端启动引擎
-    python -m hyper_engine api
+Usage:
+    # Start the engine first
+    hyperagent api
 
-    # 再跑本演示
+    # Then run this demo
     python scripts/demo_hyperagent.py
-    # 或指定引擎地址：
-    HYPER_ENGINE_URL=http://127.0.0.1:21132 python scripts/demo_hyperagent.py
 """
 
 from __future__ import annotations
 
-import asyncio
-import os
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from mcp_service.client import EngineClient  # noqa: E402
-
-
-def _title(text: str) -> None:
-    print("\n" + "=" * 66)
-    print(text)
-    print("=" * 66)
-
-
-def _show(label: str, payload: dict, keys: list[str] | None = None) -> None:
-    print(f"\n▸ {label}")
-    if keys:
-        payload = {k: payload.get(k) for k in keys}
-    import json
-
-    print(json.dumps(payload, ensure_ascii=False, indent=2, default=str))
-
-
-async def _call(client, name: str, arguments: dict | None = None) -> dict:
-    """调用引擎工具；对 HTTP 错误给出清晰提示而非抛出裸 traceback。"""
-    import httpx
-
-    try:
-        return await client.execute_tool(name, arguments or {})
-    except httpx.HTTPStatusError as exc:
-        detail = ""
-        try:
-            detail = exc.response.text[:300]
-        except Exception:  # noqa: BLE001
-            pass
-        status = exc.response.status_code
-        print(f"\n[错误] 工具 {name} 返回 HTTP {status}：{detail}")
-        if status == 401:
-            print(
-                "提示：目标引擎已启用鉴权，请设置与服务器一致的令牌后重试：\n"
-                "       export HYPER_ENGINE_API_KEY=<token>"
-            )
-        else:
-            print(
-                "提示：目标引擎可能是旧版本或未正确启动，请用当前代码重启引擎：\n"
-                "       python -m hyper_engine api"
-            )
-        raise SystemExit(1)
-
-
-async def main() -> int:
-    base_url = os.getenv("HYPER_ENGINE_URL", "http://127.0.0.1:21121")
-    client = EngineClient(base_url, user_id="demo", session_id="demo-session")
-    try:
-        try:
-            health = await client.health()
-        except Exception as exc:  # noqa: BLE001
-            print(f"[错误] 无法连接引擎 {base_url}：{exc}")
-            print("请先在另一个终端运行：python -m hyper_engine api")
-            return 1
-
-        _title("HypergraphAgent 端到端演示")
-        print(f"引擎: {base_url}  状态: {health.get('status')}")
-
-        # 1. 内置数据集
-        builtin = await _call(client, "list_builtin_datasets", {})
-        _show("内置数据集", builtin, ["datasets"])
-
-        # 2. 加载数据集
-        loaded = await _call(
-            client, "load_dataset", {"dataset_id": "hypergraph-small", "scope": "global"}
-        )
-        _show("加载 hypergraph-small", loaded)
-
-        # 3. 结构概览
-        info = await _call(client, "get_hypergraph_info", {})
-        _show("超图结构概览", info)
-
-        # 4. 经典算法
-        _show("节点度分布（前 5）", await _call(client, "compute_node_degrees", {"top_k": 5}))
-        _show("社群检测", await _call(client, "detect_communities", {"algorithm": "louvain"}))
-        _show(
-            "超图原生 PageRank（前 5）",
-            await _call(client, "compute_hypergraph_pagerank", {"top_k": 5}),
-        )
-
-        # 5. 训练 HGNN（异步作业，客户端自动轮询到终态）
-        print("\n▸ 训练超图神经网络（hgnn，20 epochs）… 请稍候")
-        trained = await _call(
-            client, "train_hypergraph_model", {"model": "hgnn", "epochs": 20, "hidden": 16}
-        )
-        summary = trained.get("result") or {}
-        _show("训练结果", summary, ["model_id", "saved", "metrics", "best_epoch"])
-        model_id = summary.get("model_id")
-        if not model_id:
-            print("[警告] 未拿到 model_id，跳过推理。")
-            return 0
-
-        # 6. 推理
-        _show(
-            "推理（前 5 预测）",
-            await _call(client, "infer_hypergraph_model", {"model_id": model_id, "top_k": 5}),
-        )
-
-        # 7. 模型工件管理
-        _show("已保存模型", await _call(client, "list_models", {}))
-
-        _title("演示完成")
-        return 0
-    finally:
-        await client.aclose()
+from agent_runtime.demo import main  # noqa: E402
 
 
 if __name__ == "__main__":
-    raise SystemExit(asyncio.run(main()))
+    raise SystemExit(main())

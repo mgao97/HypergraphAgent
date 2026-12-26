@@ -1,0 +1,32 @@
+# Coverage configuration (read by coverage.py / pytest-cov)
+# Usage:
+#   pip install pytest-cov
+#   python -m pytest --cov --cov-report=term-missing
+# Or in CI: python -m pytest --cov=hyper_engine --cov=hyper_ml --cov-report=xml
+
+[run]
+source =
+    hyper_engine
+    hyper_ml
+    mcp_service
+    agent_runtime
+branch = True
+omit =
+    */tests/*
+    */examples/*
+    */scripts/*
+    */__main__.py
+
+[report]
+exclude_lines =
+    pragma: no cover
+    if TYPE_CHECKING:
+    raise NotImplementedError
+    if __name__ == .__main__.:
+    @abstractmethod
+show_missing = True
+skip_covered = False
+precision = 1
+
+[html]
+directory = htmlcov

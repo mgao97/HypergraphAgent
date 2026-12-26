@@ -1,15 +1,15 @@
-"""HypergraphAgent 主循环。
+"""HypergraphAgent main loop.
 
-一轮 run 的骨架（对齐 iGraph「思考 → 调用工具 → 观察 → 收敛」的编排）：
+Skeleton of one run (aligned with iGraph's "think → call tools → observe → converge" orchestration):
 
     user query
-      └─ system + memory + query  →  模型网关
-            ├─ 有工具调用 → 工具桥执行 → 结果回灌 → 下一轮
-            └─ 无工具调用 → 最终答案，结束
+      └─ system + memory + query  →  model gateway
+            ├─ tool calls requested → tool bridge executes → results fed back → next turn
+            └─ no tool calls → final answer, done
 
-支持两种工具模式（由配置决定）：
-- native：工具以 function calling 下发，模型返回结构化 tool_calls；
-- text  ：工具目录与 <tool_call> 协议写入系统提示词，由文本解析器提取。
+Supports two tool modes (selected by configuration):
+- native: tools are supplied via function calling, and the model returns structured tool_calls;
+- text  : the tool catalog and <tool_call> protocol are written into the system prompt and extracted by the text parser.
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ def _emit(hook: Optional[EventHook], **event: Any) -> None:
     if hook is not None:
         try:
             hook(event)
-        except Exception:  # noqa: BLE001 - 事件回调不应影响主循环
+        except Exception:  # noqa: BLE001 - event callbacks must not affect the main loop
             pass
 
 
@@ -51,7 +51,7 @@ class HypergraphAgent:
             path=config.memory_root / f"{config.user_id}__{config.session_id}.json"
         )
 
-    # ── 对外入口 ────────────────────────────────────────────────────
+    # ── Public entry points ─────────────────────────────────────────
 
     async def run(self, query: str, *, on_event: Optional[EventHook] = None) -> Dict[str, Any]:
         query = str(query or "").strip()
@@ -79,7 +79,7 @@ class HypergraphAgent:
             if self.config.native_tools:
                 return await self._run_native(messages, tool_records, on_event)
             return await self._run_text(messages, tool_records, on_event)
-        except Exception as exc:  # noqa: BLE001 - 统一转结构化错误
+        except Exception as exc:  # noqa: BLE001 - normalize any error into a structured error
             _emit(on_event, kind="error", message=str(exc))
             return self._result(
                 f"运行失败：{exc}", stop_reason="error", steps=len(tool_records), tool_records=tool_records
@@ -140,7 +140,7 @@ class HypergraphAgent:
         _emit(on_event, kind="max_steps", step=self.config.max_steps)
         return self._result(last, stop_reason="max_steps", steps=self.config.max_steps, tool_records=tool_records)
 
-    # ── text 协议 ───────────────────────────────────────────────────
+    # ── text protocol ───────────────────────────────────────────────
 
     async def _run_text(
         self, messages: List[dict], tool_records: List[dict], on_event: Optional[EventHook]
@@ -182,7 +182,7 @@ class HypergraphAgent:
             tool_records=tool_records,
         )
 
-    # ── 结果整形 ────────────────────────────────────────────────────
+    # ── Result shaping ──────────────────────────────────────────────
 
     @staticmethod
     def _result(

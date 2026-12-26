@@ -38,10 +38,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# 仅在需要 torch/torch-geometric 后端扩展时安装。
+# Install only when the torch/torch-geometric backend extensions are needed.
 torch = ["torch>=2.1", "torch-geometric>=2.4"]
-# 本地开发与打包发布所需工具。
-dev = ["pytest>=7.4", "build>=1.0", "twine>=4.0"]
+# Tools needed for local development, building, and publishing.
+dev = ["pytest>=7.4", "pytest-cov>=5.0", "build>=1.0", "twine>=4.0"]
 
 [project.scripts]
 hyperagent = "hyper_engine.__main__:main"
@@ -52,7 +52,7 @@ Homepage = "https://github.com/mgao97/HypergraphAgent"
 Repository = "https://github.com/mgao97/HypergraphAgent"
 Issues = "https://github.com/mgao97/HypergraphAgent/issues"
 
-# 版本唯一来源：hyper_engine.__version__（app.py / bridge.py 均从此读取）。
+# Single source of truth for the version: hyper_engine.__version__ (both app.py and bridge.py read it).
 
 [tool.setuptools.dynamic]
 version = { attr = "hyper_engine.__version__" }

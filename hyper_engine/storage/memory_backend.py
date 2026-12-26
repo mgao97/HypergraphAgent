@@ -1,4 +1,4 @@
-"""内存后端：进程内字典，适合测试与短生命周期会话。"""
+"""In-memory backend: an in-process dictionary, suitable for tests and short-lived sessions."""
 
 from __future__ import annotations
 

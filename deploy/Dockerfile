@@ -1,18 +1,18 @@
 # syntax=docker/dockerfile:1
 #
-# HyperAgent Engine 容器镜像（多阶段构建）。
+# HyperAgent Engine container image (multi-stage build).
 #
-# 构建上下文 = 项目根目录（HyperAgent/）。请这样构建：
+# Build context = project root (HyperAgent/). Build it as follows:
 #   docker build -f deploy/Dockerfile -t hyperagent-engine:0.1.0 .
-# 或用 compose（见 deploy/docker-compose.yml）。
+# Or use Compose (see deploy/docker-compose.yml).
 #
-# 设计要点：
-#   - 依赖装进独立 venv，运行镜像不含编译工具链；
-#   - 以非 root（uid 10001）运行，最小权限；
-#   - 数据统一落在 /data（挂载卷），镜像只读；
-#   - 令牌等机密一律由运行时环境注入，绝不写入镜像。
+# Key design points:
+#   - Dependencies are installed in a dedicated venv; the runtime image has no compiler toolchain;
+#   - Runs as non-root (uid 10001) with least privilege;
+#   - All data is stored under /data (a mounted volume); the image is read-only;
+#   - Tokens and other secrets are always injected through the runtime environment and never written into the image.
 
-# ── 构建阶段：安装依赖 ──────────────────────────────────────────────
+# ── Build stage: install dependencies ───────────────────────────────
 FROM python:3.11-slim AS builder
 
 ENV PIP_NO_CACHE_DIR=1 \
@@ -26,7 +26,7 @@ COPY requirements.txt ./
 RUN pip install --upgrade pip && pip install -r requirements.txt
 
 
-# ── 运行阶段：最小、非 root ─────────────────────────────────────────
+# ── Runtime stage: minimal, non-root ────────────────────────────────
 FROM python:3.11-slim AS runtime
 
 ENV PYTHONUNBUFFERED=1 \
@@ -38,7 +38,7 @@ ENV PYTHONUNBUFFERED=1 \
 
 COPY --from=builder /opt/venv /opt/venv
 
-# 非 root 用户 + 数据目录属主
+# Non-root user + data directory ownership
 RUN groupadd --system --gid 10001 hyper \
     && useradd --system --uid 10001 --gid hyper --no-create-home --shell /usr/sbin/nologin hyper \
     && mkdir -p /app /data \
@@ -53,7 +53,7 @@ COPY --chown=hyper:hyper agent_runtime ./agent_runtime
 USER hyper
 EXPOSE 21121
 
-# /health 已豁免鉴权，可直接用于探活
+# /health is exempt from authentication and can be used directly for liveness probes
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
     CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:21121/health',timeout=4).status==200 else 1)"
 

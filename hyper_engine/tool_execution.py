@@ -1,10 +1,10 @@
-"""工具执行元数据与分发。
+"""Tool execution metadata and dispatch.
 
-两个职责：
-1. 资源声明：每个工具读写会话超图的方式，供调度层决定并发/屏障策略
-   （对齐 iGraph「未经分类的工具按屏障执行」的约定）。
-2. 纯计算分发：把 compute 类工具路由到 HyperCompute；会话级写入工具
-   （load/clear/load_dataset）由 app 层负责，不在此执行。
+Two responsibilities:
+1. Resource declarations: how each tool reads and writes the session hypergraph, so the scheduling layer can decide concurrency/barrier policies
+   (aligned with iGraph's convention that "unclassified tools execute behind a barrier").
+2. Pure-computation dispatch: routes compute-class tools to HyperCompute; session-level write tools
+   (load/clear/load_dataset) are handled by the app layer and are not executed here.
 """
 
 from __future__ import annotations
@@ -15,10 +15,10 @@ from hyper_engine.compute import TOOL_METHODS
 from hyper_engine.hypergraph_data import HyperGraphData
 from hyper_engine.tool_catalog import tool_names
 
-# 会话级（读写会话状态）工具：由 app 层处理，dispatch 不直接执行。
+# Session-level tools (read/write session state): handled by the app layer; dispatch does not execute them directly.
 SESSION_LAYER_TOOLS = {"load_hypergraph", "clear_hypergraph", "load_dataset", "list_datasets"}
 
-# 服务级工具：需要 user_id / 异步作业编排，由 service 层处理（非纯计算）。
+# Service-level tools: require user_id / asynchronous job orchestration and are handled by the service layer (not pure computation).
 SERVICE_LAYER_TOOLS = {
     "train_hypergraph_model",
     "infer_hypergraph_model",
@@ -27,10 +27,10 @@ SERVICE_LAYER_TOOLS = {
     "list_builtin_datasets",
 }
 
-# 由引擎自身管理、不进入 compute.TOOL_METHODS 的工具集合。
+# Set of tools managed by the engine itself and not included in compute.TOOL_METHODS.
 ENGINE_MANAGED_TOOLS = SESSION_LAYER_TOOLS | SERVICE_LAYER_TOOLS
 
-# 显式资源声明；未列出的工具按屏障执行（保守策略）。
+# Explicit resource declarations; unlisted tools execute behind a barrier (conservative policy).
 _EXECUTION_METADATA: Dict[str, Dict[str, Any]] = {
     # data
     "load_hypergraph": {"writes_session": True, "requires_hypergraph": False},
@@ -70,7 +70,7 @@ _EXECUTION_METADATA: Dict[str, Dict[str, Any]] = {
 
 
 def get_tool_execution_metadata(name: str) -> Dict[str, Any]:
-    """返回工具的资源声明；未分类的工具按屏障执行。"""
+    """Return the tool's resource declaration; unclassified tools execute behind a barrier."""
     meta = _EXECUTION_METADATA.get(name)
     if meta is None:
         return {
@@ -100,7 +100,7 @@ def is_compute_tool(name: str) -> bool:
 
 
 def validate_catalog() -> List[str]:
-    """校验 catalog 与 compute 的注册一致性，返回问题列表。"""
+    """Validate registration consistency between catalog and compute; return a list of problems."""
     problems: List[str] = []
     for name in tool_names():
         if name in ENGINE_MANAGED_TOOLS:
@@ -116,7 +116,7 @@ def validate_catalog() -> List[str]:
 def dispatch_compute(
     tool_name: str, hypergraph: Optional[HyperGraphData], arguments: Optional[dict] = None
 ) -> Dict[str, Any]:
-    """执行一个纯计算类工具。"""
+    """Execute a pure-computation tool."""
     method = TOOL_METHODS.get(tool_name)
     if method is None:
         return {
@@ -125,5 +125,5 @@ def dispatch_compute(
         }
     try:
         return method(hypergraph, arguments or {})
-    except Exception as exc:  # noqa: BLE001 - 统一转成结构化错误返回给 LLM
+    except Exception as exc:  # noqa: BLE001 - uniformly convert errors into structured errors returned to the LLM
         return {"success": False, "error": f"{tool_name} 执行失败: {exc}"}

@@ -1,8 +1,8 @@
-"""HyperGraphData IO 层：支持 .npz 与 .json 持久化。
+"""HyperGraphData IO layer: supports .npz and .json persistence.
 
-JSON 采用 ``hypergraph_data.v1`` schema（对齐 iGraph 的 graph_data.v1），
-字段与 HyperGraphData 构造参数一一对应；NPZ 则把大数组按 numpy 原生格式
-存储，适合特征矩阵 / 掩码等体量较大的数据。
+JSON uses the ``hypergraph_data.v1`` schema (aligned with iGraph's graph_data.v1),
+with fields matching HyperGraphData constructor parameters one-to-one; NPZ stores large arrays in numpy's native format,
+suitable for large data such as feature matrices and masks.
 """
 
 from __future__ import annotations
@@ -20,12 +20,12 @@ SCHEMA = "hypergraph_data.v1"
 
 
 # ----------------------------------------------------------------------
-# 统一入口
+# Unified entry points
 # ----------------------------------------------------------------------
 
 
 def save_hypergraph_data(hypergraph: "HyperGraphData", path: str) -> None:
-    """按后缀保存 HyperGraphData（.json -> JSON，其它 -> npz）。"""
+    """Save HyperGraphData by suffix (.json -> JSON, anything else -> npz)."""
     if os.path.splitext(path)[1].lower() == ".json":
         save_hypergraph_json(hypergraph, path)
         return
@@ -33,7 +33,7 @@ def save_hypergraph_data(hypergraph: "HyperGraphData", path: str) -> None:
 
 
 def load_hypergraph_data(path: str, cls: type["HyperGraphData"]) -> "HyperGraphData":
-    """按后缀加载 HyperGraphData。"""
+    """Load HyperGraphData by suffix."""
     if os.path.splitext(path)[1].lower() == ".json":
         return load_hypergraph_json(path, cls)
     return load_hypergraph_npz(path, cls)
@@ -247,7 +247,7 @@ def load_hypergraph_json(path: str, cls: type["HyperGraphData"]) -> "HyperGraphD
 
 
 # ----------------------------------------------------------------------
-# 内部辅助
+# Internal helpers
 # ----------------------------------------------------------------------
 
 

@@ -1,11 +1,11 @@
-"""MCP 服务入口（stdio 传输）。
+"""MCP service entry point (stdio transport).
 
-运行：
+Run:
     python -m mcp_service
 
-该进程通过 stdio 与 MCP 客户端（如 IDE / Agent 运行时）通信，把所有工具调用
-转发到已启动的 HyperEngine HTTP 服务（默认 http://127.0.0.1:21121）。
-请先用 ``python -m hyper_engine api`` 启动引擎。
+This process communicates with MCP clients (such as IDEs or Agent runtimes) over stdio and forwards all tool calls
+to a running HyperEngine HTTP service (default http://127.0.0.1:21121).
+Start the engine first with ``python -m hyper_engine api``.
 """
 
 from __future__ import annotations

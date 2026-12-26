@@ -1,6 +1,6 @@
-"""Hyper Engine HTTP 服务入口。
+"""Hyper Engine HTTP service entry point.
 
-推荐运行方式：``python -m hyper_engine api``
+Recommended way to run: ``python -m hyper_engine api``
 """
 
 from __future__ import annotations

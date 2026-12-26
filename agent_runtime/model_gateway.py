@@ -1,8 +1,8 @@
-"""模型网关：OpenAI 兼容 Chat Completions 的最小封装。
+"""Model gateway: a minimal wrapper around the OpenAI-compatible Chat Completions API.
 
-职责单一——把归一化后的 messages（+可选 tools）发出去，并把响应归一化成
-``ModelReply``（content + 规范化 tool_calls）。不掺任何业务/工具逻辑，
-便于在无真实 provider 时用假网关替换做单测。
+Single responsibility—send the normalized messages (+ optional tools) and normalize the response into
+``ModelReply`` (content + normalized tool_calls). No business or tool logic is mixed in,
+making it easy to substitute a fake gateway for unit tests when no real provider is available.
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ def _parse_arguments(raw: Any) -> Dict[str, Any]:
 
 
 class ModelGateway:
-    """OpenAI 兼容网关。客户端惰性创建，无凭据时给出清晰报错。"""
+    """OpenAI-compatible gateway. The client is created lazily, with a clear error when credentials are missing."""
 
     def __init__(
         self,
@@ -56,7 +56,7 @@ class ModelGateway:
         self.timeout = timeout
         self._client = None
 
-    # ── 生命周期 ────────────────────────────────────────────────────
+    # ── Lifecycle ───────────────────────────────────────────────────
 
     def _get_client(self):
         if self._client is None:
@@ -79,10 +79,10 @@ class ModelGateway:
 
     @property
     def configured(self) -> bool:
-        """是否具备可用配置（至少指定了模型与接口地址）。"""
+        """Whether usable configuration is present (at least a model and endpoint URL are specified)."""
         return bool(self.model and self.base_url)
 
-    # ── 调用 ────────────────────────────────────────────────────────
+    # ── Invocation ──────────────────────────────────────────────────
 
     async def complete(
         self,

@@ -1,4 +1,4 @@
-"""hyper_ml 对外请求模型（Pydantic v2）。"""
+"""Public request models for hyper_ml (Pydantic v2)."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 
 
 class TrainRequest(BaseModel):
-    """节点分类训练请求。"""
+    """Node classification training request."""
 
     model: str = Field(default="hgnn", description="超图卷积模型: hgnn|hgcn|hnhn|unignn")
     hidden: int = Field(default=16, ge=1, le=512, description="隐层维度")
@@ -25,7 +25,7 @@ class TrainRequest(BaseModel):
 
 
 class InferRequest(BaseModel):
-    """节点分类推理请求。"""
+    """Node classification inference request."""
 
     model_id: str = Field(description="已保存的模型标识")
     top_k: int = Field(default=20, ge=1, le=200, description="高置信度预测预览条数")

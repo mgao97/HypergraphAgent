@@ -1,13 +1,13 @@
-"""hyper_ml 编排层。
+"""hyper_ml orchestration layer.
 
-对外暴露三个能力，供引擎服务层调用（HTTP / MCP / Agent 共用）：
+Exposes three capabilities to the engine service layer (shared by HTTP / MCP / Agent):
 
-- ``HyperGraphMLModule.train``  ：训练节点分类模型并（可选）落盘；
-- ``HyperGraphMLModule.infer``  ：加载模型工件对当前超图推理；
-- ``list_models`` / ``delete_model``：模型工件管理。
+- ``HyperGraphMLModule.train``  : train a node classification model and optionally save it to disk;
+- ``HyperGraphMLModule.infer``  : load a model artifact and run inference on the current hypergraph;
+- ``list_models`` / ``delete_model``: model artifact management.
 
-长耗时的 train 在第 3 层（service）里被包成异步作业，本模块只提供
-同步实现与进度回调，保持职责单一、便于独立测试。
+The long-running train operation is wrapped as an async job in layer 3 (service); this module only provides
+a synchronous implementation and a progress callback, keeping responsibilities focused for independent testing.
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ class HyperGraphMLModule:
     def __init__(self) -> None:
         pass
 
-    # ── 训练 ────────────────────────────────────────────────────────
+    # ── Training ────────────────────────────────────────────────────
 
     def train(
         self,
@@ -104,7 +104,7 @@ class HyperGraphMLModule:
             progress({"progress": 1.0, "message": f"训练完成 model_id={model_id} saved={saved}"})
         return summary
 
-    # ── 推理 ────────────────────────────────────────────────────────
+    # ── Inference ───────────────────────────────────────────────────
 
     def infer(self, user_id: str, hg: HyperGraphData, request: dict) -> Dict[str, object]:
         req = dict(request or {})
@@ -123,10 +123,10 @@ class HyperGraphMLModule:
                 top_k=int(req.get("top_k", 20)),
                 include_embeddings=bool(req.get("include_embeddings", False)),
             )
-        except Exception as exc:  # noqa: BLE001 - 统一转结构化错误
+        except Exception as exc:  # noqa: BLE001 - convert all errors to structured errors
             return {"success": False, "error": f"推理失败: {exc}"}
 
-    # ── 工件管理 ────────────────────────────────────────────────────
+    # ── Artifact management ─────────────────────────────────────────
 
     @staticmethod
     def list_models(user_id: str) -> Dict[str, object]:

@@ -1,10 +1,10 @@
-"""工具桥：把 HyperEngine 的 tool catalog（SSOT）暴露给 Agent，并转发执行。
+"""Tool bridge: exposes HyperEngine's tool catalog (SSOT) to the Agent and forwards execution.
 
-- **单一真相源**：工具清单来自 ``hyper_engine.tool_catalog``，本模块不硬编码任何工具；
-- **两种暴露**：``openai_tools()`` 供 native function calling，
-  ``catalog_text()`` 供 text 模式的系统提示词；
-- **纯转发**：执行只经 ``EngineClient`` 打到引擎 HTTP API，与 MCP/直连 HTTP
-  行为完全一致（同一套 service 逻辑）。
+- **Single source of truth**: the tool list comes from ``hyper_engine.tool_catalog``; this module hardcodes no tools;
+- **Two exposures**: ``openai_tools()`` for native function calling,
+  ``catalog_text()`` for the system prompt in text mode;
+- **Pure forwarding**: execution goes only through ``EngineClient`` to the engine HTTP API, behaving exactly like MCP/direct HTTP
+  (the same service logic).
 """
 
 from __future__ import annotations
@@ -15,12 +15,12 @@ from typing import Any, Dict, List, Optional
 from hyper_engine.tool_catalog import get_tools
 from mcp_service.client import EngineClient
 
-# 回灌给模型的结果长度上限，避免单条工具输出撑爆上下文。
+# Maximum length of a result fed back to the model, to keep a single tool output from overflowing the context.
 _MAX_RESULT_CHARS = 8000
 
 
 def _normalize_schema(schema: dict) -> dict:
-    """补齐 function calling 通常要求的字段（每个参数需有 type）。"""
+    """Fill in the fields usually required by function calling (each parameter needs a type)."""
     out = dict(schema or {})
     out.setdefault("type", "object")
     props = out.get("properties") or {}
@@ -45,7 +45,7 @@ def stringify_result(result: Any, *, limit: int = _MAX_RESULT_CHARS) -> str:
 
 
 class ToolBridge:
-    """持有引擎客户端与人/会话身份，向上提供工具声明与执行。"""
+    """Holds the engine client and the user/session identity, and provides tool declarations and execution to upper layers."""
 
     def __init__(
         self,
@@ -56,7 +56,7 @@ class ToolBridge:
         self.client = client or EngineClient()
         self.session_id = session_id or self.client.session_id
 
-    # ── 工具声明 ────────────────────────────────────────────────────
+    # ── Tool declarations ───────────────────────────────────────────
 
     def tool_specs(self) -> List[dict]:
         return get_tools()
@@ -75,7 +75,7 @@ class ToolBridge:
         ]
 
     def catalog_text(self) -> str:
-        """面向 text 模式的紧凑工具目录。"""
+        """Compact tool catalog for text mode."""
         lines: List[str] = []
         for spec in get_tools():
             schema = spec.get("inputSchema") or {}
@@ -89,15 +89,15 @@ class ToolBridge:
             lines.append(f"- {spec['name']}({signature})：{spec.get('description', '')}")
         return "\n".join(lines)
 
-    # ── 执行 ────────────────────────────────────────────────────────
+    # ── Execution ───────────────────────────────────────────────────
 
     async def execute(self, name: str, arguments: Dict[str, Any]) -> Dict[str, Any]:
-        """调用引擎工具；异步作业由 EngineClient 自动轮询到终态。"""
+        """Invoke an engine tool; asynchronous jobs are automatically polled to a terminal state by EngineClient."""
         try:
             result = await self.client.execute_tool(
                 name, arguments or {}, session_id=self.session_id
             )
-        except Exception as exc:  # noqa: BLE001 - 统一转结构化错误回灌给模型
+        except Exception as exc:  # noqa: BLE001 - normalize any error into a structured error fed back to the model
             return {"success": False, "error": f"工具 {name} 调用失败: {exc}"}
         if not isinstance(result, dict):
             return {"success": True, "result": result}

@@ -1,7 +1,7 @@
-"""Hyper Engine FastAPI app factory。
+"""Hyper Engine FastAPI app factory.
 
-路由只做参数解析与鉴权（此处为轻量用户头），业务逻辑全部委托给
-HyperEngineService，从而保证 HTTP / MCP 两条通道行为一致。
+Routes only handle parameter parsing and authentication (a lightweight user header here); all business
+logic is delegated to HyperEngineService, keeping HTTP and MCP behavior consistent.
 """
 
 from __future__ import annotations
@@ -44,9 +44,9 @@ def _extract_api_key(request: Request) -> str:
 
 
 def _install_api_key_auth(app: FastAPI, api_key: str) -> None:
-    """设置令牌后（HYPER_ENGINE_API_KEY），除豁免路径外所有请求都必须携带匹配令牌。
+    """Once a token is set (HYPER_ENGINE_API_KEY), all requests except exempt paths must carry a matching token.
 
-    留空则完全不校验，行为与本地开发一致。
+    Leave it empty to disable validation entirely, matching local development behavior.
     """
     if not api_key:
         return
@@ -75,7 +75,7 @@ class ToolInvokeReq(BaseModel):
 def create_app(service: Optional[HyperEngineService] = None) -> FastAPI:
     svc = service or HyperEngineService()
     app = FastAPI(title="HypergraphAgent Engine", version=__version__)
-    # 先装鉴权（内层）、后装 CORS（外层），使 401 响应也带上 CORS 头。
+    # Install auth first (inner layer), then CORS (outer layer), so 401 responses also carry CORS headers.
     _install_api_key_auth(app, engine_api_key())
     app.add_middleware(
         CORSMiddleware,
@@ -85,7 +85,7 @@ def create_app(service: Optional[HyperEngineService] = None) -> FastAPI:
     )
     app.state.service = svc
 
-    # ── 基础 ────────────────────────────────────────────────────────
+    # ── Basics ──────────────────────────────────────────────────────
 
     @app.get("/health")
     def health() -> dict:
@@ -95,13 +95,13 @@ def create_app(service: Optional[HyperEngineService] = None) -> FastAPI:
     def list_tools() -> dict:
         return svc.list_tools()
 
-    # ── 数据集 ──────────────────────────────────────────────────────
+    # ── Datasets ────────────────────────────────────────────────────
 
     @app.get("/datasets")
     def list_datasets(request: Request, scope: str = "all") -> dict:
         return svc.list_datasets(_get_user_id(request), scope)
 
-    # ── 会话 ────────────────────────────────────────────────────────
+    # ── Sessions ────────────────────────────────────────────────────
 
     @app.get("/sessions")
     def list_sessions(request: Request) -> dict:
@@ -117,7 +117,7 @@ def create_app(service: Optional[HyperEngineService] = None) -> FastAPI:
     def delete_session(session_id: str, request: Request) -> dict:
         return svc.delete_session(_get_user_id(request), session_id)
 
-    # ── 超图 ────────────────────────────────────────────────────────
+    # ── Hypergraph ──────────────────────────────────────────────────
 
     @app.post("/sessions/{session_id}/hypergraph/load_text")
     async def load_hypergraph_text(session_id: str, req: LoadHypergraphTextReq, request: Request) -> dict:
@@ -141,7 +141,7 @@ def create_app(service: Optional[HyperEngineService] = None) -> FastAPI:
         version = state.version if state else 0
         return svc.document(hg, session_id, version)
 
-    # ── 工具 ────────────────────────────────────────────────────────
+    # ── Tools ───────────────────────────────────────────────────────
 
     @app.post("/sessions/{session_id}/tools/{tool_name}")
     async def execute_tool(
@@ -152,7 +152,7 @@ def create_app(service: Optional[HyperEngineService] = None) -> FastAPI:
             return {"success": False, "error": "arguments 必须为对象"}
         return await svc.execute_tool(_get_user_id(request), session_id, tool_name, arguments)
 
-    # ── 异步作业 ────────────────────────────────────────────────────
+    # ── Async jobs ──────────────────────────────────────────────────
 
     @app.get("/sessions/{session_id}/jobs/{job_id}")
     def job_status(session_id: str, job_id: str, request: Request) -> dict:

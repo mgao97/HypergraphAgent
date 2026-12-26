@@ -1,9 +1,9 @@
-"""存储后端抽象。
+"""Storage backend abstraction.
 
-会话当前超图的持久化契约。实现需满足：
-- 以 session_id 为键；
-- save(session_id, None) 表示清除该会话快照；
-- 所有方法均异步，便于将来接入远端图库。
+Persistence contract for the current hypergraph of a session. Implementations must:
+- use session_id as the key;
+- save(session_id, None) clears that session's snapshot;
+- all methods are asynchronous to ease future integration with remote graph databases.
 """
 
 from __future__ import annotations

@@ -1,18 +1,34 @@
-"""HypergraphAgent 命令行入口。
+"""HypergraphAgent command-line entry point.
 
-用法：
-    python -m hyper_engine api            # 启动 HTTP 引擎服务
-    python -m hyper_engine mcp            # 启动 MCP 服务（stdio 传输）
-    python -m hyper_engine agent [参数...] # 启动 Agent Runtime（透传给 agent_runtime）
+Usage:
+    python -m hyper_engine api            # Start the HTTP engine service
+    python -m hyper_engine mcp            # Start the MCP service (stdio transport)
+    python -m hyper_engine agent [args...] # Start the Agent Runtime (pass through to agent_runtime)
+    python -m hyper_engine init [--force] # Create a starter .env in the current directory
+    python -m hyper_engine demo           # Run the no-LLM end-to-end demo
 """
 
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 
 
 def _usage() -> None:
     print(__doc__)
+
+
+def _init_env(args: list[str]) -> int:
+    """Create a starter .env file in the current working directory."""
+    from hyper_engine.env_template import DEFAULT_ENV_TEMPLATE
+
+    target = Path.cwd() / ".env"
+    if target.exists() and "--force" not in args:
+        print(f"{target} already exists. Edit it, or rerun with --force to overwrite it.")
+        return 1
+    target.write_text(DEFAULT_ENV_TEMPLATE, encoding="utf-8")
+    print(f"Created {target}. Edit HYPER_LLM_* to configure your model gateway.")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -36,6 +52,12 @@ def main(argv: list[str] | None = None) -> int:
         from agent_runtime.__main__ import main as run_agent
 
         return run_agent(args[1:])
+    if command == "init":
+        return _init_env(args[1:])
+    if command == "demo":
+        from agent_runtime.demo import main as run_demo
+
+        return run_demo()
 
     _usage()
     return 2

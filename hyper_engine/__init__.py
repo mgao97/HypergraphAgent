@@ -1,11 +1,11 @@
-"""HypergraphAgent Graph Engine: 超图数据领域模块。
+"""HypergraphAgent Graph Engine: hypergraph data domain module.
 
-对外暴露三块能力（均为惰性导入，避免包初始化时加载重依赖）：
-- 超图数据容器与存储：HyperGraphData / hypergraph_io / storage
-- 超图经典算法：HyperCompute
-- 超图机器学习：hyper_ml.HyperGraphMLModule
+Exposes three capabilities (all lazily imported to avoid loading heavy dependencies during package initialization):
+- Hypergraph data containers and storage: HyperGraphData / hypergraph_io / storage
+- Classic hypergraph algorithms: HyperCompute
+- Hypergraph machine learning: hyper_ml.HyperGraphMLModule
 
-本模块只负责"数据 + 计算 + 工具"，不依赖 Agent Runtime 或 Backend。
+This module is responsible only for "data + computation + tools" and does not depend on the Agent Runtime or Backend.
 """
 
 from __future__ import annotations

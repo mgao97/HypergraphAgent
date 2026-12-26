@@ -1,4 +1,4 @@
-"""测试隔离：把持久化数据重定向到临时目录，避免污染仓库内的 data/。"""
+"""Test isolation: redirect persisted data to a temporary directory to avoid polluting the repository's data/."""
 
 from __future__ import annotations
 

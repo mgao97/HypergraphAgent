@@ -1,9 +1,9 @@
-"""轻量会话记忆（短期）。
+"""Lightweight conversational memory (short-term).
 
-只做一件事：维护当前会话的消息序列，供 Agent 每轮拼接上下文。
-- 内存优先：默认纯内存，进程退出即消失；
-- 可选落盘：给出 ``path`` 时读写单个 JSON 文件，跨进程恢复会话；
-- 窗口裁剪：超过 ``max_messages`` 时丢弃最旧的消息（保留 system 提示由 Agent 侧处理）。
+It does one thing only: maintain the message sequence of the current session so the Agent can assemble context on each turn.
+- In-memory first: purely in-memory by default, lost when the process exits;
+- Optional persistence: when ``path`` is given, read and write a single JSON file to restore the session across processes;
+- Window trimming: when ``max_messages`` is exceeded, discard the oldest messages (keeping the system prompt is handled by the Agent side).
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ class ConversationMemory:
         self.max_messages = max(2, int(max_messages))
         self._messages: List[dict] = []
 
-    # ── 读写 ────────────────────────────────────────────────────────
+    # ── Read/write ──────────────────────────────────────────────────
 
     def add(self, role: str, content: str, **extra: Any) -> dict:
         message: Dict[str, Any] = {"role": role, "content": content}
@@ -45,7 +45,7 @@ class ConversationMemory:
             overflow = len(self._messages) - self.max_messages
             self._messages = self._messages[overflow:]
 
-    # ── 持久化（可选）───────────────────────────────────────────────
+    # ── Persistence (optional)───────────────────────────────────────
 
     def save(self) -> None:
         if not self.path:

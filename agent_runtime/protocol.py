@@ -1,13 +1,13 @@
-"""文本协议解析（text 模式）。
+"""Text protocol parsing (text mode).
 
-把模型输出的自由文本解析为结构化动作：
+Parse the free-form text emitted by the model into structured actions:
 
     <think>...</think>
-    <tool_call>{"name": ..., "arguments": {...}}</tool_call>   # 可多个
+    <tool_call>{"name": ..., "arguments": {...}}</tool_call>   # multiple allowed
     <answer>...</answer>
 
-对齐 iGraph 的文本协议驱动思路：解析结果只描述"模型想做什么"，
-真正的工具执行与循环控制交给 agent 层，保持解析器纯粹、可单测。
+Aligned with iGraph's text-protocol-driven approach: the parse result only describes "what the model wants to do";
+actual tool execution and loop control are left to the agent layer, keeping the parser pure and unit-testable.
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ def _strip(text: str) -> str:
 
 
 def _parse_tool_call_payload(payload: str) -> List[Dict[str, Any]]:
-    """把单个 <tool_call> 内容解析成 0/1/多条规范化调用。"""
+    """Parse the contents of a single <tool_call> into zero, one, or more normalized calls."""
     text = _strip(payload)
     if not text:
         return []
@@ -65,7 +65,7 @@ def _normalize_calls(data: Any) -> List[Dict[str, Any]]:
 
 
 def parse_model_output(text: str) -> Dict[str, Any]:
-    """解析模型文本，返回 {think, tool_calls, final_answer, parse_error}。"""
+    """Parse model text and return {think, tool_calls, final_answer, parse_error}."""
     raw = str(text or "")
     think_match = _THINK_RE.search(raw)
     think = _strip(think_match.group(1)) if think_match else ""
@@ -88,7 +88,7 @@ def parse_model_output(text: str) -> Dict[str, Any]:
 
     parse_error = ""
     if not tool_calls and not final_answer:
-        # 未使用协议标签：把整段文本当作答案（宽松降级）
+        # Protocol tags not used: treat the entire text as the answer (lenient fallback)
         final_answer = _strip(raw)
         if not final_answer:
             parse_error = "模型输出为空"
@@ -101,7 +101,7 @@ def parse_model_output(text: str) -> Dict[str, Any]:
 
 
 def format_observation(name: str, result: Any) -> str:
-    """把工具结果格式化为回灌模型的可读观察文本。"""
+    """Format a tool result as readable observation text fed back to the model."""
     if isinstance(result, (dict, list)):
         text = json.dumps(result, ensure_ascii=False, default=str)
     else:

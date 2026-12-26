@@ -1,14 +1,14 @@
-"""超图卷积算子（numpy / scipy 实现，无重依赖）。
+"""Hypergraph convolution operators (numpy / scipy implementation, no heavy dependencies).
 
-关联矩阵 H [N, M]，超边权重 w [M]：
+Incidence matrix H [N, M], hyperedge weights w [M]:
 
-- HGNN  : Theta = Dv^{-1/2} H W De^{-1} H^T Dv^{-1/2}   对称归一化谱卷积
-- HyperGCN: Theta = Dv^{-1} H W De^{-1} H^T              随机游走式归一化
-- HNHN  : 两段式 节点<->超边 传播，中间插入非线性
-- UniGNN: 团展开后的 GCN 式传播（A = H W H^T 去自环 + 自环）
+- HGNN  : Theta = Dv^{-1/2} H W De^{-1} H^T Dv^{-1/2}   symmetrically normalized spectral convolution
+- HyperGCN: Theta = Dv^{-1} H W De^{-1} H^T              random-walk-style normalization
+- HNHN  : two-stage node<->hyperedge propagation with a nonlinearity inserted in between
+- UniGNN: GCN-style propagation after clique expansion (A = H W H^T; self-loops removed, then added back)
 
-统一出口 ``hypergraph_conv``：给定节点特征矩阵 X [N, F]，返回 K 层传播后的
-节点嵌入 [N, F]。
+Unified entry point ``hypergraph_conv``: given a node feature matrix X [N, F], return the node
+embeddings [N, F] after K propagation layers.
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ MODELS = ("hgnn", "hgcn", "hnhn", "unignn")
 
 
 def _sym_normalize(H: sp.csr_matrix, weights: Optional[np.ndarray]):
-    """返回对称归一化后的 (Dv^{-1/2}, De^{-1}, W)。"""
+    """Return the symmetrically normalized matrices (Dv^{-1/2}, De^{-1}, W)."""
     n, m = H.shape
     W = sp.diags(weights) if weights is not None else sp.identity(m, format="csr")
     dv = np.asarray(H @ (weights if weights is not None else np.ones(m))).ravel()
@@ -37,7 +37,7 @@ def _sym_normalize(H: sp.csr_matrix, weights: Optional[np.ndarray]):
 
 
 def hypergraph_operator(H: sp.csr_matrix, weights: Optional[np.ndarray], model: str):
-    """构造对称/随机游走归一化算子 Theta [N, N]。"""
+    """Construct the symmetric/random-walk normalized operator Theta [N, N]."""
     model = model.lower()
     if model == "hnhn":
         raise ValueError("hnhn 为两段式传播，请使用 hypergraph_conv(model='hnhn')")
@@ -50,7 +50,7 @@ def hypergraph_operator(H: sp.csr_matrix, weights: Optional[np.ndarray], model: 
         inv_dv = np.where(dv > 0, 1.0 / np.maximum(dv, 1e-12), 0.0)
         Theta = sp.diags(inv_dv) @ H @ W @ De @ H.T
     elif model == "unignn":
-        # 团展开 + GCN 归一化：A = H W H^T（去自环后加自环）
+        # Clique expansion + GCN normalization: A = H W H^T (remove self-loops, then add self-loops)
         A = (H @ W @ H.T).tocoo()
         off = A.row != A.col
         A = sp.csr_matrix((A.data[off], (A.row[off], A.col[off])), shape=A.shape)
@@ -69,7 +69,7 @@ def _propagate_step(X: np.ndarray, Theta) -> np.ndarray:
 
 
 def _hnhn_step(X: np.ndarray, H: sp.csr_matrix, weights, nonlinearity) -> np.ndarray:
-    """HNHN 两段式：node -> hyperedge -> node，中间与末尾各一次非线性。"""
+    """Two-stage HNHN: node -> hyperedge -> node, with one nonlinearity in between and one at the end."""
     n, m = H.shape
     w = weights if weights is not None else np.ones(m)
     dv = np.asarray(H @ w).ravel()
@@ -93,7 +93,7 @@ def hypergraph_conv(
     model: str = "hgnn",
     layers: int = 2,
 ) -> np.ndarray:
-    """K 层超图卷积，返回节点嵌入。"""
+    """K-layer hypergraph convolution; return node embeddings."""
     model = (model or "hgnn").lower()
     if model not in MODELS:
         raise ValueError(f"未知模型: {model}（可选: {', '.join(MODELS)}）")

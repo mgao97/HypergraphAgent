@@ -14,14 +14,19 @@ _ENV_LOADED = False
 
 
 def load_environment() -> None:
-    """Load .env on demand (without overriding existing environment variables)."""
+    """Load .env from the current working directory or an ancestor without overriding existing variables."""
     global _ENV_LOADED
     if _ENV_LOADED:
         return
     try:
-        from dotenv import load_dotenv
+        from dotenv import find_dotenv, load_dotenv
 
-        load_dotenv(override=False)
+        # Resolve relative to the caller's working directory rather than the
+        # installed package location. This keeps the same .env workflow for
+        # editable installs and for a plain pip-installed wheel.
+        env_file = find_dotenv(usecwd=True)
+        if env_file:
+            load_dotenv(env_file, override=False)
     except Exception:  # pragma: no cover - silently degrade when dotenv is missing
         pass
     _ENV_LOADED = True

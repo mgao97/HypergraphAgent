@@ -26,8 +26,8 @@ The current release includes ready-to-run paths for **Structure Analysis**, **Hy
 
 ## 🔥 News
 
-- **[2026/12/14]** The first release of **HypergraphAgent**  brought a local-first hypergraph engine, HGNN family models, and HTTP / MCP / Agent tool layers together in one package. See the [CHANGELOG.md]().
-- **Technical report:** Explore the agent workflow, system design, and hypergraph tools in the bilingual [docs site](docs-site/) (`cd docs-site && npm run build && npm run dev`).
+- **[2026/12/14]** The first release of **HypergraphAgent**  brought a local-first hypergraph engine, HGNN family models, and HTTP / MCP / Agent tool layers together in one package.
+- **Technical report:** Explore the agent workflow, system design, and hypergraph tools in the [Docs.](docs-site/) (`cd docs-site && npm run build && npm run dev`).
 
 ## 💡 What is HypergraphAgent?
 

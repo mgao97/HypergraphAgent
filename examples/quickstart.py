@@ -1,30 +1,23 @@
-"""Quick start: run the HypergraphAgent end to end.
+"""HypergraphAgent quickstart (source checkout).
 
-Purpose
--------
-A copy-and-run entry point for people new to this project:
-    1) Check whether the engine is online
-    2) Load a built-in dataset and inspect the hypergraph size (nodes / hyperedges / edge-size distribution)
-    3) Run one classic algorithm (node degree) and one hypergraph-native algorithm (PageRank)
-    4) Ask the engine to train an HGNN node classification model
+Load a built-in hypergraph, print its summary and top-degree nodes, train an HGNN and run inference.
+No LLM is involved.
 
-Prerequisite
-------------
-Start the engine first in another terminal (from the repository root):
+For the pip-only path (no source tree), prefer the packaged demo instead:
+    python -m hyper_engine demo
 
-    python -m hyper_engine api
+Usage from a repo checkout (one terminal; engine in the background):
 
-Then run this script:
+    # optional: create .env so HYPER_ENGINE_* / HYPER_ENGINE_URL are picked up automatically
+    python -m hyper_engine init
 
+    # start the engine in the background (Linux / macOS / WSL)
+    python -m hyper_engine api >engine.log 2>&1 &
+    # Windows PowerShell: Start-Process ... -m hyper_engine api  (see README Get started)
+
+    # wait until healthy, then run this script
+    curl -fsS http://127.0.0.1:21121/health
     python examples/quickstart.py
-
-If the engine is at a different address:
-
-    HYPER_ENGINE_URL=http://127.0.0.1:21221 python examples/quickstart.py
-
-If the engine has authentication enabled (HYPER_ENGINE_API_KEY is non-empty), pass the same token:
-
-    HYPER_ENGINE_API_KEY=<token> python examples/quickstart.py
 """
 
 from __future__ import annotations
@@ -35,67 +28,45 @@ import os
 import sys
 from pathlib import Path
 
-# Support running either directly from the repository (prefer local source)
-# or after installing with pip.
-_REPO_ROOT = Path(__file__).resolve().parents[1]
-if (_REPO_ROOT / "hyper_engine").is_dir():
-    sys.path.insert(0, str(_REPO_ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from mcp_service.client import EngineClient  # noqa: E402
 
 
-def show(title: str, payload: dict, keys: list[str] | None = None) -> None:
-    print(f"\n> {title}")
-    if keys:
-        payload = {k: payload.get(k) for k in keys}
-    print(json.dumps(payload, ensure_ascii=False, indent=2, default=str)[:1200])
+def show(label: str, payload: dict) -> None:
+    print(f"\n{label}")
+    print(json.dumps(payload, ensure_ascii=False, indent=2, default=str))
 
 
 async def main() -> int:
     base_url = os.getenv("HYPER_ENGINE_URL", "http://127.0.0.1:21121")
     client = EngineClient(base_url, user_id="quickstart", session_id="quickstart")
-
     try:
-        # 1) Check whether the engine is online
         try:
             health = await client.health()
         except Exception as exc:  # noqa: BLE001
-            print(f"[ERROR] Cannot connect to engine {base_url}: {exc}")
-            print("        Start it first in another terminal: python -m hyper_engine api")
+            print(f"Cannot reach the engine at {base_url}: {exc}")
+            print("Start it first: python -m hyper_engine api")
+            print("Or use the packaged demo: python -m hyper_engine demo")
             return 1
-        print(f"Engine {base_url} status: {health.get('status', 'unknown')}")
 
-        # 2) Load a built-in dataset and inspect its size
-        available = await client.execute_tool("list_builtin_datasets", {})
-        show("Available built-in datasets", available, ["datasets"])
+        print(f"Engine: {base_url} ({health.get('status')})")
 
-        await client.execute_tool(
-            "load_dataset", {"dataset_id": "hypergraph-small", "scope": "global"}
-        )
-        info = await client.execute_tool("get_hypergraph_info", {})
-        show(
-            "Hypergraph scale",
-            info,
-            ["name", "num_nodes", "num_hyperedges", "num_incidences", "density"],
-        )
+        show("load hypergraph-small", await client.execute_tool(
+            "load_dataset", {"dataset_id": "hypergraph-small", "scope": "global"}))
+        show("hypergraph info", await client.execute_tool("get_hypergraph_info", {}))
+        show("top nodes by degree", await client.execute_tool(
+            "compute_node_degrees", {"top_k": 5}))
 
-        # 3) One classic algorithm + one hypergraph-native algorithm
-        degrees = await client.execute_tool("compute_node_degrees", {"top_k": 5})
-        show("Top 5 nodes by degree", degrees)
-
-        pagerank = await client.execute_tool("compute_hypergraph_pagerank", {"top_k": 5})
-        show("Hypergraph PageRank Top 5", pagerank)
-
-        # 4) Final end-to-end step: train an HGNN through the engine
-        # (EngineClient automatically polls the async job until it reaches a terminal state)
-        print("\n> Training a hypergraph neural network (hgnn, 20 epochs)...")
         trained = await client.execute_tool(
-            "train_hypergraph_model", {"model": "hgnn", "epochs": 20, "hidden": 16}
-        )
+            "train_hypergraph_model", {"model": "hgnn", "epochs": 20, "hidden": 16})
         summary = trained.get("result") or {}
-        show("Training result", summary, ["model_id", "saved", "metrics", "best_epoch"])
+        show("training result", {k: summary.get(k) for k in ("model_id", "saved", "metrics", "best_epoch")})
 
-        print("\nDone: the engine is available, data can be loaded, centrality can be computed, and the HGNN has been trained.")
+        model_id = summary.get("model_id")
+        if model_id:
+            show("inference", await client.execute_tool(
+                "infer_hypergraph_model", {"model_id": model_id, "top_k": 5}))
         return 0
     finally:
         await client.aclose()

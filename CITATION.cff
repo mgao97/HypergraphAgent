@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "HypergraphAgent"
+abstract: "A lightweight, local-first hypergraph agent engineering skeleton: hypergraph engine, HGNN family, and HTTP / MCP / Agent tool layers."
+authors:
+  - name: "mgao97"
+    email: "2952806884@qq.com"
+version: 0.1.0
+date-released: 2026-12-14
+license: MIT
+repository-code: "https://github.com/mgao97/HypergraphAgent"
+keywords:
+  - hypergraph
+  - graph neural networks
+  - agent
+  - MCP

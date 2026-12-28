@@ -948,9 +948,27 @@
         },
         "blocks": [
           {
+            "type": "paragraph",
+            "text": {
+              "zh": "推荐先用 python -m hyper_engine init 生成当前目录的 .env，并填写 HYPER_LLM_*（以及按需的 HYPER_ENGINE_*）。引擎、demo 与 Agent 会自动读取该 .env，一般不必再手动 export。",
+              "en": "Prefer python -m hyper_engine init to create a .env in the current directory, then set HYPER_LLM_* (and HYPER_ENGINE_* as needed). The engine, demo, and Agent load that .env automatically—manual export is usually unnecessary."
+            }
+          },
+          {
             "type": "code",
             "language": "bash",
-            "code": "export HYPER_LLM_BASE_URL=http://127.0.0.1:8000/v1\nexport HYPER_LLM_API_KEY=sk-local\nexport HYPER_LLM_MODEL=qwen2.5-7b-instruct\nexport HYPER_ENGINE_URL=http://127.0.0.1:21121\n\npython -m agent_runtime \"Load the built-in dataset hypergraph-small and describe its communities\"\npython -m agent_runtime\npython -m agent_runtime --mode text \"…\""
+            "code": "# After .env is configured and the engine is running:\npython -m agent_runtime \"Load hypergraph-small and describe its communities\"\npython -m agent_runtime\npython -m agent_runtime --mode text \"…\""
+          },
+          {
+            "type": "note",
+            "title": {
+              "zh": "可选：临时 export",
+              "en": "Optional: temporary export"
+            },
+            "text": {
+              "zh": "没有 .env 时，也可在当前 shell 临时设置：export HYPER_LLM_BASE_URL=…、HYPER_LLM_API_KEY=…、HYPER_LLM_MODEL=…、HYPER_ENGINE_URL=http://127.0.0.1:21121。完整 pip 快速开始见 Quickstart。",
+              "en": "Without a .env, you can temporarily set HYPER_LLM_BASE_URL, HYPER_LLM_API_KEY, HYPER_LLM_MODEL, and HYPER_ENGINE_URL=http://127.0.0.1:21121 in the current shell. See Quickstart for the full pip path."
+            }
           }
         ]
       },
@@ -2352,11 +2370,21 @@
         },
         "blocks": [
           {
-            "type": "paragraph",
-            "text": {
-              "zh": "仓库根目录的 .env.example 可作为本地配置模板；按上表设置引擎、模型网关与 MCP 相关变量即可。",
-              "en": "Use .env.example at the repository root as a local template; set the engine, model-gateway, and MCP variables from the tables above."
-            }
+            "type": "list",
+            "items": [
+              {
+                "zh": "pip / 本机快速开始：在工作目录执行 python -m hyper_engine init，生成起始 .env，再按上表填写 HYPER_LLM_* 与引擎相关变量。引擎、demo 与 Agent 会自动读取当前目录或最近上级目录中的 .env。",
+                "en": "pip / local quick start: run python -m hyper_engine init in your working directory to create a starter .env, then fill HYPER_LLM_* and engine variables from the tables above. The engine, demo, and Agent load .env from the current directory or its closest parent."
+              },
+              {
+                "zh": "源码开发：也可对照仓库根目录的 .env.example（以及 deploy/.env.example）手工复制为 .env。",
+                "en": "From a source checkout: you can also copy .env.example at the repository root (and deploy/.env.example) into a local .env by hand."
+              },
+              {
+                "zh": "不要把含密钥的 .env 提交到 Git。",
+                "en": "Do not commit a .env that contains secrets."
+              }
+            ]
           }
         ]
       }
@@ -2711,6 +2739,32 @@
       "en": "Version notes for this documentation site."
     },
     "sections": [
+      {
+        "id": "2026-12-28",
+        "title": {
+          "zh": "2026-12-28",
+          "en": "2026-12-28"
+        },
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              {
+                "zh": "Quickstart 改为 MultiOS pip 流程：venv、hyper_engine init / .env 自动加载、单终端后台启动引擎、包内 hyper_engine demo；含 Windows PowerShell。",
+                "en": "Quickstart now follows the MultiOS pip path: venv, hyper_engine init / automatic .env loading, one-terminal background engine, and packaged hyper_engine demo—including Windows PowerShell."
+              },
+              {
+                "zh": "Agent runtime 与 Configuration 页改为优先 .env（init），export 仅作可选说明。",
+                "en": "Agent runtime and Configuration pages now prefer .env via init; export is documented as optional."
+              },
+              {
+                "zh": "文档站发布到 Cloudflare Workers：https://hyperagent-docs.hyperagentdocs.workers.dev",
+                "en": "Docs site published on Cloudflare Workers: https://hyperagent-docs.hyperagentdocs.workers.dev"
+              }
+            ]
+          }
+        ]
+      },
       {
         "id": "2026-12-23-thicken",
         "title": {

@@ -152,4 +152,5 @@ for (const file of ['site.css', 'site.js', 'theme.js', 'entry.js', 'cover.css', 
   await copyFile(join(root, 'assets', file), join(out, 'assets', file));
 }
 await save('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'none'\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/assets/*\n  Cache-Control: public, max-age=0, must-revalidate\n/search-index.json\n  Cache-Control: public, max-age=0, must-revalidate\n`);
+await save('.nojekyll', '');
 console.log(`Built ${pages.length * 2} documentation pages, 2 localized covers, root entry, Markdown exports, and search index.`);

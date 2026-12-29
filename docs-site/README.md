@@ -26,35 +26,22 @@ Open the [local docs cover](http://127.0.0.1:4173/) and select “Start reading�
 
 当前线上地址：
 
-https://hyperagent-docs.hyperagentdocs.workers.dev
+https://hypergraphagent.github.io
 
-```sh
-npx wrangler login
-npx wrangler whoami
-npm run deploy:check
-npm run deploy
-```
+只把构建结果 `dist/` 发布到组织仓库 [hypergraphagent/hypergraphagent.github.io](https://github.com/hypergraphagent/hypergraphagent.github.io) 的默认分支根目录。不要把整个 HypergraphAgent 源码仓库放进去。发布前设置 `SITE_URL`，让 sitemap 和 canonical 使用这个域名。`dist` 根目录需要有 `.nojekyll`，避免 GitHub Pages 的 Jekyll 忽略下划线资源。
 
-配置文件 `wrangler.jsonc` 的 `name` 为 `hyperagent-docs`，只发布 `dist`。登录需要 Cloudflare 账号授权，不要把 API token 写入文档内容。
-
-The default Worker name is `hyperagent-docs`. Only `dist` is published. Login requires Cloudflare account authorization; never put tokens into documentation content.
-
-设置 `SITE_URL` 可生成 sitemap、canonical 和绝对 Markdown 链接：
-
-```sh
-# Bash
-SITE_URL=https://hyperagent-docs.hyperagentdocs.workers.dev npm run deploy
-```
+Publish only the built `dist/` directory to the root of [hypergraphagent/hypergraphagent.github.io](https://github.com/hypergraphagent/hypergraphagent.github.io). Do not put the full HypergraphAgent source repository there. Set `SITE_URL` before building so sitemap and canonical links use this origin. Keep a `.nojekyll` file at the root of `dist`.
 
 ```powershell
-# PowerShell
-$env:SITE_URL = 'https://hyperagent-docs.hyperagentdocs.workers.dev'
-npm run deploy
+$env:SITE_URL = 'https://hypergraphagent.github.io'
+npm run build
+npm run check
+# copy dist to a checkout of hypergraphagent/hypergraphagent.github.io, then commit and push
 ```
 
-当前仓库的 GitHub Actions CI 不构建或发布文档站。修改文档后需在本地运行这里的构建与检查命令。若要接入自动发布，可另行配置 Cloudflare 凭据 `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`，并将实际站点域名传给 `SITE_URL`。
+当前源码仓库的 GitHub Actions CI 不构建或发布文档站。修改文档后在本地构建并检查，再更新 Pages 仓库。
 
-The repository's GitHub Actions CI does not build or publish the docs site. Run the build and check commands here locally after documentation changes. If adding automated publishing, configure `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, and pass the actual site origin as `SITE_URL`.
+The source repository's GitHub Actions CI does not build or publish the docs site. Build and check locally, then update the Pages repository.
 
 ## 内容与页面 / Content and pages
 

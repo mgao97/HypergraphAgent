@@ -2,13 +2,13 @@
 <p align="center"><strong>A Hypergraph Data Agent for Construction, Analysis, and Learning</strong></p>
 
 <p align="center">
-  <a href="https://hyperagent-docs.hyperagentdocs.workers.dev"><strong>📄 Technical Report</strong></a> &nbsp;·&nbsp;
+  <a href="https://hypergraphagent.github.io"><strong>📄 Technical Report</strong></a> &nbsp;·&nbsp;
   <a href="docs/guides/DEPLOYMENT.md"><strong>🚀 Deployment Guide</strong></a> &nbsp;·&nbsp;
   <a href="https://github.com/mgao97/HypergraphAgent/issues"><strong>💬 Feedback</strong></a>
 </p>
 
 <p align="center">
-  <a href="https://hyperagent-docs.hyperagentdocs.workers.dev"><img src="https://img.shields.io/badge/Technical_Report-Read_Online-176B87" alt="Read the technical report online"></a>
+  <a href="https://hypergraphagent.github.io"><img src="https://img.shields.io/badge/Technical_Report-Read_Online-176B87" alt="Read the technical report online"></a>
   <a href="docs/guides/DEPLOYMENT.md"><img src="https://img.shields.io/badge/Deployment-Local_or_Docker-2496ED?logo=docker&amp;logoColor=white" alt="Deploy locally or with Docker"></a>
   <a href="https://pypi.org/project/HypergraphAgent/"><img src="https://img.shields.io/badge/PyPI-HypergraphAgent-blue" alt="Install from PyPI"></a>
   <a href="https://github.com/mgao97/HypergraphAgent/stargazers"><img src="https://img.shields.io/github/stars/mgao97/HypergraphAgent?style=flat&amp;color=E9B44C" alt="GitHub stars"></a>
@@ -27,7 +27,7 @@ The current release includes ready-to-run paths for **Structure Analysis**, **Hy
 ## 🔥 News
 
 - **[2026/12/14]** The first release of **HypergraphAgent** brought a local-first hypergraph engine, HGNN family models, and HTTP / MCP / Agent tool layers together in one package. See the [changelog](CHANGELOG.md).
-- **Technical report:** Explore the agent workflow, system design, and hypergraph tools in the [online technical report](https://hyperagent-docs.hyperagentdocs.workers.dev).
+- **Documentation:** Explore the agent workflow, system design, and hypergraph tools in the [Docs](https://hypergraphagent.github.io).
 
 ## 💡 What is HypergraphAgent?
 
@@ -199,7 +199,7 @@ The core path is **local-first**: file storage by default, one Python process, n
 See the [local development guide](docs/guides/LOCAL_DEV.md) for editable installs and debugging, and the
 [Deployment Guide](docs/guides/DEPLOYMENT.md) for API keys, reverse proxies, Docker Compose, and systemd.
 
-For the broader design and capabilities, read the **[Technical Report](https://hyperagent-docs.hyperagentdocs.workers.dev)**.
+For the broader design and capabilities, read the **[Technical Report](https://hypergraphagent.github.io)**.
 For implementation notes in the repository, see [ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md). Local docs-site preview: `cd docs-site && npm run build && npm run dev`.
 
 > **Version note:** `hyper_engine init` and the built-in `hyper_engine demo` are included from the package release built from this branch onward. If `pip install --upgrade HypergraphAgent` does not recognize these commands yet, the newer release has not been published to PyPI yet.

@@ -2,12 +2,19 @@
 
 from __future__ import annotations
 
+import re
+from pathlib import Path
+
 
 def test_version_is_single_source() -> None:
     import hyper_engine
 
-    assert hyper_engine.__version__ == "0.1.2"
+    assert re.fullmatch(r"\d+\.\d+\.\d+(?:[a-zA-Z0-9.+-]*)", hyper_engine.__version__)
     assert "__version__" in hyper_engine.__all__
+    pyproject = Path(__file__).resolve().parents[1] / "pyproject.toml"
+    text = pyproject.read_text(encoding="utf-8")
+    assert 'dynamic = ["version"]' in text
+    assert 'version = { attr = "hyper_engine.__version__" }' in text
 
 
 def test_engine_top_level_exports() -> None:

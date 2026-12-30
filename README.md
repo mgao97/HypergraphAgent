@@ -2,17 +2,18 @@
 <p align="center"><strong>A Hypergraph Data Agent for Construction, Analysis, and Learning</strong></p>
 
 <p align="center">
-  <a href="https://hypergraphagent.github.io"><strong>📄 Technical Report</strong></a> &nbsp;·&nbsp;
+  <a href="https://hypergraphagent.github.io"><strong>📄 Documentation</strong></a> &nbsp;·&nbsp;
   <a href="docs/guides/DEPLOYMENT.md"><strong>🚀 Deployment Guide</strong></a> &nbsp;·&nbsp;
   <a href="https://github.com/mgao97/HypergraphAgent/issues"><strong>💬 Feedback</strong></a>
 </p>
 
 <p align="center">
-  <a href="https://hypergraphagent.github.io"><img src="https://img.shields.io/badge/Technical_Report-Read_Online-176B87" alt="Read the technical report online"></a>
+  <a href="https://github.com/mgao97/HypergraphAgent/stargazers"><img src="https://img.shields.io/github/stars/mgao97/HypergraphAgent?style=flat" alt="GitHub stars"></a>
+  <a href="https://pypi.org/project/HypergraphAgent/"><img src="https://img.shields.io/pypi/v/HypergraphAgent?label=PyPI" alt="PyPI version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/mgao97/HypergraphAgent" alt="License"></a>
   <a href="docs/guides/DEPLOYMENT.md"><img src="https://img.shields.io/badge/Deployment-Local_or_Docker-2496ED?logo=docker&amp;logoColor=white" alt="Deploy locally or with Docker"></a>
-  <a href="https://pypi.org/project/HypergraphAgent/"><img src="https://img.shields.io/badge/PyPI-HypergraphAgent-blue" alt="Install from PyPI"></a>
-  <a href="https://github.com/mgao97/HypergraphAgent/stargazers"><img src="https://img.shields.io/github/stars/mgao97/HypergraphAgent?style=flat&amp;color=E9B44C" alt="GitHub stars"></a>
 </p>
+<p align="center">⭐ If you find HypergraphAgent useful, please consider giving us a star!</p>
 
 **HypergraphAgent is a Hypergraph Data Agent** that brings hypergraph construction, classical analysis, and hypergraph machine learning into one local-first workspace.
 Start with an incidence-matrix hypergraph or a built-in dataset, ask a question in natural language, and let the agent plan the analysis,
@@ -27,7 +28,6 @@ The current release includes ready-to-run paths for **Structure Analysis**, **Hy
 ## 🔥 News
 
 - **[2026/12/14]** The first release of **HypergraphAgent** brought a local-first hypergraph engine, HGNN family models, and HTTP / MCP / Agent tool layers together in one package. See the [changelog](CHANGELOG.md).
-- **Documentation:** Explore the agent workflow, system design, and hypergraph tools in the [Docs](https://hypergraphagent.github.io).
 
 ## 💡 What is HypergraphAgent?
 
